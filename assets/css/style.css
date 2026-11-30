@@ -28,8 +28,8 @@
   --gradient-aws: linear-gradient(135deg, #FF9900 0%, #FFB84D 100%);
   --gradient-card: linear-gradient(180deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.8) 100%);
   
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
+  --font-sans: 'Roboto', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Roboto Mono', 'SF Mono', Consolas, Monaco, monospace;
   
   --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
   --shadow-glow: 0 0 25px rgba(0, 229, 255, 0.2);
@@ -950,47 +950,47 @@ a:hover {
 
 .skill-card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
 }
 
 .skill-category-card {
   background: rgba(13, 21, 39, 0.8);
   border: 1px solid rgba(56, 189, 248, 0.15);
-  border-radius: 14px;
-  padding: 24px;
+  border-radius: 12px;
+  padding: 16px 18px;
   transition: all var(--transition-normal);
 }
 
 .skill-category-card:hover {
   border-color: rgba(0, 229, 255, 0.4);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
 }
 
 .skill-cat-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-  padding-bottom: 12px;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
   border-bottom: 1px solid rgba(51, 65, 85, 0.4);
 }
 
 .skill-cat-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
   background: rgba(0, 229, 255, 0.1);
   color: var(--accent-cyan);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
+  font-size: 1rem;
 }
 
 .skill-cat-title {
-  font-size: 1.05rem;
+  font-size: 0.96rem;
   font-weight: 700;
   margin: 0;
 }
@@ -998,20 +998,20 @@ a:hover {
 .skill-badge-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .skill-badge {
   background: rgba(30, 41, 59, 0.6);
   border: 1px solid rgba(56, 189, 248, 0.15);
   color: #E2E8F0;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-size: 0.82rem;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 0.78rem;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   transition: all var(--transition-fast);
 }
 
@@ -1023,7 +1023,7 @@ a:hover {
   background: rgba(0, 229, 255, 0.15);
   border-color: var(--accent-cyan);
   color: #FFFFFF;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================
@@ -1032,8 +1032,8 @@ a:hover {
 .pipeline-visualizer-card {
   background: #090E17;
   border: 1px solid rgba(0, 229, 255, 0.25);
-  border-radius: 16px;
-  padding: 28px;
+  border-radius: 14px;
+  padding: 18px 22px;
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
 }
 
@@ -1042,10 +1042,10 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   position: relative;
-  margin: 30px 0 20px;
+  margin: 18px 0 16px;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 10px 5px 18px;
+  padding: 8px 5px 14px;
   scrollbar-width: thin;
   scrollbar-color: rgba(0, 229, 255, 0.4) rgba(15, 23, 42, 0.5);
 }
@@ -1132,12 +1132,12 @@ a:hover {
 .pipeline-live-console {
   background: #050811;
   border: 1px solid #1E293B;
-  border-radius: 10px;
-  padding: 16px 20px;
+  border-radius: 8px;
+  padding: 12px 16px;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: #94A3B8;
-  min-height: 110px;
+  min-height: 85px;
 }
 
 /* ==========================================================================
@@ -1390,7 +1390,7 @@ a:hover {
 .project-thumb-wrapper {
   position: relative;
   width: 100%;
-  height: 215px;
+  height: 160px;
   overflow: hidden;
   background: #090E17;
   display: flex;
@@ -1411,34 +1411,46 @@ a:hover {
 }
 
 .project-body {
-  padding: 24px;
+  padding: 16px 18px;
   flex: 1;
   display: flex;
   flex-direction: column;
 }
 
 .project-title {
-  font-size: 1.25rem;
+  font-size: 1.08rem;
   font-weight: 700;
   color: #F8FAFC;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+  line-height: 1.35;
 }
 
 .project-desc {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: var(--text-secondary);
-  line-height: 1.6;
-  margin-bottom: 20px;
+  line-height: 1.5;
+  margin-bottom: 12px;
   flex: 1;
+}
+
+.project-outcome-pill {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 0.8rem;
+  color: #E2E8F0;
+  line-height: 1.4;
+  margin-bottom: 12px;
 }
 
 .project-metrics-box {
   background: rgba(0, 229, 255, 0.05);
   border: 1px dashed rgba(0, 229, 255, 0.25);
   border-radius: 8px;
-  padding: 10px 14px;
-  margin-bottom: 18px;
-  font-size: 0.82rem;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  font-size: 0.8rem;
   color: #38BDF8;
   display: flex;
   align-items: center;
@@ -1704,20 +1716,21 @@ a:hover {
 .contact-info-card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
-  padding: 28px;
+  border-radius: 14px;
+  padding: 20px 22px;
   height: 100%;
 }
 
 .contact-channel-item {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 14px;
+  gap: 12px;
+  padding: 10px 12px;
   background: rgba(30, 41, 59, 0.4);
   border: 1px solid rgba(56, 189, 248, 0.1);
-  border-radius: 12px;
-  margin-bottom: 14px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  text-decoration: none;
   transition: all var(--transition-fast);
 }
 
@@ -1728,20 +1741,20 @@ a:hover {
 }
 
 .contact-channel-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
   background: rgba(0, 229, 255, 0.12);
   color: var(--accent-cyan);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.2rem;
+  font-size: 1rem;
   flex-shrink: 0;
 }
 
 .contact-channel-title {
-  font-size: 0.8rem;
+  font-size: 0.74rem;
   color: var(--text-muted);
   text-transform: uppercase;
   font-weight: 600;
@@ -1750,7 +1763,7 @@ a:hover {
 }
 
 .contact-channel-value {
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: #F8FAFC;
 }
@@ -1759,17 +1772,17 @@ a:hover {
 .contact-form-card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
-  padding: 32px;
+  border-radius: 14px;
+  padding: 20px 22px;
 }
 
 .form-control-custom {
   background: rgba(15, 23, 42, 0.7);
   border: 1px solid rgba(56, 189, 248, 0.2);
   color: #FFFFFF;
-  border-radius: 10px;
-  padding: 12px 16px;
-  font-size: 0.95rem;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
   transition: all var(--transition-fast);
 }
 
@@ -1787,24 +1800,36 @@ a:hover {
 
 .form-label-custom {
   color: #CBD5E1;
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
 /* ==========================================================================
-   FOOTER (ENTERPRISE 4-COLUMN)
+   FOOTER (SLEEK & MINIMAL)
    ========================================================================== */
 .footer-custom {
   position: relative;
   z-index: 1;
   background: linear-gradient(180deg, #070B14 0%, #030509 100%);
   border-top: 1px solid rgba(56, 189, 248, 0.18);
-  padding: 60px 0 28px;
+  padding: 28px 0 20px;
   color: var(--text-secondary);
+}
+
+.footer-link-compact {
+  color: #94A3B8;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-link-compact:hover {
+  color: var(--accent-cyan);
 }
 
 .footer-custom::before {
