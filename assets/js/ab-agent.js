@@ -424,6 +424,7 @@ Akash is actively considering **Cloud Engineer, DevOps Engineer, Platform Engine
 - **Willingness to Relocate**: Yes, open to relocation for high-impact engineering opportunities.
 - **Interview Readiness**: Available for technical architecture discussions, hands-on Linux/AWS scenarios, and live coding assessments.`,
       actions: [
+        { label: '📄 Download Resume (PDF)', target: 'assets/docs/Akash_Bora_Resume.pdf' },
         { label: 'Schedule an Interview', target: '#contact' },
         { label: 'Connect on WhatsApp', target: 'https://api.whatsapp.com/send?phone=917057100082' },
         { label: 'Direct Email', target: 'mailto:akashbora0082@gmail.com' }
@@ -443,6 +444,7 @@ Akash is ready to discuss how he can add immediate value to your infrastructure 
 - 💻 **GitHub**: [github.com/Akashbora02](https://github.com/Akashbora02)
 - 📍 **Location**: Pune, Maharashtra, India (Open to On-site, Hybrid & Remote)`,
       actions: [
+        { label: '📄 Download Resume (PDF)', target: 'assets/docs/Akash_Bora_Resume.pdf' },
         { label: 'Open Contact Form', target: '#contact' },
         { label: 'Chat on WhatsApp', target: 'https://api.whatsapp.com/send?phone=917057100082' }
       ]
@@ -843,7 +845,7 @@ Would you like to explore any of Akash's specific production projects or discuss
       row.querySelectorAll('.ab-msg-action-btn.target-action').forEach(btn => {
         btn.addEventListener('click', () => {
           const target = btn.getAttribute('data-target');
-          if (target && (target.startsWith('http') || target.startsWith('mailto:'))) {
+          if (target && (target.startsWith('http') || target.startsWith('mailto:') || target.startsWith('assets/') || target.endsWith('.pdf'))) {
             window.open(target, '_blank', 'noopener,noreferrer');
           } else if (target && target.startsWith('#')) {
             const el = document.querySelector(target);

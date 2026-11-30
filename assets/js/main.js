@@ -175,7 +175,7 @@ function initDynamicTyping() {
 }
 
 /* ==========================================================================
-   4. STATS NUMBER COUNTER (SCROLL TRIGGERED)
+   4. STATS NUMBER COUNTER (SCROLL TRIGGERED WITH INSTANT FALLBACK)
    ========================================================================== */
 function initStatsCounter() {
   const statsSection = document.querySelector('.hero-stats-strip');
@@ -183,34 +183,56 @@ function initStatsCounter() {
 
   let counted = false;
 
+  const runCounter = () => {
+    if (counted) return;
+    counted = true;
+    const counters = document.querySelectorAll('.stat-number');
+
+    counters.forEach(counter => {
+      const textVal = counter.getAttribute('data-text');
+      if (textVal) {
+        counter.textContent = textVal;
+        return;
+      }
+
+      const rawTarget = counter.getAttribute('data-target');
+      if (!rawTarget) return;
+
+      const target = parseFloat(rawTarget);
+      if (isNaN(target)) return;
+
+      const prefix = counter.getAttribute('data-prefix') || '';
+      const suffix = counter.getAttribute('data-suffix') || '';
+      const isDecimal = target % 1 !== 0;
+      let current = 0;
+      const step = Math.max(target / 25, 0.5);
+
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          counter.textContent = prefix + (isDecimal ? target.toFixed(2) : Math.round(target)) + suffix;
+          clearInterval(timer);
+        } else {
+          counter.textContent = prefix + (isDecimal ? current.toFixed(2) : Math.round(current)) + suffix;
+        }
+      }, 30);
+    });
+  };
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (entry.isIntersecting && !counted) {
-        counted = true;
-        const counters = document.querySelectorAll('.stat-number');
-
-        counters.forEach(counter => {
-          const target = parseFloat(counter.getAttribute('data-target'));
-          const suffix = counter.getAttribute('data-suffix') || '';
-          const isDecimal = target % 1 !== 0;
-          let current = 0;
-          const step = target / 40;
-
-          const timer = setInterval(() => {
-            current += step;
-            if (current >= target) {
-              counter.textContent = (isDecimal ? target.toFixed(2) : Math.round(target)) + suffix;
-              clearInterval(timer);
-            } else {
-              counter.textContent = (isDecimal ? current.toFixed(2) : Math.round(current)) + suffix;
-            }
-          }, 35);
-        });
+      if (entry.isIntersecting) {
+        runCounter();
       }
     });
-  }, { threshold: 0.3 });
+  }, { threshold: 0.1 });
 
   observer.observe(statsSection);
+
+  // Instant fallback for initial paint or immediate viewport
+  if (statsSection.getBoundingClientRect().top < window.innerHeight) {
+    setTimeout(runCounter, 300);
+  }
 }
 
 /* ==========================================================================
@@ -285,10 +307,10 @@ function initPipelineVisualizer() {
     },
     'step-ai-sre': {
       progress: '100%',
-      log: `[00:49] <span style="color:#A855F7">AIOps SRE AGENT:</span> Alertmanager anomaly webhook intercepted in 0.8s.
-[00:51] <span style="color:#38BDF8">LangGraph ReAct Agent:</span> Parsing OpenTelemetry traces and container stderr logs.
-[00:53] <span style="color:#FBBF24">Vector DB Root-Cause:</span> Matched mitigation runbook #18 (Instant Blue/Green rollback).
-[00:55] <span style="color:#10B981">AUTONOMOUS REMEDIATION COMPLETE:</span> Argo CD synced healthy revision. MTTR: 14s. Zero Downtime! 🛡️`
+      log: `[00:49] <span style="color:#10B981">CANARY PROBE:</span> Automated health check detected elevated 5xx error rate on new canary pod.
+[00:51] <span style="color:#00E5FF">ALERTMANAGER WEBHOOK:</span> Dispatched critical alert to Argo CD automated rollback controller.
+[00:53] <span style="color:#FF9900">ARGO CD RECONCILIATION:</span> Rolling back traffic instantly to previous stable release replica set.
+[00:55] <span style="color:#10B981">AUTO-REMEDIATION COMPLETE:</span> 100% traffic restored to stable baseline. Zero downtime incurred! 🛡️`
     }
   };
 
@@ -311,7 +333,7 @@ function initPipelineVisualizer() {
       const stepKeys = ['step-code', 'step-sast', 'step-build', 'step-gitops', 'step-monitor', 'step-ai-sre'];
       let currentIdx = 0;
       btnSimulate.disabled = true;
-      btnSimulate.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Running Pipeline &amp; AI Self-Healing...';
+      btnSimulate.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Simulating CI/CD &amp; GitOps Flow...';
 
       const interval = setInterval(() => {
         if (currentIdx < stepKeys.length) {
