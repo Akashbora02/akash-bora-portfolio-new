@@ -126,19 +126,19 @@ function initParticleNetwork() {
 }
 
 /* ==========================================================================
-   3. DYNAMIC TYPING ROTATOR (Enhanced with AI & Cloud Focus)
+   3. DYNAMIC TYPING ROTATOR
    ========================================================================== */
 function initDynamicTyping() {
   const typingElement = document.getElementById('typing-text');
   if (!typingElement) return;
 
   const roles = [
-    'Cloud & DevOps Engineer',
-    'AWS Solutions Architect – Professional',
-    'Enterprise Linux Systems Specialist',
-    'Kubernetes & GitOps (Argo CD)',
-    'Cloud FinOps & Multi-Account AWS',
-    'Terraform Infrastructure as Code'
+    'DevOps Engineer',
+    'Kubernetes (EKS, GKE) & Argo CD GitOps',
+    'Terraform IaC & AWS Infrastructure',
+    'CI/CD & DevSecOps Automation',
+    'Linux Production Ops (RHEL, Ubuntu)',
+    'Prometheus, Grafana & CloudWatch'
   ];
 
   let roleIndex = 0;
