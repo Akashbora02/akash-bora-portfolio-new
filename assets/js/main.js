@@ -133,7 +133,7 @@ function initDynamicTyping() {
   if (!typingElement) return;
 
   const roles = [
-    'DevOps Engineer',
+    'Cloud & DevOps Engineer',
     'Kubernetes (EKS, GKE) & Argo CD GitOps',
     'Terraform IaC & AWS Infrastructure',
     'CI/CD & DevSecOps Automation',

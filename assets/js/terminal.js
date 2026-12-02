@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <span class="terminal-highlight">Available Cloud &amp; Systems Commands:</span>
   <span class="terminal-success">about</span>            - View Akash's professional summary
   <span class="terminal-success">skills</span>           - View core technical stack &amp; tools
-  <span class="terminal-success">experience</span>       - View work history (Hisan Labs, Tradetron)
+  <span class="terminal-success">experience</span>       - View work history (Groots, Hisan Labs, Tradetron)
   <span class="terminal-success">kubectl get nodes</span> - Inspect live Kubernetes cluster nodes
   <span class="terminal-success">kubectl get pods</span>  - View microservices running on EKS
   <span class="terminal-success">terraform apply</span>   - Provision AWS Cloud Infrastructure
@@ -27,9 +27,9 @@ document.addEventListener('DOMContentLoaded', () => {
   <span class="terminal-success">clear</span>             - Clear terminal screen
 `,
     about: () => `
-<span class="terminal-highlight">Akash Bora</span> - <span class="terminal-success">DevOps Engineer | AWS, Kubernetes, Terraform &amp; Linux</span>
-Location: Pune, Maharashtra | Current: DevOps Engineer @ Hisan Labs Pvt. Ltd.
-Summary: Results-driven DevOps Engineer with 2+ years of experience in Linux systems and cloud-native environments, building CI/CD pipelines, managing Kubernetes workloads, and automating infrastructure with Terraform &amp; GitOps.
+<span class="terminal-highlight">Akash Bora</span> - <span class="terminal-success">Cloud &amp; DevOps Engineer | AWS, Kubernetes, Terraform &amp; Linux</span>
+Location: Pune, Maharashtra | Current: Cloud Engineer @ Groots Software Technologies
+Summary: Results-driven Cloud &amp; DevOps Engineer with 2+ years of experience across AWS cloud operations, Linux systems, CI/CD pipelines, Kubernetes workloads, and Terraform Infrastructure as Code.
 `,
     skills: () => `
 <span class="terminal-highlight">Cloud Platforms:</span> AWS (EC2, EKS, ECS Fargate, RDS, VPC, ALB, Lambda, S3, ECR, CloudFormation, IAM), GCP (Exposure)
@@ -40,9 +40,11 @@ Summary: Results-driven DevOps Engineer with 2+ years of experience in Linux sys
 <span class="terminal-highlight">Observability:</span> Prometheus, Grafana, AWS CloudWatch
 `,
     experience: () => `
-<span class="terminal-highlight">1. Hisan Labs Pvt. Ltd.</span> | DevOps Engineer (May 2025 – Present, Pune)
+<span class="terminal-highlight">1. Groots Software Technologies</span> | Cloud Engineer (Jun 2026 – Present, Pune)
+   • Multi-account AWS governance (CloudFormation, IAM), FinOps ingestion (AWS CUR 2.0 / FOCUS 1.2), Amazon EKS &amp; PostgreSQL/TimescaleDB
+<span class="terminal-highlight">2. Hisan Labs Pvt. Ltd.</span> | DevOps Engineer (May 2025 – May 2026 · 1 yr, Pune)
    • AWS/GKE Kubernetes (EKS + HPA + Istio + NGINX), Terraform IaC, Jenkins/GitLab/GitHub Actions, Argo CD GitOps, Prometheus &amp; Grafana
-<span class="terminal-highlight">2. Tradetron.</span> | Linux Engineer (DevOps &amp; Automation) (Jan 2023 – Jan 2024 · 1 yr, Mumbai)
+<span class="terminal-highlight">3. Tradetron</span> | Linux Engineer (Jan 2023 – Dec 2023 · 1 yr, Mumbai)
    • Production Linux administration (RHEL, Ubuntu, CentOS), Bash automation scripts, system/network diagnostics &amp; incident runbooks
 `,
     cert: () => `
