@@ -116,7 +116,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <!-- Custom Stylesheet (Versioned for Instant Mobile Updates) -->
-  <link rel="stylesheet" href="assets/css/style.css?v=8.0">
+  <link rel="stylesheet" href="assets/css/style.css?v=8.2">
 </head>
 <body>
 
@@ -1136,7 +1136,7 @@
         <div class="d-flex align-items-center gap-3 flex-wrap justify-content-center justify-content-md-start">
           <img src="assets/images/logo-banner.png?v=5.0" alt="Akash Bora Logo" class="footer-brand-logo" style="max-height: 28px;">
           <span class="text-secondary small d-none d-sm-inline">&bull;</span>
-          <span class="text-secondary small">DevOps Engineer &bull; Pune, Maharashtra</span>
+          <span class="text-secondary small">Cloud &amp; DevOps Engineer &bull; Pune, Maharashtra</span>
         </div>
 
         <!-- Quick Nav Links -->
@@ -1278,15 +1278,23 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
-    <div id="contactToast" class="toast toast-custom align-items-center" role="alert" aria-live="assertive" aria-atomic="true">
-      <div class="d-flex">
-        <div class="toast-body">
-          <i class="fa-solid fa-circle-check text-success me-2 fs-5"></i>
-          <strong>Message Sent!</strong> Thanks for reaching out. Akash Bora will get back to you shortly.
+  <!-- Toast Notification (Top-Right Alert Below Navbar) -->
+  <div class="toast-container toast-container-top-right">
+    <div id="contactToast" class="toast toast-custom overflow-hidden" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header toast-header-custom d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+          <span id="toast-icon-badge" class="toast-icon-badge toast-icon-success">
+            <i class="fa-solid fa-circle-check"></i>
+          </span>
+          <strong id="toast-title-text" class="toast-title-text">Message Sent Successfully</strong>
         </div>
-        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        <div class="d-flex align-items-center gap-2">
+          <span class="toast-time-pill mono">Just now</span>
+          <button type="button" class="btn-close btn-close-white toast-close-btn" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+      </div>
+      <div id="toast-body-text" class="toast-body toast-body-custom">
+        Thank you for reaching out! Your message has been delivered to <strong>Akash Bora</strong>, and you will receive a response within <strong>24 hours</strong>.
       </div>
     </div>
   </div>
@@ -1297,7 +1305,7 @@
   <!-- Custom Scripts (3D WebGL, 3D Tilt, Terminal & Framer Motion Engine) -->
   <script src="assets/js/three-scene.js?v=8.0"></script>
   <script src="assets/js/tilt-3d.js?v=8.0"></script>
-  <script src="assets/js/main.js?v=8.1"></script>
+  <script src="assets/js/main.js?v=8.2"></script>
   <script src="assets/js/terminal.js?v=8.1"></script>
   <script type="module" src="assets/js/motion-animations.js?v=1.0"></script>
 </body>

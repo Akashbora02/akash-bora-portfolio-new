@@ -359,10 +359,32 @@ function initPipelineVisualizer() {
 /* ==========================================================================
    7. CONTACT FORM REAL-TIME VALIDATION & SUBMISSION SIMULATION
    ========================================================================== */
+function showContactToast({ title, htmlMessage, isError = false }) {
+  const toastEl = document.getElementById('contactToast');
+  const titleEl = document.getElementById('toast-title-text');
+  const bodyEl = document.getElementById('toast-body-text');
+  const iconBadge = document.getElementById('toast-icon-badge');
+
+  if (!toastEl) return;
+
+  if (titleEl) titleEl.textContent = title;
+  if (bodyEl) bodyEl.innerHTML = htmlMessage;
+  if (iconBadge) {
+    iconBadge.className = `toast-icon-badge ${isError ? 'toast-icon-error' : 'toast-icon-success'}`;
+    iconBadge.innerHTML = isError
+      ? '<i class="fa-solid fa-circle-exclamation"></i>'
+      : '<i class="fa-solid fa-circle-check"></i>';
+  }
+
+  if (window.bootstrap) {
+    const toast = bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 5000 });
+    toast.show();
+  }
+}
+
 function initContactForm() {
   const contactForm = document.getElementById('contact-form');
   const submitBtn = document.getElementById('btn-submit-contact');
-  const toastEl = document.getElementById('contactToast');
 
   if (!contactForm || !submitBtn) return;
 
@@ -376,13 +398,21 @@ function initContactForm() {
     const message = document.getElementById('contact-message').value.trim();
 
     if (!name || !email || !message) {
-      alert('Please fill in all required fields (Name, Email, Message).');
+      showContactToast({
+        title: 'Missing Required Fields',
+        htmlMessage: 'Please enter your <strong>Name</strong>, <strong>Email</strong>, and <strong>Message</strong> before sending.',
+        isError: true
+      });
       return;
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailPattern.test(email)) {
-      alert('Please enter a valid email address.');
+      showContactToast({
+        title: 'Invalid Email Address',
+        htmlMessage: 'Please provide a valid email address so <strong>Akash Bora</strong> can reply to you.',
+        isError: true
+      });
       return;
     }
 
@@ -418,16 +448,19 @@ function initContactForm() {
       console.log('Serverless API info (offline/static mode fallback active):', err);
     });
 
+    const safeName = name.replace(/[<>&"']/g, (ch) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;' }[ch]));
+
     setTimeout(() => {
       submitBtn.disabled = false;
       submitBtn.innerHTML = `<i class="fa-solid fa-check me-2"></i> Message Sent!`;
       submitBtn.classList.remove('btn-primary-glow');
       submitBtn.classList.add('btn-success');
 
-      if (toastEl && window.bootstrap) {
-        const toast = new bootstrap.Toast(toastEl, { delay: 5000 });
-        toast.show();
-      }
+      showContactToast({
+        title: 'Message Sent Successfully',
+        htmlMessage: `Thanks, <strong>${safeName}</strong>! Your inquiry was delivered to <strong>Akash Bora</strong>. Expect a reply within <strong>24 hours</strong>.`,
+        isError: false
+      });
 
       contactForm.reset();
 
