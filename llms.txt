@@ -1,0 +1,49 @@
+# Akash Bora — Cloud & DevOps Engineer
+
+> Official technical portfolio, verified skills, engineering projects, and architecture notes for Akash Bora (Cloud & DevOps Engineer based in Pune, India), specializing in AWS, Microsoft Azure, Kubernetes (EKS), Terraform, CI/CD, DevSecOps, Observability, and Cloud FinOps (FOCUS 1.2).
+
+## Primary Profile
+- **Name:** Akash Bora
+- **Roles:** Cloud Engineer | DevOps Engineer | Kubernetes & Cloud Infrastructure Engineer
+- **Location:** Pune, Maharashtra, India
+- **Website:** https://akash-bora-portfolio-new.vercel.app/
+- **LinkedIn:** https://www.linkedin.com/in/akash-bora/
+- **GitHub:** https://github.com/Akashbora02
+- **Email:** akashbora0082@gmail.com
+- **Resume (PDF):** https://akash-bora-portfolio-new.vercel.app/assets/docs/Akash_Bora_Resume.pdf
+
+## Professional Experience
+1. **Cloud Engineer — Groots Software Technologies** (Jun 2026 – Present, Pune)
+   - Multi-account AWS infrastructure & IAM governance, CloudNetra cloud observability/security/FinOps engineering, AWS Cost Optimization & FOCUS 1.2 billing pipelines, AWS GuardDuty & Security Hub integrations, Amazon EKS, Terraform, and PostgreSQL / TimescaleDB.
+2. **DevOps Engineer — Hisan Labs Pvt. Ltd.** (May 2025 – May 2026, Pune)
+   - AWS & GCP cloud infrastructure, Kubernetes (EKS / GKE) with Helm, HPA, NGINX Ingress, and Istio, Terraform IaC, Jenkins, GitHub Actions, GitLab CI/CD, Argo CD GitOps, SonarQube SAST, Trivy vulnerability scanning, Prometheus, Grafana, and CloudWatch.
+3. **Linux Engineer — Tradetron** (Jan 2023 – Dec 2023, Mumbai)
+   - Production Enterprise Linux administration (RHEL, Ubuntu, CentOS), Nginx & networking troubleshooting, Bash automation scripts, system diagnostics, and incident runbooks.
+
+## Verified Technical Stack
+- **Cloud Platforms:** Amazon Web Services (AWS), Microsoft Azure, Google Cloud Platform (GCP exposure)
+- **Containerization & Orchestration:** Docker, Docker Compose, Kubernetes, Amazon EKS, Helm, HPA, NGINX Ingress, Istio
+- **Infrastructure as Code:** Terraform, AWS CloudFormation, Ansible
+- **CI/CD & GitOps:** Jenkins, GitLab CI/CD, GitHub Actions, Argo CD
+- **Cloud Security & DevSecOps:** AWS IAM, AWS GuardDuty, AWS Security Hub, Prowler, SonarQube (SAST), Trivy
+- **Monitoring & Observability:** Prometheus, Grafana, Datadog, AWS CloudWatch
+- **FinOps:** CloudNetra FinOps, AWS Cost Optimization, AWS CUR 2.0, FOCUS 1.2, Cost Forecasting
+- **Web, Linux & Scripting:** Linux (RHEL, Ubuntu, CentOS, Debian), Nginx, TCP/IP Networking, Bash, Python
+- **Databases:** MySQL, PostgreSQL, MongoDB
+
+## Verified Certifications & Education
+- **AWS Certified Solutions Architect – Professional** (Amazon Web Services)
+- **M.Sc. in Computer Science** (2022)
+- **B.Sc. in Computer Science** (2020)
+
+## Key Implementations & Repositories
+- [GitOps-Driven Production Kubernetes Platform](https://github.com/Akashbora02/argocd-in-one-shot): Declarative Argo CD GitOps synchronization of Helm microservices to Amazon EKS provisioned with Terraform.
+- [Automated DevSecOps CI/CD Pipeline](https://github.com/Akashbora02/node-todo-cicd): Jenkins and GitHub Actions CI/CD integrating SonarQube SAST and Trivy container CVE scans prior to ECR deployment.
+- [Full-Stack Observability & Infrastructure Automation](https://github.com/Akashbora02/DevOps-Projects): Prometheus alerting, Grafana SLO/SLA dashboards, CloudWatch telemetry, and Bash/Python automation runbooks.
+- **CloudNetra Platform Work:** Multi-account AWS onboarding via CloudFormation/IAM, GuardDuty/Security Hub security telemetry, and FOCUS 1.2 FinOps ingestion and cost optimization pipelines.
+
+## Technical Engineering Articles (`/blog/`)
+- [Technical Engineering Blog](https://akash-bora-portfolio-new.vercel.app/blog/)
+- [Deploying Production Workloads on AWS EKS with Terraform and Argo CD](https://akash-bora-portfolio-new.vercel.app/blog/aws-eks-gitops-argocd-terraform.html)
+- [CloudNetra FinOps (FOCUS 1.2) and Multi-Account AWS Security with GuardDuty](https://akash-bora-portfolio-new.vercel.app/blog/cloudnetra-aws-finops-focus-guardduty.html)
+- [Kubernetes & Cloud Observability Architecture with Prometheus, Grafana, Datadog & CloudWatch](https://akash-bora-portfolio-new.vercel.app/blog/prometheus-grafana-kubernetes-observability.html)

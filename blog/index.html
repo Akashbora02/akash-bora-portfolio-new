@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud &amp; DevOps Engineering Blog | Akash Bora</title>
+  <meta name="description" content="Practical Cloud &amp; DevOps engineering notes by Akash Bora covering AWS EKS GitOps (Argo CD, Terraform), CloudNetra FinOps (FOCUS 1.2), AWS GuardDuty security, and Kubernetes observability with Prometheus &amp; Grafana.">
+  <meta name="author" content="Akash Bora">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://akash-bora-portfolio-new.vercel.app/blog/">
+
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cloud &amp; DevOps Engineering Blog | Akash Bora">
+  <meta property="og:description" content="Architecture guides and production runbooks on AWS EKS, Terraform, Argo CD, CloudNetra FinOps (FOCUS 1.2), GuardDuty, Prometheus, and Grafana.">
+  <meta property="og:url" content="https://akash-bora-portfolio-new.vercel.app/blog/">
+  <meta property="og:site_name" content="Akash Bora Portfolio">
+  <meta property="og:image" content="https://akash-bora-portfolio-new.vercel.app/assets/images/logo-banner.png">
+  <meta property="og:image:width" content="794">
+  <meta property="og:image:height" content="180">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cloud &amp; DevOps Engineering Blog | Akash Bora">
+  <meta name="twitter:description" content="Practical Cloud &amp; DevOps engineering articles on AWS EKS, Terraform, GitOps, Cloud Security, FinOps FOCUS 1.2, and Observability.">
+  <meta name="twitter:image" content="https://akash-bora-portfolio-new.vercel.app/assets/images/logo-banner.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://akash-bora-portfolio-new.vercel.app/blog/#collection",
+        "url": "https://akash-bora-portfolio-new.vercel.app/blog/",
+        "name": "Cloud & DevOps Engineering Blog | Akash Bora",
+        "description": "Practical Cloud, Kubernetes, DevSecOps, FinOps, and Observability articles by Akash Bora.",
+        "isPartOf": {
+          "@id": "https://akash-bora-portfolio-new.vercel.app/#website"
+        },
+        "author": {
+          "@type": "Person",
+          "@id": "https://akash-bora-portfolio-new.vercel.app/#person",
+          "name": "Akash Bora",
+          "url": "https://akash-bora-portfolio-new.vercel.app/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://akash-bora-portfolio-new.vercel.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Engineering Blog",
+            "item": "https://akash-bora-portfolio-new.vercel.app/blog/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="/assets/images/logo-icon.png?v=5.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=8.3">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="navbar-pill-container d-flex align-items-center justify-content-between w-100">
+      <a class="navbar-brand" href="/">
+        <img src="/assets/images/logo-banner.png?v=5.0" alt="Akash Bora Logo" class="brand-logo-img" width="176" height="40">
+      </a>
+      <button class="navbar-toggler border-0 text-light" type="button" data-bs-toggle="collapse" data-bs-target="#blogNavbar" aria-controls="blogNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars-staggered" style="color: #BEDEFF; font-size: 1.2rem;"></i>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="blogNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="/#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="/#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="/#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/blog/">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="/#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="d-none d-lg-flex align-items-center gap-3">
+        <a href="/assets/docs/Akash_Bora_Resume.pdf" download="Akash_Bora_DevOps_Resume.pdf" class="btn-nav-resume" target="_blank">
+          <i class="fa-solid fa-file-arrow-down me-1"></i> Resume
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1" style="padding-top: 120px; padding-bottom: 64px;">
+    <div class="container">
+      <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb small mono">
+          <li class="breadcrumb-item"><a href="/" class="text-decoration-none" style="color: #CE4F2F; font-weight: 600;">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page" style="color: #1D356D;">Engineering Blog</li>
+        </ol>
+      </nav>
+
+      <div class="text-center section-header mb-5">
+        <span class="section-tag"><i class="fa-solid fa-book-open"></i> Engineering Notes &amp; Architecture</span>
+        <h1 class="section-title">Cloud, Kubernetes &amp; DevOps Technical Articles</h1>
+        <p class="section-subtitle mx-auto">
+          Practical implementation notes on AWS EKS deployments, GitOps CI/CD pipelines, multi-account FinOps with FOCUS 1.2, AWS GuardDuty security, and Kubernetes observability.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <article class="project-card h-100">
+            <div class="project-header-bar">
+              <span class="project-category-badge"><i class="fa-solid fa-code-branch me-1"></i> Kubernetes &amp; GitOps</span>
+              <span class="badge-arch-type mono">Dec 2026</span>
+            </div>
+            <div class="project-thumb-wrapper">
+              <img src="/assets/images/projects/gitops-arch.svg" alt="AWS EKS Terraform and Argo CD GitOps architecture diagram" class="project-thumb-img" width="480" height="270" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h2 class="project-title fs-5">Deploying Production Workloads on AWS EKS with Terraform and Argo CD</h2>
+              <p class="project-desc">
+                How to structure Terraform VPC/EKS modules, Helm charts, HPA autoscaling, NGINX Ingress, and declarative Argo CD synchronization with drift detection and safe rollbacks.
+              </p>
+              <div class="exp-tech-tags mb-3">
+                <span class="tech-tag">Amazon EKS</span>
+                <span class="tech-tag">Terraform</span>
+                <span class="tech-tag">Argo CD</span>
+                <span class="tech-tag">Helm</span>
+              </div>
+              <div class="project-footer mt-auto">
+                <a href="/blog/aws-eks-gitops-argocd-terraform.html" class="btn-project-modal w-100 justify-content-center text-decoration-none">
+                  <i class="fa-solid fa-arrow-right"></i> Read Technical Guide
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <article class="project-card h-100">
+            <div class="project-header-bar">
+              <span class="project-category-badge"><i class="fa-solid fa-shield-halved me-1"></i> FinOps &amp; Cloud Security</span>
+              <span class="badge-arch-type mono">Dec 2026</span>
+            </div>
+            <div class="project-thumb-wrapper">
+              <img src="/assets/images/projects/devsecops-pipeline.svg" alt="CloudNetra AWS FinOps FOCUS 1.2 and GuardDuty security workflow" class="project-thumb-img" width="480" height="270" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h2 class="project-title fs-5">Multi-Account AWS Security &amp; FinOps: GuardDuty, Security Hub, Prowler &amp; FOCUS 1.2</h2>
+              <p class="project-desc">
+                Designing multi-account AWS onboarding with IAM External IDs, normalizing billing telemetry using FOCUS 1.2 for cost forecasting, and centralizing GuardDuty &amp; Prowler security checks in CloudNetra.
+              </p>
+              <div class="exp-tech-tags mb-3">
+                <span class="tech-tag">CloudNetra</span>
+                <span class="tech-tag">FOCUS 1.2</span>
+                <span class="tech-tag">GuardDuty</span>
+                <span class="tech-tag">Security Hub</span>
+              </div>
+              <div class="project-footer mt-auto">
+                <a href="/blog/cloudnetra-aws-finops-focus-guardduty.html" class="btn-project-modal w-100 justify-content-center text-decoration-none">
+                  <i class="fa-solid fa-arrow-right"></i> Read Technical Guide
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <article class="project-card h-100">
+            <div class="project-header-bar">
+              <span class="project-category-badge"><i class="fa-solid fa-chart-line me-1"></i> Observability &amp; SRE</span>
+              <span class="badge-arch-type mono">Dec 2026</span>
+            </div>
+            <div class="project-thumb-wrapper">
+              <img src="/assets/images/projects/observability-stack.svg" alt="Prometheus Grafana Datadog and CloudWatch monitoring architecture" class="project-thumb-img" width="480" height="270" loading="lazy" decoding="async">
+            </div>
+            <div class="project-body">
+              <h2 class="project-title fs-5">Kubernetes &amp; Linux Observability with Prometheus, Grafana, Datadog &amp; CloudWatch</h2>
+              <p class="project-desc">
+                Practical metrics collection, alert routing, OOMKilled &amp; CrashLoopBackOff troubleshooting workflows, and Linux kernel diagnostics for reliable production clusters.
+              </p>
+              <div class="exp-tech-tags mb-3">
+                <span class="tech-tag">Prometheus</span>
+                <span class="tech-tag">Grafana</span>
+                <span class="tech-tag">Datadog</span>
+                <span class="tech-tag">CloudWatch</span>
+              </div>
+              <div class="project-footer mt-auto">
+                <a href="/blog/prometheus-grafana-kubernetes-observability.html" class="btn-project-modal w-100 justify-content-center text-decoration-none">
+                  <i class="fa-solid fa-arrow-right"></i> Read Technical Guide
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="cta-recruiter-banner mt-5">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <h2 class="cta-headline fs-3 mb-2">Looking for a Cloud &amp; DevOps Engineer?</h2>
+            <p class="cta-subcopy mb-0">
+              Explore production projects on GitHub or connect directly for AWS, Azure, Kubernetes, Terraform, DevSecOps, and FinOps roles.
+            </p>
+          </div>
+          <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+            <a href="/#projects" class="cta-btn-secondary"><i class="fa-solid fa-diagram-project"></i> Portfolio Projects</a>
+            <a href="/#contact" class="cta-btn-primary"><i class="fa-solid fa-envelope"></i> Contact Akash</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-custom py-4 mt-auto">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <img src="/assets/images/logo-banner.png?v=5.0" alt="Akash Bora Logo" class="footer-brand-logo" width="124" height="28" style="max-height: 28px;">
+          <span class="text-secondary small">Cloud &amp; DevOps Engineer &bull; Pune, Maharashtra</span>
+        </div>
+        <div class="footer-quick-links d-flex align-items-center gap-3 flex-wrap justify-content-center">
+          <a href="/" class="footer-link-compact">Home</a>
+          <a href="/#skills" class="footer-link-compact">Skills</a>
+          <a href="/#projects" class="footer-link-compact">Projects</a>
+          <a href="/blog/" class="footer-link-compact">Blog</a>
+          <a href="/#contact" class="footer-link-compact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+</body>
+</html>

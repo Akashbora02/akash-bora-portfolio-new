@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prometheus, Grafana, Datadog &amp; CloudWatch Kubernetes Observability | Akash Bora</title>
+  <meta name="description" content="Architecture patterns and production troubleshooting guide for Kubernetes and Linux infrastructure monitoring using Prometheus, Grafana, Datadog, and AWS CloudWatch.">
+  <meta name="author" content="Akash Bora">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://akash-bora-portfolio-new.vercel.app/blog/prometheus-grafana-kubernetes-observability.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Prometheus, Grafana, Datadog &amp; CloudWatch Kubernetes Observability">
+  <meta property="og:description" content="Production observability patterns and Kubernetes/Linux troubleshooting checklists using Prometheus, Grafana, Datadog, CloudWatch, and Nginx.">
+  <meta property="og:url" content="https://akash-bora-portfolio-new.vercel.app/blog/prometheus-grafana-kubernetes-observability.html">
+  <meta property="og:image" content="https://akash-bora-portfolio-new.vercel.app/assets/images/projects/observability-stack.svg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Kubernetes & Linux Observability with Prometheus, Grafana, Datadog & CloudWatch",
+        "description": "Practical architecture and incident triage workflows combining Prometheus metrics, Grafana dashboards, Datadog telemetry, CloudWatch logs, and Linux system diagnostics.",
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-02",
+        "mainEntityOfPage": "https://akash-bora-portfolio-new.vercel.app/blog/prometheus-grafana-kubernetes-observability.html",
+        "author": {
+          "@type": "Person",
+          "@id": "https://akash-bora-portfolio-new.vercel.app/#person",
+          "name": "Akash Bora",
+          "url": "https://akash-bora-portfolio-new.vercel.app/"
+        },
+        "keywords": ["Prometheus", "Grafana", "Datadog", "AWS CloudWatch", "Kubernetes Troubleshooting", "Linux Networking", "Nginx"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://akash-bora-portfolio-new.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Engineering Blog", "item": "https://akash-bora-portfolio-new.vercel.app/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Kubernetes Observability Stack", "item": "https://akash-bora-portfolio-new.vercel.app/blog/prometheus-grafana-kubernetes-observability.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="/assets/images/logo-icon.png?v=5.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=8.3">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="navbar-pill-container d-flex align-items-center justify-content-between w-100">
+      <a class="navbar-brand" href="/"><img src="/assets/images/logo-banner.png?v=5.0" alt="Akash Bora Logo" class="brand-logo-img" width="176" height="40"></a>
+      <div class="d-flex align-items-center gap-2">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link active" href="/blog/">Blog</a>
+        <a class="nav-link" href="/#projects">Projects</a>
+        <a class="nav-link" href="/#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container flex-grow-1" style="padding-top: 118px; padding-bottom: 64px; max-width: 920px;">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb small mono">
+        <li class="breadcrumb-item"><a href="/" style="color: #CE4F2F; text-decoration: none; font-weight: 600;">Home</a></li>
+        <li class="breadcrumb-item"><a href="/blog/" style="color: #CE4F2F; text-decoration: none; font-weight: 600;">Engineering Blog</a></li>
+        <li class="breadcrumb-item active" aria-current="page" style="color: #1D356D;">Observability Stack</li>
+      </ol>
+    </nav>
+
+    <article class="glass-card">
+      <div class="about-card-badge mb-3"><i class="fa-solid fa-chart-line"></i> OBSERVABILITY &amp; LINUX TROUBLESHOOTING</div>
+      <h1 class="section-title mb-3" style="font-size: clamp(1.7rem, 3vw, 2.3rem);">Kubernetes &amp; Linux Observability with Prometheus, Grafana, Datadog &amp; CloudWatch</h1>
+      <p class="small mono mb-4" style="color: #465E8D;">By <strong>Akash Bora</strong> &bull; DevOps &amp; SRE &bull; Stack: Prometheus, Grafana, Datadog, AWS CloudWatch, Nginx, Linux</p>
+
+      <img src="/assets/images/projects/observability-stack.svg" alt="Prometheus Grafana Datadog and CloudWatch monitoring diagram" class="img-fluid rounded border mb-4" width="800" height="450">
+
+      <h2 class="h4 fw-bold mt-4 mb-2" style="color: #1D356D;">1. Metrics, Logs &amp; Infrastructure Telemetry</h2>
+      <p>
+        Effective observability spans container metrics (Prometheus &amp; kube-state-metrics), cluster dashboards (Grafana SLO/SLA panels), APM/distributed monitoring (Datadog), and AWS-native logs and control-plane metrics (AWS CloudWatch). Combining node-exporter signals with pod resource saturation cuts alert fatigue during production incidents.
+      </p>
+
+      <h2 class="h4 fw-bold mt-4 mb-2" style="color: #1D356D;">2. Kubernetes &amp; Linux Triage Workflow</h2>
+      <ul>
+        <li><strong>Pod Instability:</strong> Inspect <code>kubectl describe pod</code> exit codes (137 for OOMKilled) and previous container logs (<code>--previous</code>) to separate memory limits from application exceptions.</li>
+        <li><strong>Cross-Namespace Networking &amp; Nginx:</strong> Validate CoreDNS resolution, Kubernetes NetworkPolicies, Service endpoint slices, and Nginx upstream timeout thresholds.</li>
+        <li><strong>Linux Node Health:</strong> Correlate <code>vmstat</code>, <code>iostat</code>, <code>df -i</code> (inode exhaustion), and <code>journalctl</code> kernel logs via automated Bash/Python runbooks.</li>
+      </ul>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 mt-4 border-top">
+        <a href="/blog/" class="btn btn-sm btn-about-secondary"><i class="fa-solid fa-arrow-left me-1"></i> All Articles</a>
+        <a href="https://github.com/Akashbora02/DevOps-Projects" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-about-primary">
+          <i class="fa-brands fa-github me-1"></i> View DevOps Repo
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer-custom py-4 mt-auto">
+    <div class="container text-center">
+      <p class="mb-0 text-secondary small">&copy; 2026 <strong>Akash Bora</strong> &bull; <a href="/" class="footer-link-compact">Portfolio</a> &bull; <a href="/blog/" class="footer-link-compact">Blog</a></p>
+    </div>
+  </footer>
+</body>
+</html>

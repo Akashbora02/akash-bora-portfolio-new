@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deploying Production Workloads on AWS EKS with Terraform and Argo CD | Akash Bora</title>
+  <meta name="description" content="Practical architecture guide by Akash Bora covering AWS EKS provisioning with Terraform, Helm chart packaging, GitLab/GitHub CI pipelines, and declarative Argo CD GitOps deployments.">
+  <meta name="author" content="Akash Bora">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://akash-bora-portfolio-new.vercel.app/blog/aws-eks-gitops-argocd-terraform.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Deploying Production Workloads on AWS EKS with Terraform and Argo CD">
+  <meta property="og:description" content="Step-by-step cloud infrastructure pattern for Terraform EKS provisioning, Helm charts, and Argo CD GitOps continuous delivery.">
+  <meta property="og:url" content="https://akash-bora-portfolio-new.vercel.app/blog/aws-eks-gitops-argocd-terraform.html">
+  <meta property="og:image" content="https://akash-bora-portfolio-new.vercel.app/assets/images/projects/gitops-arch.svg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Deploying Production Workloads on AWS EKS with Terraform and Argo CD",
+        "description": "Architecture pattern for provisioning Amazon EKS clusters with Terraform and automating Kubernetes deployments through Helm and Argo CD GitOps.",
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-02",
+        "mainEntityOfPage": "https://akash-bora-portfolio-new.vercel.app/blog/aws-eks-gitops-argocd-terraform.html",
+        "author": {
+          "@type": "Person",
+          "@id": "https://akash-bora-portfolio-new.vercel.app/#person",
+          "name": "Akash Bora",
+          "url": "https://akash-bora-portfolio-new.vercel.app/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Akash Bora"
+        },
+        "keywords": ["AWS EKS", "Terraform", "Argo CD", "GitOps", "Kubernetes", "Helm", "NGINX Ingress"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://akash-bora-portfolio-new.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Engineering Blog", "item": "https://akash-bora-portfolio-new.vercel.app/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "AWS EKS with Terraform & Argo CD", "item": "https://akash-bora-portfolio-new.vercel.app/blog/aws-eks-gitops-argocd-terraform.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="/assets/images/logo-icon.png?v=5.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=8.3">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="navbar-pill-container d-flex align-items-center justify-content-between w-100">
+      <a class="navbar-brand" href="/"><img src="/assets/images/logo-banner.png?v=5.0" alt="Akash Bora Logo" class="brand-logo-img" width="176" height="40"></a>
+      <div class="d-flex align-items-center gap-2">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link active" href="/blog/">Blog</a>
+        <a class="nav-link" href="/#projects">Projects</a>
+        <a class="nav-link" href="/#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container flex-grow-1" style="padding-top: 118px; padding-bottom: 64px; max-width: 920px;">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb small mono">
+        <li class="breadcrumb-item"><a href="/" style="color: #CE4F2F; text-decoration: none; font-weight: 600;">Home</a></li>
+        <li class="breadcrumb-item"><a href="/blog/" style="color: #CE4F2F; text-decoration: none; font-weight: 600;">Engineering Blog</a></li>
+        <li class="breadcrumb-item active" aria-current="page" style="color: #1D356D;">AWS EKS GitOps</li>
+      </ol>
+    </nav>
+
+    <article class="glass-card">
+      <div class="about-card-badge mb-3"><i class="fa-solid fa-code-branch"></i> KUBERNETES &amp; TERRAFORM ARCHITECTURE</div>
+      <h1 class="section-title mb-3" style="font-size: clamp(1.7rem, 3vw, 2.3rem);">Deploying Production Workloads on AWS EKS with Terraform and Argo CD</h1>
+      <p class="small mono mb-4" style="color: #465E8D;">By <strong>Akash Bora</strong> &bull; Cloud &amp; DevOps Engineer &bull; Stack: AWS EKS, Terraform, Helm, Argo CD, NGINX Ingress</p>
+
+      <img src="/assets/images/projects/gitops-arch.svg" alt="AWS EKS Terraform and Argo CD GitOps workflow diagram" class="img-fluid rounded border mb-4" width="800" height="450">
+
+      <h2 class="h4 fw-bold mt-4 mb-2" style="color: #1D356D;">1. Infrastructure Foundation with Terraform</h2>
+      <p>
+        Separating infrastructure provisioning from application delivery prevents cluster configuration drift and keeps changes auditable. Terraform manages the AWS VPC (public and private subnets across multiple Availability Zones), NAT Gateways, IAM roles for service accounts (IRSA), managed EKS node groups, and remote state locking using S3 and DynamoDB.
+      </p>
+
+      <h2 class="h4 fw-bold mt-4 mb-2" style="color: #1D356D;">2. Packaging Services with Helm &amp; CI Pipelines</h2>
+      <p>
+        During Continuous Integration in Jenkins, GitHub Actions, or GitLab CI/CD, multi-stage Docker builds keep runtime images minimal. Static analysis with SonarQube and vulnerability scanning via Trivy run before pushing images to Amazon ECR, and the image tag is updated cleanly in the Helm values repository.
+      </p>
+
+      <h2 class="h4 fw-bold mt-4 mb-2" style="color: #1D356D;">3. Declarative Reconciliation via Argo CD GitOps</h2>
+      <p>
+        Instead of granting CI runners direct cluster-admin <code>kubectl</code> credentials over public endpoints, an in-cluster Argo CD controller watches the GitOps repository over pull-based reconciliation. Any manual edit in the cluster triggers drift detection and optional automated self-healing, while rollbacks become a deterministic Git revert.
+      </p>
+
+      <div class="p-3 rounded mt-4" style="background: #1D356D; color: #EFE8DD;">
+        <div class="small mono mb-2" style="color: #BEDEFF;">Example Argo CD Application Spec</div>
+<pre class="mb-0 small mono" style="color: #EFE8DD; overflow-x: auto;">apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: prod-microservices
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Akashbora02/argocd-in-one-shot
+    targetRevision: HEAD
+    path: charts/app
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: production
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true</pre>
+      </div>
+
+      <h2 class="h4 fw-bold mt-4 mb-2" style="color: #1D356D;">4. Production Guardrails: HPA, Liveness Probes &amp; Ingress</h2>
+      <ul>
+        <li>Configure CPU/memory <code>requests</code> and <code>limits</code> alongside Horizontal Pod Autoscaler (HPA) policies before production cutover.</li>
+        <li>Separate NGINX Ingress rules by namespace with TLS termination and strict security headers.</li>
+        <li>Validate rollout health with readiness probes so traffic never routes to uninitialized pods during rolling updates.</li>
+      </ul>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 mt-4 border-top">
+        <a href="/blog/" class="btn btn-sm btn-about-secondary"><i class="fa-solid fa-arrow-left me-1"></i> All Articles</a>
+        <a href="https://github.com/Akashbora02/argocd-in-one-shot" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-about-primary">
+          <i class="fa-brands fa-github me-1"></i> View Reference Repo
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer-custom py-4 mt-auto">
+    <div class="container text-center">
+      <p class="mb-0 text-secondary small">&copy; 2026 <strong>Akash Bora</strong> &bull; <a href="/" class="footer-link-compact">Portfolio</a> &bull; <a href="/blog/" class="footer-link-compact">Blog</a></p>
+    </div>
+  </footer>
+</body>
+</html>

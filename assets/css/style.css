@@ -2488,3 +2488,44 @@ html, body {
     text-align: center;
   }
 }
+
+/* ==========================================================================
+   TECHNICAL ENGINEERING Q&A (AEO / AIO ACCORDION)
+   ========================================================================== */
+.faq-accordion-custom .accordion-item {
+  background: #FFFFFF;
+  border: 1.5px solid #A6C8E2;
+  border-radius: 12px !important;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.faq-accordion-custom .accordion-button {
+  background: #FFFFFF;
+  color: #1D356D;
+  font-weight: 700;
+  font-size: 0.94rem;
+  padding: 14px 18px;
+  box-shadow: none;
+}
+
+.faq-accordion-custom .accordion-button:not(.collapsed) {
+  background: #1D356D;
+  color: #EFE8DD;
+}
+
+.faq-accordion-custom .accordion-button::after {
+  filter: none;
+}
+
+.faq-accordion-custom .accordion-button:not(.collapsed)::after {
+  filter: invert(1);
+}
+
+.faq-accordion-custom .accordion-body {
+  background: #EFE8DD;
+  color: #1D356D;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  padding: 14px 18px;
+}

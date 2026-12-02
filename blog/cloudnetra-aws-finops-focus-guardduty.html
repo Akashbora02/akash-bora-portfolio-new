@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudNetra FinOps (FOCUS 1.2) &amp; Multi-Account AWS Security (GuardDuty, Security Hub) | Akash Bora</title>
+  <meta name="description" content="Engineering guide on centralized AWS cost optimization with FOCUS 1.2, cost forecasting, multi-account IAM onboarding, and AWS GuardDuty, Security Hub, and Prowler integration in CloudNetra.">
+  <meta name="author" content="Akash Bora">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://akash-bora-portfolio-new.vercel.app/blog/cloudnetra-aws-finops-focus-guardduty.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CloudNetra FinOps (FOCUS 1.2) &amp; Multi-Account AWS Security with GuardDuty">
+  <meta property="og:description" content="How multi-account AWS governance combines IAM External ID onboarding, FOCUS 1.2 FinOps normalization, GuardDuty, Security Hub, and Prowler.">
+  <meta property="og:url" content="https://akash-bora-portfolio-new.vercel.app/blog/cloudnetra-aws-finops-focus-guardduty.html">
+  <meta property="og:image" content="https://akash-bora-portfolio-new.vercel.app/assets/images/projects/devsecops-pipeline.svg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Centralizing AWS FinOps (FOCUS 1.2) & Multi-Account Security (GuardDuty, Security Hub, Prowler)",
+        "description": "Technical overview of AWS multi-account onboarding, CloudNetra observability & FinOps pipelines using FOCUS 1.2, and threat/posture telemetry with GuardDuty and Security Hub.",
+        "datePublished": "2026-12-02",
+        "dateModified": "2026-12-02",
+        "mainEntityOfPage": "https://akash-bora-portfolio-new.vercel.app/blog/cloudnetra-aws-finops-focus-guardduty.html",
+        "author": {
+          "@type": "Person",
+          "@id": "https://akash-bora-portfolio-new.vercel.app/#person",
+          "name": "Akash Bora",
+          "url": "https://akash-bora-portfolio-new.vercel.app/"
+        },
+        "keywords": ["CloudNetra", "AWS FinOps", "FOCUS 1.2", "AWS GuardDuty", "Security Hub", "Prowler", "Cost Forecasting"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://akash-bora-portfolio-new.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Engineering Blog", "item": "https://akash-bora-portfolio-new.vercel.app/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "CloudNetra FinOps & GuardDuty Security", "item": "https://akash-bora-portfolio-new.vercel.app/blog/cloudnetra-aws-finops-focus-guardduty.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="/assets/images/logo-icon.png?v=5.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=8.3">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="navbar-pill-container d-flex align-items-center justify-content-between w-100">
+      <a class="navbar-brand" href="/"><img src="/assets/images/logo-banner.png?v=5.0" alt="Akash Bora Logo" class="brand-logo-img" width="176" height="40"></a>
+      <div class="d-flex align-items-center gap-2">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link active" href="/blog/">Blog</a>
+        <a class="nav-link" href="/#projects">Projects</a>
+        <a class="nav-link" href="/#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container flex-grow-1" style="padding-top: 118px; padding-bottom: 64px; max-width: 920px;">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb small mono">
+        <li class="breadcrumb-item"><a href="/" style="color: #CE4F2F; text-decoration: none; font-weight: 600;">Home</a></li>
+        <li class="breadcrumb-item"><a href="/blog/" style="color: #CE4F2F; text-decoration: none; font-weight: 600;">Engineering Blog</a></li>
+        <li class="breadcrumb-item active" aria-current="page" style="color: #1D356D;">CloudNetra FinOps &amp; AWS Security</li>
+      </ol>
+    </nav>
+
+    <article class="glass-card">
+      <div class="about-card-badge mb-3"><i class="fa-solid fa-shield-halved"></i> FINOPS &amp; MULTI-ACCOUNT SECURITY</div>
+      <h1 class="section-title mb-3" style="font-size: clamp(1.7rem, 3vw, 2.3rem);">Multi-Account AWS Security &amp; FinOps: GuardDuty, Security Hub, Prowler &amp; FOCUS 1.2</h1>
+      <p class="small mono mb-4" style="color: #465E8D;">By <strong>Akash Bora</strong> &bull; Cloud Engineer &bull; Stack: CloudNetra, AWS IAM, GuardDuty, Security Hub, Prowler, FOCUS 1.2</p>
+
+      <h2 class="h4 fw-bold mt-4 mb-2" style="color: #1D356D;">1. Least-Privilege Multi-Account AWS Onboarding</h2>
+      <p>
+        In multi-account AWS organizations, onboarding workload accounts safely requires declarative CloudFormation StackSets or Terraform templates that provision read-only cross-account IAM roles protected by unique <code>ExternalId</code> conditions. Static IAM access keys are avoided entirely in favor of short-lived STS AssumeRole sessions.
+      </p>
+
+      <h2 class="h4 fw-bold mt-4 mb-2" style="color: #1D356D;">2. Standardized Cloud Cost Visibility with FOCUS 1.2</h2>
+      <p>
+        Building FinOps telemetry inside CloudNetra centers on ingesting billing exports formatted to the <strong>FinOps Open Cost &amp; Usage Specification (FOCUS 1.2)</strong> alongside AWS CUR 2.0 exports. Normalizing effective cost, billed cost, commitment discounts, and resource tags into partitioned PostgreSQL / TimescaleDB tables enables accurate chargeback, idle-resource detection (unattached EBS volumes, idle Elastic IPs, over-provisioned compute), and cost forecasting.
+      </p>
+
+      <h2 class="h4 fw-bold mt-4 mb-2" style="color: #1D356D;">3. Unified Threat &amp; Posture Telemetry: GuardDuty, Security Hub &amp; Prowler</h2>
+      <ul>
+        <li><strong>AWS GuardDuty:</strong> Continuous threat detection across CloudTrail management events, VPC Flow Logs, DNS logs, and EKS audit logs.</li>
+        <li><strong>AWS Security Hub:</strong> Centralized aggregation and prioritization of findings using CIS AWS Foundations and AWS Foundational Security Best Practices.</li>
+        <li><strong>Prowler Compliance Audits:</strong> Deep automated posture assessments verifying encryption at rest, public S3 exposure, overly permissive security groups, and IAM hygiene.</li>
+      </ul>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 mt-4 border-top">
+        <a href="/blog/" class="btn btn-sm btn-about-secondary"><i class="fa-solid fa-arrow-left me-1"></i> All Articles</a>
+        <a href="/#experience" class="btn btn-sm btn-about-primary"><i class="fa-solid fa-briefcase me-1"></i> View Experience</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer-custom py-4 mt-auto">
+    <div class="container text-center">
+      <p class="mb-0 text-secondary small">&copy; 2026 <strong>Akash Bora</strong> &bull; <a href="/" class="footer-link-compact">Portfolio</a> &bull; <a href="/blog/" class="footer-link-compact">Blog</a></p>
+    </div>
+  </footer>
+</body>
+</html>
