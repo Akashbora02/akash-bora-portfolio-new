@@ -21,27 +21,27 @@
 
   const THEMES = {
     neural: {
-      coreColor: 0xFF653F,
-      innerColor: 0x3730AA,
-      ringColor: 0x4F46E5,
-      particleColor: 0xFF653F,
-      speed: 0.9,
+      coreColor: 0x1D356D,
+      innerColor: 0xCE4F2F,
+      ringColor: 0xA6C8E2,
+      particleColor: 0x1D356D,
+      speed: 0.75,
       label: 'Infra Topology'
     },
     cloud: {
-      coreColor: 0xFF653F,
-      innerColor: 0x3730AA,
-      ringColor: 0xC7D2FE,
-      particleColor: 0xFF653F,
-      speed: 0.8,
+      coreColor: 0x1D356D,
+      innerColor: 0xCE4F2F,
+      ringColor: 0xA6C8E2,
+      particleColor: 0xCE4F2F,
+      speed: 0.75,
       label: 'Cloud Network Mesh'
     },
     k8s: {
-      coreColor: 0x3730AA,
-      innerColor: 0xFF653F,
-      ringColor: 0xFF653F,
-      particleColor: 0xC7D2FE,
-      speed: 1.1,
+      coreColor: 0xCE4F2F,
+      innerColor: 0x1D356D,
+      ringColor: 0xA6C8E2,
+      particleColor: 0x1D356D,
+      speed: 0.9,
       label: 'Kubernetes Mesh'
     }
   };
@@ -139,14 +139,14 @@
     );
     centralCore.add(innerCore);
 
-    // Core Center Glowing Point
-    const pointLightGeo = new THREE.SphereGeometry(0.8, 12, 12);
+    // Core Center Accent Point
+    const pointLightGeo = new THREE.SphereGeometry(0.65, 12, 12);
     const pointLightMesh = new THREE.Mesh(
       pointLightGeo,
       new THREE.MeshBasicMaterial({
-        color: 0xFFFFFF,
+        color: 0xCE4F2F,
         transparent: true,
-        opacity: 0.85
+        opacity: 0.7
       })
     );
     centralCore.add(pointLightMesh);
@@ -157,9 +157,9 @@
     orbitGroup = new THREE.Group();
 
     const ringConfigs = [
-      { radius: 6.6, tube: 0.032, rotX: Math.PI / 3, rotY: Math.PI / 6, speed: 0.007, color: 0x00E5FF, region: 'AWS us-east-1' },
-      { radius: 8.8, tube: 0.028, rotX: -Math.PI / 4, rotY: Math.PI / 4, speed: -0.005, color: 0x8B5CF6, region: 'AWS eu-west-1' },
-      { radius: 10.8, tube: 0.024, rotX: Math.PI / 2.2, rotY: -Math.PI / 8, speed: 0.004, color: 0x38BDF8, region: 'AWS ap-south-1' }
+      { radius: 6.6, tube: 0.032, rotX: Math.PI / 3, rotY: Math.PI / 6, speed: 0.007, color: 0x1D356D, region: 'AWS us-east-1' },
+      { radius: 8.8, tube: 0.028, rotX: -Math.PI / 4, rotY: Math.PI / 4, speed: -0.005, color: 0xCE4F2F, region: 'AWS eu-west-1' },
+      { radius: 10.8, tube: 0.024, rotX: Math.PI / 2.2, rotY: -Math.PI / 8, speed: 0.004, color: 0xA6C8E2, region: 'AWS ap-south-1' }
     ];
 
     ringConfigs.forEach((cfg) => {

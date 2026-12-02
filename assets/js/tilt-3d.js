@@ -69,9 +69,9 @@
         // Apply 3D transform with perspective
         card.style.transform = `perspective(1000px) translateY(${state.currentTranslateY.toFixed(2)}px) rotateX(${state.currentRotX.toFixed(2)}deg) rotateY(${state.currentRotY.toFixed(2)}deg) scale3d(${state.currentScale.toFixed(3)}, ${state.currentScale.toFixed(3)}, ${state.currentScale.toFixed(3)})`;
 
-        // Apply specular glare highlight
+        // Apply subtle warm glare highlight matched to palette
         glare.style.opacity = state.currentGlareOpacity.toFixed(3);
-        glare.style.background = `radial-gradient(circle at ${state.glarePercentX.toFixed(1)}% ${state.glarePercentY.toFixed(1)}%, rgba(0, 229, 255, 0.18) 0%, rgba(99, 102, 241, 0.08) 45%, transparent 75%)`;
+        glare.style.background = `radial-gradient(circle at ${state.glarePercentX.toFixed(1)}% ${state.glarePercentY.toFixed(1)}%, rgba(190, 222, 255, 0.25) 0%, rgba(206, 79, 47, 0.08) 45%, transparent 75%)`;
 
         // Calculate motion delta to determine whether animation loop should continue
         const delta = Math.abs(state.targetRotX - state.currentRotX) +

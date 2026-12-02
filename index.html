@@ -116,9 +116,12 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <!-- Custom Stylesheet (Versioned for Instant Mobile Updates) -->
-  <link rel="stylesheet" href="assets/css/style.css?v=7.0">
+  <link rel="stylesheet" href="assets/css/style.css?v=8.0">
 </head>
 <body>
+
+  <!-- Scroll Progress Indicator (Driven by Motion / Framer Motion) -->
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
 
   <!-- Particle Background Network Canvas -->
   <canvas id="particle-canvas"></canvas>
@@ -193,19 +196,6 @@
             Results-driven <strong>DevOps Engineer</strong> with <strong>2+ years of experience</strong> in Linux systems and cloud-native environments. Skilled in building <strong>CI/CD pipelines</strong>, managing <strong>Kubernetes workloads</strong>, and automating infrastructure using <strong>Terraform</strong> with <strong>AWS</strong> and <strong>GitOps</strong>.
           </p>
 
-          <!-- Recruiter CTA Action Buttons -->
-          <div class="hero-cta-group mb-4 d-flex flex-wrap gap-3 align-items-center">
-            <a href="#projects" class="btn btn-primary-glow">
-              <i class="fa-solid fa-layer-group me-2"></i> View Projects
-            </a>
-            <a href="assets/docs/Akash_Bora_Resume.pdf" download="Akash_Bora_DevOps_Resume.pdf" class="btn btn-outline-resume" target="_blank" title="Download Resume (PDF)">
-              <i class="fa-solid fa-file-pdf me-2" style="color: #FF653F;"></i> Download Resume
-            </a>
-            <a href="#contact" class="btn btn-outline-cyan">
-              <i class="fa-solid fa-paper-plane me-2 text-cyan"></i> Get In Touch
-            </a>
-          </div>
-
           <!-- Clear, High-Impact 1-Line Profile Sub-Points -->
           <div class="hero-profile-highlights mb-4">
             <div class="hero-highlight-point" title="Current Role: DevOps Engineer @ Hisan Labs Pvt. Ltd.">
@@ -249,18 +239,12 @@
 
         <!-- Right: Interactive Cloud Shell Terminal & 3D Topology HUD -->
         <div class="col-lg-6">
-          <div class="terminal-3d-header d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+          <div class="terminal-3d-header d-flex align-items-center justify-content-between gap-2 mb-2">
             <div class="d-flex align-items-center gap-2 text-cyan font-mono small fw-bold">
               <i class="fa-solid fa-cube"></i>
-              <span class="d-none d-sm-inline">3D INTERACTIVE TOPOLOGY</span>
+              <span>3D INTERACTIVE TOPOLOGY</span>
             </div>
-            
-            <!-- 3D Scene Mode Selector -->
-            <div class="hero-3d-controls mb-0">
-              <button class="btn-3d-mode active" data-mode="neural" title="Switch to Cloud Network Mesh"><i class="fa-solid fa-network-wired"></i> Infra</button>
-              <button class="btn-3d-mode" data-mode="cloud" title="Switch to AWS Cloud Mesh"><i class="fa-brands fa-aws"></i> Cloud</button>
-              <button class="btn-3d-mode" data-mode="k8s" title="Switch to Kubernetes Pod Mesh"><i class="fa-solid fa-dharmachakra"></i> K8s</button>
-            </div>
+            <span class="badge-topology-live mono"><i class="fa-solid fa-terminal me-1"></i> Interactive Cloud Shell</span>
           </div>
 
           <div class="terminal-window">
@@ -274,7 +258,7 @@
                 <i class="fa-solid fa-terminal" style="color: var(--accent-cyan);"></i> akash@cloud-shell ~ (aws: us-east-1)
               </div>
               <div>
-                <span class="badge bg-dark text-cyan border border-cyan-subtle" style="font-size: 0.7rem;">K8s: v1.28</span>
+                <span class="badge k8s-version-badge">K8s: v1.28</span>
               </div>
             </div>
             
@@ -282,7 +266,7 @@
               <!-- Terminal content dynamically populated by terminal.js -->
             </div>
 
-            <div class="p-3 border-top" style="background: #141D2E; border-color: rgba(55, 48, 170, 0.55) !important;">
+            <div class="p-3 terminal-input-footer">
               <div class="terminal-input-row">
                 <span class="terminal-prompt">akash@devops-node</span>:<span class="terminal-path">~/infra</span>$&nbsp;
                 <input type="text" id="terminal-input" class="terminal-input" placeholder="type 'help', 'skills', 'experience', 'contact'..." autocomplete="off">
@@ -347,8 +331,8 @@
               <div class="about-card-badge">
                 <i class="fa-solid fa-code-branch"></i> ENGINEERING IDENTITY
               </div>
-              <h3 class="fw-bold mb-3 text-white">Akash Bora</h3>
-              <p class="fw-semibold mb-3 mono" style="color: #FF653F;">DevOps Engineer • Pune, Maharashtra</p>
+              <h3 class="fw-bold mb-3">Akash Bora</h3>
+              <p class="fw-semibold mb-3 mono" style="color: #CE4F2F;">DevOps Engineer • Pune, Maharashtra</p>
               
               <p class="about-summary-text">
                 Results-driven DevOps Engineer with <strong>2+ years of experience</strong> in Linux systems and cloud-native environments. Skilled in building CI/CD pipelines, managing Kubernetes workloads, and automating infrastructure using Terraform. Hands-on experience with AWS and GitOps practices, with a strong focus on system reliability, scalability, and automation.
@@ -361,15 +345,15 @@
 
               <div class="row g-2 mb-3">
                 <div class="col-sm-6">
-                  <div class="p-2 rounded bg-dark border border-secondary-subtle">
-                    <small class="text-muted d-block">Location</small>
-                    <span class="fw-semibold text-light small"><i class="fa-solid fa-location-dot text-danger me-1"></i> Pune, Maharashtra</span>
+                  <div class="p-2 rounded about-mini-box">
+                    <small class="about-mini-label d-block">Location</small>
+                    <span class="fw-semibold about-mini-val small"><i class="fa-solid fa-location-dot me-1" style="color: #CE4F2F;"></i> Pune, Maharashtra</span>
                   </div>
                 </div>
                 <div class="col-sm-6">
-                  <div class="p-2 rounded bg-dark border border-secondary-subtle">
-                    <small class="text-muted d-block">Education</small>
-                    <span class="fw-semibold text-light small"><i class="fa-solid fa-graduation-cap text-info me-1"></i> M.Sc. &amp; B.Sc. in CS</span>
+                  <div class="p-2 rounded about-mini-box">
+                    <small class="about-mini-label d-block">Education</small>
+                    <span class="fw-semibold about-mini-val small"><i class="fa-solid fa-graduation-cap me-1" style="color: #1D356D;"></i> M.Sc. &amp; B.Sc. in CS</span>
                   </div>
                 </div>
               </div>
@@ -449,7 +433,7 @@
   <!-- ==========================================================================
        TECHNICAL SKILLS MATRIX
        ========================================================================== -->
-  <section id="skills" class="section-wrapper" style="background: #131B2E;">
+  <section id="skills" class="section-wrapper section-alt-ice">
     <div class="container">
       <div class="text-center section-header">
         <span class="section-tag"><i class="fa-solid fa-microchip"></i> Tech Stack &amp; Arsenal</span>
@@ -527,12 +511,12 @@
         <!-- 4. CI/CD & DevSecOps -->
         <div class="skill-category-card" data-category="cicd">
           <div class="skill-cat-header">
-            <div class="skill-cat-icon"><i class="fa-solid fa-shield-halved" style="color: #FF653F;"></i></div>
+            <div class="skill-cat-icon"><i class="fa-solid fa-shield-halved" style="color: #CE4F2F;"></i></div>
             <h3 class="skill-cat-title">CI/CD &amp; DevSecOps</h3>
           </div>
           <div class="skill-badge-list">
             <span class="skill-badge"><i class="devicon-jenkins-line" style="color: #D24939;"></i> Jenkins Pipelines</span>
-            <span class="skill-badge"><i class="fa-brands fa-github text-light"></i> GitHub Actions</span>
+            <span class="skill-badge"><i class="fa-brands fa-github"></i> GitHub Actions</span>
             <span class="skill-badge"><i class="devicon-gitlab-plain colored"></i> GitLab CI/CD</span>
             <span class="skill-badge"><i class="devicon-argocd-plain colored"></i> Declarative GitOps</span>
             <span class="skill-badge"><i class="fa-solid fa-magnifying-glass-chart text-info"></i> SonarQube (SAST)</span>
@@ -555,7 +539,7 @@
             <span class="skill-badge"><i class="fa-solid fa-triangle-exclamation text-danger"></i> CrashLoop &amp; OOM Debug</span>
             <span class="skill-badge"><i class="fa-solid fa-network-wired text-cyan"></i> Cross-NS DNS Triage</span>
             <span class="skill-badge"><i class="devicon-git-plain colored"></i> Git &amp; Branching</span>
-            <span class="skill-badge"><i class="fa-brands fa-github text-light"></i> GitHub</span>
+            <span class="skill-badge"><i class="fa-brands fa-github"></i> GitHub</span>
             <span class="skill-badge"><i class="devicon-gitlab-plain colored"></i> GitLab</span>
           </div>
         </div>
@@ -597,13 +581,13 @@
       <div class="pipeline-visualizer-card">
         
         <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
-          <span class="text-light fw-bold small mono"><i class="fa-solid fa-circle-play text-cyan me-1"></i> Interactive Pipeline Simulator</span>
+          <span class="fw-bold small mono" style="color: #EFE8DD;"><i class="fa-solid fa-circle-play me-1" style="color: #BEDEFF;"></i> Interactive Pipeline Simulator</span>
           <div class="d-flex align-items-center gap-2 flex-wrap">
             <button id="btn-simulate-pipeline" class="btn btn-sm btn-outline-cyan mono" style="font-size: 0.78rem; border-radius: 999px;">
               <i class="fa-solid fa-play me-1"></i> Simulate Pipeline Flow
             </button>
-            <span class="badge bg-info-subtle text-info border border-info-subtle d-inline-flex d-md-none mono"><i class="fa-solid fa-arrows-left-right me-1"></i> Swipe 6 Stages</span>
-            <span class="badge bg-success-subtle text-success border border-success-subtle mono">Auto-Trigger Active</span>
+            <span class="badge d-inline-flex d-md-none mono" style="background: #BEDEFF; color: #1D356D;"><i class="fa-solid fa-arrows-left-right me-1"></i> Swipe 6 Stages</span>
+            <span class="badge mono" style="background: #EFE8DD; color: #1D356D;">Auto-Trigger Active</span>
           </div>
         </div>
 
@@ -620,7 +604,7 @@
           </div>
 
           <div class="pipeline-step-node" data-step="step-sast">
-            <div class="step-node-icon"><i class="fa-solid fa-magnifying-glass-chart" style="color: #818CF8;"></i></div>
+            <div class="step-node-icon"><i class="fa-solid fa-magnifying-glass-chart" style="color: #1D356D;"></i></div>
             <span class="step-node-title">2. SAST Scan</span>
             <span class="step-node-tool">SonarQube Gate</span>
           </div>
@@ -644,7 +628,7 @@
           </div>
 
           <div class="pipeline-step-node" data-step="step-ai-sre">
-            <div class="step-node-icon"><i class="fa-solid fa-shield-virus" style="color: #10B981;"></i></div>
+            <div class="step-node-icon"><i class="fa-solid fa-shield-virus" style="color: #15803D;"></i></div>
             <span class="step-node-title">6. Auto-Remediation</span>
             <span class="step-node-tool">Argo CD Rollback</span>
           </div>
@@ -652,9 +636,9 @@
 
         <!-- Live Step Console Output -->
         <div class="pipeline-live-console" id="pipeline-console-output">
-[00:01] <span style="color:#C7D2FE">GIT REPO:</span> Commit triggered by Akash Bora on branch <span style="color:#FF653F">main</span>
+[00:01] <span style="color:#BEDEFF">GIT REPO:</span> Commit triggered by Akash Bora on branch <span style="color:#CE4F2F; background:#EFE8DD; padding:0 5px; border-radius:4px; font-weight:700;">main</span>
 [00:03] Webhook dispatched to GitHub Actions / GitLab CI
-[00:04] Syntax checking &amp; YAML linter completed: <span style="color:#10B981">PASSED (0 errors)</span>
+[00:04] Syntax checking &amp; YAML linter completed: <span style="color:#86EFAC">PASSED (0 errors)</span>
         </div>
 
       </div>
@@ -665,7 +649,7 @@
   <!-- ==========================================================================
        PROFESSIONAL EXPERIENCE TIMELINE
        ========================================================================== -->
-  <section id="experience" class="section-wrapper" style="background: #131B2E;">
+  <section id="experience" class="section-wrapper section-alt-ice">
     <div class="container">
       <div class="text-center section-header">
         <span class="section-tag"><i class="fa-solid fa-briefcase"></i> Work History</span>
@@ -686,7 +670,7 @@
                 <div class="exp-header d-flex justify-content-between align-items-center flex-wrap gap-2">
                   <div>
                     <h3 class="exp-role mb-1">DevOps Engineer</h3>
-                    <div class="exp-company"><i class="fa-solid fa-dharmachakra text-cyan me-1"></i> Hisan Labs Pvt. Ltd. <span class="badge bg-dark text-info border border-info-subtle ms-2">Full-time</span></div>
+                    <div class="exp-company"><i class="fa-solid fa-dharmachakra text-cyan me-1"></i> Hisan Labs Pvt. Ltd. <span class="badge exp-type-badge ms-2">Full-time</span></div>
                   </div>
                   <div class="text-md-end">
                     <span class="exp-duration-badge mb-1 d-inline-block">May 2025 – Present</span>
@@ -713,7 +697,7 @@
                 <div class="exp-header d-flex justify-content-between align-items-center flex-wrap gap-2">
                   <div>
                     <h3 class="exp-role mb-1">Linux Engineer (DevOps &amp; Automation)</h3>
-                    <div class="exp-company"><i class="fa-solid fa-server text-info me-1"></i> Tradetron. <span class="badge bg-dark text-success border border-success-subtle ms-2">Full-time</span></div>
+                    <div class="exp-company"><i class="fa-solid fa-server text-cyan me-1"></i> Tradetron. <span class="badge exp-type-badge ms-2">Full-time</span></div>
                   </div>
                   <div class="text-md-end">
                     <span class="exp-duration-badge mb-1 d-inline-block">Jan 2023 – Jan 2024 · 1 yr</span>
@@ -879,7 +863,7 @@
   <!-- ==========================================================================
        CERTIFICATIONS & EDUCATION
        ========================================================================== -->
-  <section id="certifications" class="section-wrapper" style="background: #131B2E;">
+  <section id="certifications" class="section-wrapper section-alt-ice">
     <div class="container">
       <div class="text-center section-header">
         <span class="section-tag"><i class="fa-solid fa-award"></i> Credentials &amp; Academics</span>
@@ -898,22 +882,22 @@
               </div>
               <div class="col-sm-8">
                 <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                  <span class="badge bg-warning text-dark fw-bold">OFFICIAL INDUSTRY CERTIFICATION</span>
-                  <span class="badge bg-success-subtle text-success border border-success-subtle">Verified Credential</span>
+                  <span class="badge cert-badge-primary fw-bold">OFFICIAL INDUSTRY CERTIFICATION</span>
+                  <span class="badge cert-badge-verified">Verified Credential</span>
                 </div>
                 <h3 class="cert-title fs-5 mb-1">AWS Certified Solutions Architect – Professional</h3>
-                <div class="cert-org mb-2"><i class="fa-brands fa-aws me-1 text-warning"></i> Amazon Web Services (AWS)</div>
+                <div class="cert-org mb-2"><i class="fa-brands fa-aws me-1"></i> Amazon Web Services (AWS)</div>
                 
-                <p class="text-light-subtle small mb-3">
+                <p class="cert-desc small mb-3">
                   Validates advanced technical skills in designing distributed systems, multi-tier AWS architectures, high availability, cost optimization, multi-account governance, and disaster recovery.
                 </p>
 
-                <div class="pt-2 border-top border-secondary-subtle d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div class="pt-2 cert-footer-bar d-flex justify-content-between align-items-center flex-wrap gap-2">
                   <div class="cert-meta-item small">
-                    <i class="fa-solid fa-shield-check text-warning"></i>
+                    <i class="fa-solid fa-shield-check" style="color: #CE4F2F;"></i>
                     <span><strong>Level:</strong> Professional Tier</span>
                   </div>
-                  <a href="https://www.linkedin.com/in/akash-bora/details/certifications/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-cyan">
+                  <a href="https://www.linkedin.com/in/akash-bora/details/certifications/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-cert-verify">
                     <i class="fa-solid fa-arrow-up-right-from-square me-1"></i> Verify on LinkedIn
                   </a>
                 </div>
@@ -926,14 +910,14 @@
         <div class="col-lg-6">
           <div class="d-flex flex-column gap-3 h-100">
             <div class="edu-card flex-fill">
-              <div class="edu-year"><i class="fa-solid fa-graduation-cap me-1 text-cyan"></i> Graduated 2022</div>
+              <div class="edu-year"><i class="fa-solid fa-graduation-cap me-1"></i> Graduated 2022</div>
               <h4 class="edu-degree fs-5 mb-1">Master of Science (M.Sc.) in Computer Science</h4>
-              <div class="edu-field small text-light-subtle">Advanced distributed computing, operating system internals, computer networks, and enterprise database systems.</div>
+              <div class="edu-field small">Advanced distributed computing, operating system internals, computer networks, and enterprise database systems.</div>
             </div>
             <div class="edu-card flex-fill">
-              <div class="edu-year"><i class="fa-solid fa-graduation-cap me-1 text-cyan"></i> Graduated 2020</div>
+              <div class="edu-year"><i class="fa-solid fa-graduation-cap me-1"></i> Graduated 2020</div>
               <h4 class="edu-degree fs-5 mb-1">Bachelor of Science (B.Sc.) in Computer Science</h4>
-              <div class="edu-field small text-light-subtle">Core foundations in algorithms, Linux system administration, relational databases, and software engineering.</div>
+              <div class="edu-field small">Core foundations in algorithms, Linux system administration, relational databases, and software engineering.</div>
             </div>
           </div>
         </div>
@@ -945,9 +929,69 @@
 
 
   <!-- ==========================================================================
+       ENGAGING CLOUD & DEVOPS RECRUITER CTA SECTION
+       ========================================================================== -->
+  <section id="hire-cta" class="section-wrapper cta-band-wrapper">
+    <div class="container">
+      <div class="cta-recruiter-banner">
+        <div class="cta-banner-pattern" aria-hidden="true"></div>
+        <div class="row align-items-center g-4 position-relative" style="z-index: 2;">
+          <div class="col-lg-7">
+            <div class="cta-availability-pill mb-3">
+              <span class="cta-pulse-dot"></span>
+              <span>HIRING FOR CLOUD &amp; DEVOPS ENGINEER? &bull; PUNE / REMOTE</span>
+            </div>
+            <h2 class="cta-headline mb-3">
+              Scale Your AWS, Kubernetes &amp; CI/CD Pipelines With Zero-Downtime Reliability
+            </h2>
+            <p class="cta-subcopy mb-4">
+              With <strong>2+ years of hands-on Linux, Terraform, Kubernetes (EKS/GKE), and GitOps experience</strong>, I help engineering teams cut deployment times by <strong>40%</strong>, lower incident MTTR by <strong>30%</strong>, and eliminate manual operational toil.
+            </p>
+            <div class="cta-capability-strip">
+              <span class="cta-cap-chip"><i class="fa-brands fa-aws"></i> AWS &amp; Terraform IaC</span>
+              <span class="cta-cap-chip"><i class="devicon-kubernetes-plain"></i> EKS / GKE &amp; Argo CD</span>
+              <span class="cta-cap-chip"><i class="fa-solid fa-shield-halved"></i> Jenkins / GitLab &amp; Trivy</span>
+              <span class="cta-cap-chip"><i class="fa-brands fa-linux"></i> RHEL / Ubuntu &amp; Grafana</span>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="cta-action-panel">
+              <div class="cta-panel-header mb-3">
+                <span class="mono cta-panel-kicker">FAST RECRUITER ACCESS</span>
+                <div class="cta-panel-title">Ready for Technical Interviews</div>
+              </div>
+              <div class="d-grid gap-2">
+                <a href="assets/docs/Akash_Bora_Resume.pdf" download="Akash_Bora_DevOps_Resume.pdf" target="_blank" class="btn cta-btn-primary motion-btn">
+                  <i class="fa-solid fa-file-arrow-down me-2"></i> Download Resume (PDF)
+                </a>
+                <a href="mailto:akashbora0082@gmail.com?subject=Cloud%20%26%20DevOps%20Engineer%20Interview%20-%20Akash%20Bora" class="btn cta-btn-secondary motion-btn">
+                  <i class="fa-solid fa-calendar-check me-2"></i> Schedule Interview via Email
+                </a>
+              </div>
+              <div class="d-flex gap-2 mt-3 pt-3 cta-panel-links">
+                <a href="https://www.linkedin.com/in/akash-bora/" target="_blank" rel="noopener noreferrer" class="btn cta-btn-mini flex-fill motion-btn">
+                  <i class="fa-brands fa-linkedin-in me-1"></i> LinkedIn
+                </a>
+                <a href="https://github.com/Akashbora02" target="_blank" rel="noopener noreferrer" class="btn cta-btn-mini flex-fill motion-btn">
+                  <i class="fa-brands fa-github me-1"></i> GitHub
+                </a>
+                <a href="#projects" class="btn cta-btn-mini flex-fill motion-btn">
+                  <i class="fa-solid fa-diagram-project me-1"></i> Projects
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================================
        CONTACT SECTION
        ========================================================================== -->
-  <section id="contact" class="section-wrapper">
+  <section id="contact" class="section-wrapper section-alt-ice">
     <div class="container">
       <div class="text-center section-header">
         <span class="section-tag"><i class="fa-solid fa-paper-plane"></i> Get In Touch</span>
@@ -960,12 +1004,12 @@
         <!-- Left: Direct Contact Information -->
         <div class="col-lg-5">
           <div class="contact-info-card">
-            <h3 class="fw-bold text-white fs-5 mb-1">Direct Contact</h3>
-            <p class="text-secondary small mb-3">Pune, India &bull; Open to Cloud &amp; DevOps Engineering roles.</p>
+            <h3 class="fw-bold fs-5 mb-1">Direct Contact</h3>
+            <p class="small mb-3" style="color: #2D467E;">Pune, India &bull; Open to Cloud &amp; DevOps Engineering roles.</p>
 
             <!-- Prominent Download Resume Button -->
             <a href="assets/docs/Akash_Bora_Resume.pdf" download="Akash_Bora_DevOps_Resume.pdf" class="btn btn-outline-resume w-100 py-2 fw-bold mb-3 d-flex align-items-center justify-content-center shadow-sm" target="_blank" title="Download Resume (PDF)">
-              <i class="fa-solid fa-file-pdf me-2 fs-5" style="color: #FF653F;"></i> Download Full Resume (PDF)
+              <i class="fa-solid fa-file-pdf me-2 fs-5"></i> Download Full Resume (PDF)
             </a>
 
             <div class="contact-channel-list">
@@ -986,7 +1030,7 @@
               </a>
 
               <a href="https://api.whatsapp.com/send?phone=917057100082&text=Hi%20Akash,%20I%20visited%20your%20DevOps%20portfolio!" target="_blank" rel="noopener noreferrer" class="contact-channel-item d-flex align-items-center py-2 px-3 mb-2">
-                <div class="contact-channel-icon"><i class="fa-brands fa-whatsapp text-success"></i></div>
+                <div class="contact-channel-icon"><i class="fa-brands fa-whatsapp"></i></div>
                 <div>
                   <div class="contact-channel-title">WhatsApp Direct</div>
                   <div class="contact-channel-value">+91-7057100082</div>
@@ -995,11 +1039,11 @@
             </div>
 
             <!-- Social Links Strip -->
-            <div class="d-flex gap-2 mt-3 pt-2 border-top border-secondary-subtle">
+            <div class="d-flex gap-2 mt-3 pt-2" style="border-top: 1px solid #A6C8E2;">
               <a href="https://www.linkedin.com/in/akash-bora/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-cyan flex-fill text-center py-2" title="LinkedIn Profile">
                 <i class="fa-brands fa-linkedin-in me-1"></i> LinkedIn
               </a>
-              <a href="https://github.com/Akashbora02" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light flex-fill text-center py-2" title="GitHub Profile">
+              <a href="https://github.com/Akashbora02" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-cyan flex-fill text-center py-2" title="GitHub Profile">
                 <i class="fa-brands fa-github me-1"></i> GitHub
               </a>
             </div>
@@ -1009,8 +1053,8 @@
         <!-- Right: Interactive Contact Form -->
         <div class="col-lg-7">
           <div class="contact-form-card">
-            <h3 class="fw-bold text-white fs-5 mb-1">Send a Message</h3>
-            <p class="text-secondary small mb-3">Fill in the form below and I will respond to your inquiry within 24 hours.</p>
+            <h3 class="fw-bold fs-5 mb-1">Send a Message</h3>
+            <p class="small mb-3" style="color: #2D467E;">Fill in the form below and I will respond to your inquiry within 24 hours.</p>
 
             <form id="contact-form">
               <div class="row g-3">
@@ -1121,11 +1165,11 @@
         <div class="modal-body p-4">
           <img src="assets/images/projects/gitops-arch.svg" alt="GitOps Architecture" class="img-fluid rounded mb-4 border border-secondary-subtle">
           <h6 class="text-cyan fw-bold mono mb-2">ARCHITECTURE OVERVIEW</h6>
-          <p class="text-light-subtle">
+          <p class="modal-body-text">
             This production system utilizes Argo CD to establish an automated GitOps reconciliation loop for microservices on AWS EKS. Any merged pull request in the Git repository triggers declarative manifest updates. Argo CD detects the revision, compares live state with desired state, and executes zero-downtime rolling updates with automatic canary or blue/green patterns.
           </p>
           <h6 class="text-cyan fw-bold mono mb-2">KEY HIGHLIGHTS:</h6>
-          <ul class="text-light-subtle small">
+          <ul class="modal-body-list small">
             <li><strong>Auto-Drift Correction:</strong> Reconciles manual cluster modifications back to the Git source of truth automatically.</li>
             <li><strong>High-Availability Ingress:</strong> NGINX Ingress Controller terminating SSL/TLS with AWS ACM integration.</li>
             <li><strong>Dynamic Scaling:</strong> Horizontal Pod Autoscaler (HPA) auto-scaling pods between 2–4 nodes based on CPU/memory load.</li>
@@ -1155,11 +1199,11 @@
         <div class="modal-body p-4">
           <img src="assets/images/projects/devsecops-pipeline.svg" alt="DevSecOps Pipeline Architecture" class="img-fluid rounded mb-4 border border-secondary-subtle">
           <h6 class="text-cyan fw-bold mono mb-2">SECURITY &amp; COMPLIANCE GATES</h6>
-          <p class="text-light-subtle">
+          <p class="modal-body-text">
             Shifts security left into the developer workflow. Every code commit triggers automated SonarQube static code analysis (SAST) for bugs and code smells. Multi-stage Docker builds produce minimal container images which are scanned via Trivy for CVEs prior to publishing to AWS ECR.
           </p>
           <h6 class="text-cyan fw-bold mono mb-2">KEY HIGHLIGHTS:</h6>
-          <ul class="text-light-subtle small">
+          <ul class="modal-body-list small">
             <li><strong>Zero Critical CVE Gate:</strong> Builds immediately fail if High or Critical vulnerabilities are discovered.</li>
             <li><strong>Image Hygiene:</strong> Strips build-time compilers and extraneous binaries to minimize attack surfaces.</li>
             <li><strong>Audit Traceability:</strong> Every container image is tagged with Git commit SHAs and cryptographic digests.</li>
@@ -1188,11 +1232,11 @@
         <div class="modal-body p-4">
           <img src="assets/images/projects/observability-stack.svg" alt="Observability Architecture" class="img-fluid rounded mb-4 border border-secondary-subtle">
           <h6 class="text-cyan fw-bold mono mb-2">OBSERVABILITY &amp; AUTOMATION ARCHITECTURE</h6>
-          <p class="text-light-subtle">
+          <p class="modal-body-text">
             Integrates full-stack Kubernetes and AWS infrastructure monitoring using Prometheus metrics and alerting, Grafana real-time SLO/SLA dashboards, and AWS CloudWatch, paired with 10+ Bash and Python scripts automating provisioning, log rotation, backups, and health checks.
           </p>
           <h6 class="text-cyan fw-bold mono mb-2">KEY HIGHLIGHTS:</h6>
-          <ul class="text-light-subtle small">
+          <ul class="modal-body-list small">
             <li><strong>Faster Incident Response:</strong> Real-time Prometheus alerting and Grafana dashboards cut Mean Time to Resolution (MTTR) by 30%.</li>
             <li><strong>Operations Automation:</strong> 10+ Bash and Python scripts for provisioning, backups, log rotation, and health checks reduced manual effort by 60%.</li>
             <li><strong>Security &amp; Access Hygiene:</strong> Enforced least-privilege access across workloads via AWS IAM policies and Kubernetes RBAC.</li>
@@ -1224,10 +1268,11 @@
   <!-- Bootstrap 5.3 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 
-  <!-- Custom Scripts (3D WebGL, 3D Tilt & Terminal) -->
-  <script src="assets/js/three-scene.js?v=7.0"></script>
-  <script src="assets/js/tilt-3d.js?v=7.0"></script>
-  <script src="assets/js/main.js?v=7.0"></script>
-  <script src="assets/js/terminal.js?v=7.0"></script>
+  <!-- Custom Scripts (3D WebGL, 3D Tilt, Terminal & Framer Motion Engine) -->
+  <script src="assets/js/three-scene.js?v=8.0"></script>
+  <script src="assets/js/tilt-3d.js?v=8.0"></script>
+  <script src="assets/js/main.js?v=8.0"></script>
+  <script src="assets/js/terminal.js?v=8.0"></script>
+  <script type="module" src="assets/js/motion-animations.js?v=1.0"></script>
 </body>
 </html>
