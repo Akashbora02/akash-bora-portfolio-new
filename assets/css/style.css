@@ -565,6 +565,20 @@ a:hover {
   box-shadow: 0 10px 24px rgba(206, 79, 47, 0.38);
 }
 
+.btn-sent-success {
+  background: #1D356D;
+  color: #EFE8DD !important;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 12px 26px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid #86EFAC;
+  box-shadow: 0 6px 18px rgba(29, 53, 109, 0.25);
+}
+
 .btn-secondary-glass {
   background: #1D356D;
   color: #EFE8DD !important;
@@ -2025,18 +2039,21 @@ a:hover {
 }
 
 .toast-container-top-right {
-  position: fixed;
-  top: 90px;
-  right: 24px;
-  left: auto;
+  position: fixed !important;
+  top: 90px !important;
+  bottom: auto !important;
+  right: 24px !important;
+  left: auto !important;
   z-index: 1150;
   width: min(390px, calc(100vw - 32px));
 }
 
 @media (max-width: 767.98px) {
   .toast-container-top-right {
-    top: 78px;
-    right: 12px;
+    top: 78px !important;
+    bottom: auto !important;
+    right: 12px !important;
+    left: auto !important;
     width: calc(100vw - 24px);
     max-width: 390px;
   }

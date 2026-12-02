@@ -452,9 +452,9 @@ function initContactForm() {
 
     setTimeout(() => {
       submitBtn.disabled = false;
-      submitBtn.innerHTML = `<i class="fa-solid fa-check me-2"></i> Message Sent!`;
+      submitBtn.innerHTML = `<i class="fa-solid fa-check me-2" style="color: #86EFAC;"></i> Message Sent!`;
       submitBtn.classList.remove('btn-primary-glow');
-      submitBtn.classList.add('btn-success');
+      submitBtn.classList.add('btn-sent-success');
 
       showContactToast({
         title: 'Message Sent Successfully',
@@ -466,7 +466,7 @@ function initContactForm() {
 
       setTimeout(() => {
         submitBtn.innerHTML = originalBtnText;
-        submitBtn.classList.remove('btn-success');
+        submitBtn.classList.remove('btn-sent-success');
         submitBtn.classList.add('btn-primary-glow');
       }, 4000);
     }, 1000);
