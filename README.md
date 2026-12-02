@@ -4,7 +4,7 @@
 [![Linux](https://img.shields.io/badge/Linux-Enterprise_RHEL_%7C_Ubuntu-FCC624?logo=linux&logoColor=black)](https://www.redhat.com/)
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-Amazon_EKS_%7C_Argo_CD-326CE5?logo=kubernetes&logoColor=white)](https://kubernetes.io/)
 [![FinOps](https://img.shields.io/badge/FinOps-AWS_CUR_2.0_%7C_FOCUS_1.2-10B981?logo=databricks&logoColor=white)](https://www.finops.org/)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel_Production-00E5FF?logo=vercel&logoColor=black)](https://akash-bora-portfolio-new.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel_Production-00E5FF?logo=vercel&logoColor=black)](https://akash-bora-portfolio.vercel.app/)
 
 A responsive, high-performance, enterprise-grade portfolio website built with HTML5, CSS3, Bootstrap 5.3, and modern JavaScript, designed specifically to showcase Cloud Architecture, Enterprise Linux Systems Engineering, Kubernetes GitOps, FinOps, and SRE implementations.
 
@@ -12,7 +12,7 @@ A responsive, high-performance, enterprise-grade portfolio website built with HT
 
 ## 🚀 Live Demo & Key Highlights
 
-- **Live URL**: [https://akash-bora-portfolio-new.vercel.app/](https://akash-bora-portfolio-new.vercel.app/)
+- **Live URL**: [https://akash-bora-portfolio.vercel.app/](https://akash-bora-portfolio.vercel.app/)
 - **Target Roles**: Cloud Engineer, DevOps Engineer, Site Reliability Engineer (SRE), Platform Engineer.
 - **Current Position**: **Cloud Engineer @ Groots Software Technologies** (AWS Cloud Governance & FinOps).
 

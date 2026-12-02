@@ -1,4 +1,4 @@
-# Robots & AI Search Crawler Policy for akash-bora-portfolio-new.vercel.app
+# Robots & AI Search Crawler Policy for akash-bora-portfolio.vercel.app
 
 User-agent: *
 Allow: /
@@ -41,4 +41,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://akash-bora-portfolio-new.vercel.app/sitemap.xml
+Sitemap: https://akash-bora-portfolio.vercel.app/sitemap.xml
