@@ -145,6 +145,12 @@
           {
             "@type": "ListItem",
             "position": 2,
+            "name": "Projects",
+            "item": "https://akash-bora-portfolio-new.vercel.app/projects/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
             "name": "Engineering Blog",
             "item": "https://akash-bora-portfolio-new.vercel.app/blog/"
           }
@@ -156,30 +162,41 @@
         "name": "Key Cloud & DevOps Engineering Implementations",
         "itemListElement": [
           {
-            "@type": "SoftwareSourceCode",
+            "@type": ["CreativeWork", "SoftwareSourceCode"],
             "position": 1,
             "name": "GitOps-Driven Production Kubernetes Platform",
+            "url": "https://akash-bora-portfolio-new.vercel.app/projects/gitops-kubernetes-eks-argocd.html",
             "description": "Declarative Argo CD continuous delivery synchronizing Helm microservices from Git to Amazon EKS provisioned via Terraform with NGINX Ingress.",
             "codeRepository": "https://github.com/Akashbora02/argocd-in-one-shot",
             "programmingLanguage": ["HCL", "YAML"],
             "author": { "@id": "https://akash-bora-portfolio-new.vercel.app/#person" }
           },
           {
-            "@type": "SoftwareSourceCode",
+            "@type": ["CreativeWork", "SoftwareSourceCode"],
             "position": 2,
             "name": "Automated DevSecOps CI/CD Pipeline",
+            "url": "https://akash-bora-portfolio-new.vercel.app/projects/devsecops-cicd-sonarqube-trivy.html",
             "description": "Shift-left CI/CD pipeline with Jenkins, GitHub Actions, SonarQube SAST, and Trivy container vulnerability scanning prior to Amazon ECR push.",
             "codeRepository": "https://github.com/Akashbora02/node-todo-cicd",
             "programmingLanguage": ["Groovy", "YAML"],
             "author": { "@id": "https://akash-bora-portfolio-new.vercel.app/#person" }
           },
           {
-            "@type": "SoftwareSourceCode",
+            "@type": ["CreativeWork", "SoftwareSourceCode"],
             "position": 3,
             "name": "Full-Stack Observability & Infra Automation",
+            "url": "https://akash-bora-portfolio-new.vercel.app/projects/observability-prometheus-grafana-automation.html",
             "description": "Production Kubernetes and Linux monitoring with Prometheus alerting, Grafana SLO/SLA dashboards, AWS CloudWatch, and Bash/Python automation.",
             "codeRepository": "https://github.com/Akashbora02/DevOps-Projects",
             "programmingLanguage": ["Bash", "Python"],
+            "author": { "@id": "https://akash-bora-portfolio-new.vercel.app/#person" }
+          },
+          {
+            "@type": "CreativeWork",
+            "position": 4,
+            "name": "CloudNetra Multi-Account AWS Observability, Security & FinOps Platform",
+            "url": "https://akash-bora-portfolio-new.vercel.app/projects/cloudnetra-aws-finops-security.html",
+            "description": "Multi-account AWS onboarding via IAM External IDs, FOCUS 1.2 cost optimization & forecasting, and AWS GuardDuty & Security Hub integrations.",
             "author": { "@id": "https://akash-bora-portfolio-new.vercel.app/#person" }
           }
         ]
@@ -509,7 +526,7 @@
                 <div class="pillar-icon cyan">
                   <i class="fa-solid fa-cubes"></i>
                 </div>
-                <h4 class="pillar-title">Cloud &amp; Kubernetes</h4>
+                <h3 class="pillar-title">Cloud &amp; Kubernetes</h3>
                 <p class="pillar-desc">
                   Provisioning AWS (EC2, EKS, ECS Fargate, RDS, VPC, ALB, IAM, S3) &amp; GKE via Terraform with HPA, namespace isolation, NGINX Ingress, and Istio Mesh.
                 </p>
@@ -521,7 +538,7 @@
                 <div class="pillar-icon orange">
                   <i class="fa-solid fa-code-merge"></i>
                 </div>
-                <h4 class="pillar-title">CI/CD Pipelines &amp; GitOps</h4>
+                <h3 class="pillar-title">CI/CD Pipelines &amp; GitOps</h3>
                 <p class="pillar-desc">
                   Designing declarative pipelines with Jenkins, GitHub Actions, GitLab CI/CD, and Argo CD for drift detection, auditability, and zero-downtime 1-click rollbacks.
                 </p>
@@ -533,7 +550,7 @@
                 <div class="pillar-icon purple">
                   <i class="fa-solid fa-shield-halved"></i>
                 </div>
-                <h4 class="pillar-title">DevSecOps &amp; Automation</h4>
+                <h3 class="pillar-title">DevSecOps &amp; Automation</h3>
                 <p class="pillar-desc">
                   Integrating SonarQube SAST, Trivy container scanning, AWS IAM &amp; Kubernetes RBAC least-privilege policies, plus Bash and Python automation scripts.
                 </p>
@@ -545,7 +562,7 @@
                 <div class="pillar-icon green">
                   <i class="fa-solid fa-chart-line"></i>
                 </div>
-                <h4 class="pillar-title">Monitoring &amp; Linux Ops</h4>
+                <h3 class="pillar-title">Monitoring &amp; Linux Ops</h3>
                 <p class="pillar-desc">
                   Full-stack observability with Prometheus alerting, Grafana SLO/SLA dashboards, and AWS CloudWatch alongside RHEL, Ubuntu, CentOS, and Debian troubleshooting.
                 </p>
@@ -920,6 +937,9 @@
                 <button class="btn-project-modal" data-bs-toggle="modal" data-bs-target="#projectModal1">
                   <i class="fa-solid fa-circle-info"></i> Architecture
                 </button>
+                <a href="/projects/gitops-kubernetes-eks-argocd.html" class="btn btn-sm btn-outline-cyan" title="Read full project architecture page">
+                  <i class="fa-solid fa-file-lines me-1"></i> Case Study
+                </a>
                 <a href="https://github.com/Akashbora02/argocd-in-one-shot" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-cyan">
                   <i class="fa-brands fa-github me-1"></i> GitHub
                 </a>
@@ -960,6 +980,9 @@
                 <button class="btn-project-modal" data-bs-toggle="modal" data-bs-target="#projectModal2">
                   <i class="fa-solid fa-circle-info"></i> Architecture
                 </button>
+                <a href="/projects/devsecops-cicd-sonarqube-trivy.html" class="btn btn-sm btn-outline-cyan" title="Read full project architecture page">
+                  <i class="fa-solid fa-file-lines me-1"></i> Case Study
+                </a>
                 <a href="https://github.com/Akashbora02/node-todo-cicd" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-cyan">
                   <i class="fa-brands fa-github me-1"></i> GitHub
                 </a>
@@ -1000,6 +1023,9 @@
                 <button class="btn-project-modal" data-bs-toggle="modal" data-bs-target="#projectModal3">
                   <i class="fa-solid fa-circle-info"></i> Architecture
                 </button>
+                <a href="/projects/observability-prometheus-grafana-automation.html" class="btn btn-sm btn-outline-cyan" title="Read full project architecture page">
+                  <i class="fa-solid fa-file-lines me-1"></i> Case Study
+                </a>
                 <a href="https://github.com/Akashbora02/DevOps-Projects" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-cyan">
                   <i class="fa-brands fa-github me-1"></i> GitHub
                 </a>
@@ -1008,6 +1034,12 @@
           </div>
         </div>
 
+      </div>
+
+      <div class="text-center mt-4">
+        <a href="/projects/" class="btn btn-sm btn-about-secondary d-inline-flex align-items-center gap-2">
+          <i class="fa-solid fa-diagram-project"></i> View All Project Case Studies (Including CloudNetra) &rarr;
+        </a>
       </div>
     </div>
   </section>
@@ -1064,12 +1096,12 @@
           <div class="d-flex flex-column gap-3 h-100">
             <div class="edu-card flex-fill">
               <div class="edu-year"><i class="fa-solid fa-graduation-cap me-1"></i> Graduated 2022</div>
-              <h4 class="edu-degree fs-5 mb-1">Master of Science (M.Sc.) in Computer Science</h4>
+              <h3 class="edu-degree fs-5 mb-1">Master of Science (M.Sc.) in Computer Science</h3>
               <div class="edu-field small">Advanced distributed computing, operating system internals, computer networks, and enterprise database systems.</div>
             </div>
             <div class="edu-card flex-fill">
               <div class="edu-year"><i class="fa-solid fa-graduation-cap me-1"></i> Graduated 2020</div>
-              <h4 class="edu-degree fs-5 mb-1">Bachelor of Science (B.Sc.) in Computer Science</h4>
+              <h3 class="edu-degree fs-5 mb-1">Bachelor of Science (B.Sc.) in Computer Science</h3>
               <div class="edu-field small">Core foundations in algorithms, Linux system administration, relational databases, and software engineering.</div>
             </div>
           </div>
@@ -1359,18 +1391,18 @@
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content modal-content-custom">
         <div class="modal-header modal-header-custom">
-          <h5 class="modal-title fw-bold text-white" id="modalLabel1">
+          <h2 class="modal-title h5 fw-bold text-white" id="modalLabel1">
             <i class="fa-solid fa-code-branch text-cyan me-2"></i> GitOps Production Deployment Architecture
-          </h5>
+          </h2>
           <button type="button" class="btn-close btn-close-white-custom" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body p-4">
           <img src="assets/images/projects/gitops-arch.svg" alt="Argo CD GitOps Deployment Architecture Diagram for Amazon EKS" class="img-fluid rounded mb-4 border border-secondary-subtle" width="640" height="360" loading="lazy" decoding="async">
-          <h6 class="text-cyan fw-bold mono mb-2">ARCHITECTURE OVERVIEW</h6>
+          <h3 class="h6 text-cyan fw-bold mono mb-2">ARCHITECTURE OVERVIEW</h3>
           <p class="modal-body-text">
             This production system utilizes Argo CD to establish an automated GitOps reconciliation loop for microservices on AWS EKS. Any merged pull request in the Git repository triggers declarative manifest updates. Argo CD detects the revision, compares live state with desired state, and executes zero-downtime rolling updates with automatic canary or blue/green patterns.
           </p>
-          <h6 class="text-cyan fw-bold mono mb-2">KEY HIGHLIGHTS:</h6>
+          <h3 class="h6 text-cyan fw-bold mono mb-2">KEY HIGHLIGHTS:</h3>
           <ul class="modal-body-list small">
             <li><strong>Auto-Drift Correction:</strong> Reconciles manual cluster modifications back to the Git source of truth automatically.</li>
             <li><strong>High-Availability Ingress:</strong> NGINX Ingress Controller terminating SSL/TLS with AWS ACM integration.</li>
@@ -1393,18 +1425,18 @@
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content modal-content-custom">
         <div class="modal-header modal-header-custom">
-          <h5 class="modal-title fw-bold text-white" id="modalLabel2">
+          <h2 class="modal-title h5 fw-bold text-white" id="modalLabel2">
             <i class="fa-solid fa-shield-halved text-cyan me-2"></i> Automated DevSecOps Pipeline Architecture
-          </h5>
+          </h2>
           <button type="button" class="btn-close btn-close-white-custom" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body p-4">
           <img src="assets/images/projects/devsecops-pipeline.svg" alt="Automated DevSecOps CI/CD Security Scanning Pipeline Diagram" class="img-fluid rounded mb-4 border border-secondary-subtle" width="640" height="360" loading="lazy" decoding="async">
-          <h6 class="text-cyan fw-bold mono mb-2">SECURITY &amp; COMPLIANCE GATES</h6>
+          <h3 class="h6 text-cyan fw-bold mono mb-2">SECURITY &amp; COMPLIANCE GATES</h3>
           <p class="modal-body-text">
             Shifts security left into the developer workflow. Every code commit triggers automated SonarQube static code analysis (SAST) for bugs and code smells. Multi-stage Docker builds produce minimal container images which are scanned via Trivy for CVEs prior to publishing to AWS ECR.
           </p>
-          <h6 class="text-cyan fw-bold mono mb-2">KEY HIGHLIGHTS:</h6>
+          <h3 class="h6 text-cyan fw-bold mono mb-2">KEY HIGHLIGHTS:</h3>
           <ul class="modal-body-list small">
             <li><strong>Zero Critical CVE Gate:</strong> Builds immediately fail if High or Critical vulnerabilities are discovered.</li>
             <li><strong>Image Hygiene:</strong> Strips build-time compilers and extraneous binaries to minimize attack surfaces.</li>
@@ -1426,18 +1458,18 @@
     <div class="modal-dialog modal-lg modal-dialog-centered">
       <div class="modal-content modal-content-custom">
         <div class="modal-header modal-header-custom">
-          <h5 class="modal-title fw-bold text-white" id="modalLabel3">
+          <h2 class="modal-title h5 fw-bold text-white" id="modalLabel3">
             <i class="fa-solid fa-chart-line text-cyan me-2"></i> Full-Stack Observability &amp; Infrastructure Automation
-          </h5>
+          </h2>
           <button type="button" class="btn-close btn-close-white-custom" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body p-4">
           <img src="assets/images/projects/observability-stack.svg" alt="Prometheus Grafana and AWS CloudWatch Observability Architecture Diagram" class="img-fluid rounded mb-4 border border-secondary-subtle" width="640" height="360" loading="lazy" decoding="async">
-          <h6 class="text-cyan fw-bold mono mb-2">OBSERVABILITY &amp; AUTOMATION ARCHITECTURE</h6>
+          <h3 class="h6 text-cyan fw-bold mono mb-2">OBSERVABILITY &amp; AUTOMATION ARCHITECTURE</h3>
           <p class="modal-body-text">
             Integrates full-stack Kubernetes and AWS infrastructure monitoring using Prometheus metrics and alerting, Grafana real-time SLO/SLA dashboards, and AWS CloudWatch, paired with 10+ Bash and Python scripts automating provisioning, log rotation, backups, and health checks.
           </p>
-          <h6 class="text-cyan fw-bold mono mb-2">KEY HIGHLIGHTS:</h6>
+          <h3 class="h6 text-cyan fw-bold mono mb-2">KEY HIGHLIGHTS:</h3>
           <ul class="modal-body-list small">
             <li><strong>Faster Incident Response:</strong> Real-time Prometheus alerting and Grafana dashboards cut Mean Time to Resolution (MTTR) by 30%.</li>
             <li><strong>Operations Automation:</strong> 10+ Bash and Python scripts for provisioning, backups, log rotation, and health checks reduced manual effort by 60%.</li>

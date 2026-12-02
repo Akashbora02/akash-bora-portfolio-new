@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full-Stack Observability &amp; Infra Automation Stack | Akash Bora</title>
+  <meta name="description" content="Project case study by Akash Bora: Kubernetes and AWS infrastructure monitoring using Prometheus metrics and alerting, Grafana SLO/SLA dashboards, CloudWatch, and Bash/Python automation.">
+  <meta name="author" content="Akash Bora">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://akash-bora-portfolio-new.vercel.app/projects/observability-prometheus-grafana-automation.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Full-Stack Observability &amp; Infra Automation Stack | Akash Bora">
+  <meta property="og:description" content="Production monitoring and ops automation stack built with Prometheus, Grafana, AWS CloudWatch, and Bash/Python runbooks.">
+  <meta property="og:url" content="https://akash-bora-portfolio-new.vercel.app/projects/observability-prometheus-grafana-automation.html">
+  <meta property="og:image" content="https://akash-bora-portfolio-new.vercel.app/assets/images/projects/observability-stack.svg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["CreativeWork", "SoftwareSourceCode"],
+        "name": "Full-Stack Observability & Infra Automation",
+        "headline": "Full-Stack Kubernetes Observability & Infrastructure Automation",
+        "description": "Production Kubernetes and AWS monitoring integrating Prometheus alerting, Grafana SLO/SLA dashboards, AWS CloudWatch, and Bash/Python operational automation scripts.",
+        "url": "https://akash-bora-portfolio-new.vercel.app/projects/observability-prometheus-grafana-automation.html",
+        "codeRepository": "https://github.com/Akashbora02/DevOps-Projects",
+        "programmingLanguage": ["Bash", "Python"],
+        "keywords": ["Prometheus", "Grafana", "AWS CloudWatch", "Kubernetes", "Bash", "Python", "SRE"],
+        "author": { "@type": "Person", "@id": "https://akash-bora-portfolio-new.vercel.app/#person", "name": "Akash Bora", "url": "https://akash-bora-portfolio-new.vercel.app/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://akash-bora-portfolio-new.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://akash-bora-portfolio-new.vercel.app/projects/" },
+          { "@type": "ListItem", "position": 3, "name": "Observability & Automation", "item": "https://akash-bora-portfolio-new.vercel.app/projects/observability-prometheus-grafana-automation.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="/assets/images/logo-icon.png?v=5.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=8.4">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="navbar-pill-container d-flex align-items-center justify-content-between w-100">
+      <a class="navbar-brand" href="/"><img src="/assets/images/logo-banner.png?v=5.0" alt="Akash Bora Logo" class="brand-logo-img" width="176" height="40"></a>
+      <div class="d-flex align-items-center gap-2">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link active" href="/projects/">Projects</a>
+        <a class="nav-link" href="/blog/">Blog</a>
+        <a class="nav-link" href="/#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container flex-grow-1" style="padding-top: 118px; padding-bottom: 64px; max-width: 920px;">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb small mono">
+        <li class="breadcrumb-item"><a href="/" style="color: #CE4F2F; text-decoration: none; font-weight: 600;">Home</a></li>
+        <li class="breadcrumb-item"><a href="/projects/" style="color: #CE4F2F; text-decoration: none; font-weight: 600;">Projects</a></li>
+        <li class="breadcrumb-item active" aria-current="page" style="color: #1D356D;">Observability &amp; Automation</li>
+      </ol>
+    </nav>
+
+    <article class="glass-card">
+      <div class="about-card-badge mb-3"><i class="fa-solid fa-chart-line"></i> OBSERVABILITY &amp; INFRA AUTOMATION CASE STUDY</div>
+      <h1 class="section-title mb-3" style="font-size: clamp(1.7rem, 3vw, 2.3rem);">Full-Stack Observability &amp; Infra Automation</h1>
+      <p class="small mono mb-4" style="color: #465E8D;">Repository: <a href="https://github.com/Akashbora02/DevOps-Projects" target="_blank" rel="noopener noreferrer" style="color: #CE4F2F;">github.com/Akashbora02/DevOps-Projects</a> &bull; Stack: Prometheus, Grafana, AWS CloudWatch, Bash, Python</p>
+
+      <img src="/assets/images/projects/observability-stack.svg" alt="Prometheus Grafana and AWS CloudWatch Observability Architecture Diagram" class="img-fluid rounded border mb-4" width="800" height="450">
+
+      <h2 class="h4 fw-bold mt-3 mb-2" style="color: #1D356D;">Monitoring &amp; Automation Architecture</h2>
+      <p>
+        Unifies infrastructure telemetry, real-time incident alerting, and repeatable Linux operational automation across AWS workloads and Kubernetes clusters.
+      </p>
+      <ul>
+        <li><strong>Faster Incident Response:</strong> Real-time Prometheus alerting and Grafana dashboards cut Mean Time to Resolution (MTTR) by 30%.</li>
+        <li><strong>Operations Automation:</strong> Authored 10+ Bash and Python scripts for provisioning, backups, log rotation, and health checks—reducing manual effort by 60%.</li>
+        <li><strong>Security &amp; Access Hygiene:</strong> Enforced least-privilege access across workloads via AWS IAM policies and Kubernetes RBAC.</li>
+      </ul>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 mt-4 border-top">
+        <a href="/projects/" class="btn btn-sm btn-about-secondary"><i class="fa-solid fa-arrow-left me-1"></i> All Projects</a>
+        <div class="d-flex gap-2">
+          <a href="/blog/prometheus-grafana-kubernetes-observability.html" class="btn btn-sm btn-about-secondary">Read Observability Guide</a>
+          <a href="https://github.com/Akashbora02/DevOps-Projects" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-about-primary"><i class="fa-brands fa-github me-1"></i> GitHub Repo</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer-custom py-4 mt-auto">
+    <div class="container text-center">
+      <p class="mb-0 text-secondary small">&copy; 2026 <strong>Akash Bora</strong> &bull; <a href="/" class="footer-link-compact">Portfolio</a> &bull; <a href="/projects/" class="footer-link-compact">Projects</a> &bull; <a href="/blog/" class="footer-link-compact">Blog</a></p>
+    </div>
+  </footer>
+</body>
+</html>

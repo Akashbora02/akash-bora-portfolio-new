@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automated DevSecOps CI/CD Pipeline | Akash Bora</title>
+  <meta name="description" content="Project case study by Akash Bora: Shift-left DevSecOps pipeline integrating Jenkins, GitHub Actions, SonarQube SAST, and Trivy container vulnerability scanning for Amazon ECR.">
+  <meta name="author" content="Akash Bora">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://akash-bora-portfolio-new.vercel.app/projects/devsecops-cicd-sonarqube-trivy.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Automated DevSecOps CI/CD Pipeline (Jenkins, SonarQube, Trivy) | Akash Bora">
+  <meta property="og:description" content="Shift-left security CI/CD architecture enforcing SonarQube static analysis and Trivy CVE checks before publishing to Amazon ECR.">
+  <meta property="og:url" content="https://akash-bora-portfolio-new.vercel.app/projects/devsecops-cicd-sonarqube-trivy.html">
+  <meta property="og:image" content="https://akash-bora-portfolio-new.vercel.app/assets/images/projects/devsecops-pipeline.svg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["CreativeWork", "SoftwareSourceCode"],
+        "name": "Automated DevSecOps CI/CD Pipeline",
+        "headline": "Automated DevSecOps CI/CD Pipeline with Jenkins, SonarQube & Trivy",
+        "description": "Shift-left security CI/CD pipeline integrating SonarQube static code quality gates and Trivy container CVE scans prior to publishing images to Amazon ECR.",
+        "url": "https://akash-bora-portfolio-new.vercel.app/projects/devsecops-cicd-sonarqube-trivy.html",
+        "codeRepository": "https://github.com/Akashbora02/node-todo-cicd",
+        "programmingLanguage": ["Groovy", "YAML"],
+        "keywords": ["DevSecOps", "Jenkins", "GitHub Actions", "SonarQube", "Trivy", "Docker", "Amazon ECR"],
+        "author": { "@type": "Person", "@id": "https://akash-bora-portfolio-new.vercel.app/#person", "name": "Akash Bora", "url": "https://akash-bora-portfolio-new.vercel.app/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://akash-bora-portfolio-new.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://akash-bora-portfolio-new.vercel.app/projects/" },
+          { "@type": "ListItem", "position": 3, "name": "DevSecOps CI/CD Pipeline", "item": "https://akash-bora-portfolio-new.vercel.app/projects/devsecops-cicd-sonarqube-trivy.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="/assets/images/logo-icon.png?v=5.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=8.4">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="navbar-pill-container d-flex align-items-center justify-content-between w-100">
+      <a class="navbar-brand" href="/"><img src="/assets/images/logo-banner.png?v=5.0" alt="Akash Bora Logo" class="brand-logo-img" width="176" height="40"></a>
+      <div class="d-flex align-items-center gap-2">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link active" href="/projects/">Projects</a>
+        <a class="nav-link" href="/blog/">Blog</a>
+        <a class="nav-link" href="/#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container flex-grow-1" style="padding-top: 118px; padding-bottom: 64px; max-width: 920px;">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb small mono">
+        <li class="breadcrumb-item"><a href="/" style="color: #CE4F2F; text-decoration: none; font-weight: 600;">Home</a></li>
+        <li class="breadcrumb-item"><a href="/projects/" style="color: #CE4F2F; text-decoration: none; font-weight: 600;">Projects</a></li>
+        <li class="breadcrumb-item active" aria-current="page" style="color: #1D356D;">DevSecOps CI/CD Pipeline</li>
+      </ol>
+    </nav>
+
+    <article class="glass-card">
+      <div class="about-card-badge mb-3"><i class="fa-solid fa-shield-halved"></i> DEVSECOPS &amp; CI/CD CASE STUDY</div>
+      <h1 class="section-title mb-3" style="font-size: clamp(1.7rem, 3vw, 2.3rem);">Automated DevSecOps CI/CD Pipeline</h1>
+      <p class="small mono mb-4" style="color: #465E8D;">Repository: <a href="https://github.com/Akashbora02/node-todo-cicd" target="_blank" rel="noopener noreferrer" style="color: #CE4F2F;">github.com/Akashbora02/node-todo-cicd</a> &bull; Stack: Jenkins, GitHub Actions, SonarQube, Trivy, Docker, AWS ECR</p>
+
+      <img src="/assets/images/projects/devsecops-pipeline.svg" alt="Automated DevSecOps Pipeline Diagram with SonarQube SAST and Trivy CVE Scanning" class="img-fluid rounded border mb-4" width="800" height="450">
+
+      <h2 class="h4 fw-bold mt-3 mb-2" style="color: #1D356D;">Security Gates &amp; Pipeline Workflow</h2>
+      <p>
+        Designed to shift security verification to the earliest stage of the build lifecycle so unverified or vulnerable container images cannot reach production clusters.
+      </p>
+      <ul>
+        <li><strong>Automated SAST Gates:</strong> Jenkins and GitHub Actions trigger SonarQube code quality checks on every commit, blocking failed quality gates.</li>
+        <li><strong>Container Vulnerability Auditing:</strong> Runs Trivy filesystem and image scans to fail builds containing High/Critical CVEs before pushing images to Amazon ECR.</li>
+        <li><strong>Lean Multi-Stage Docker Builds:</strong> Produces small, non-root runtime container images that deploy rapidly onto Kubernetes.</li>
+      </ul>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 mt-4 border-top">
+        <a href="/projects/" class="btn btn-sm btn-about-secondary"><i class="fa-solid fa-arrow-left me-1"></i> All Projects</a>
+        <a href="https://github.com/Akashbora02/node-todo-cicd" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-about-primary"><i class="fa-brands fa-github me-1"></i> View Repository</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer-custom py-4 mt-auto">
+    <div class="container text-center">
+      <p class="mb-0 text-secondary small">&copy; 2026 <strong>Akash Bora</strong> &bull; <a href="/" class="footer-link-compact">Portfolio</a> &bull; <a href="/projects/" class="footer-link-compact">Projects</a> &bull; <a href="/blog/" class="footer-link-compact">Blog</a></p>
+    </div>
+  </footer>
+</body>
+</html>
