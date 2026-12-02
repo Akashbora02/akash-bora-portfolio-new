@@ -98,7 +98,7 @@ Syncing app: <span class="terminal-success">microservices-prod</span> (Revision:
 <span class="terminal-highlight">Get in Touch with Akash Bora:</span>
 • Email:    <a href="mailto:akashbora0082@gmail.com" class="terminal-highlight">akashbora0082@gmail.com</a>
 • Phone:    <a href="tel:+917057100082" class="terminal-highlight">+91-7057100082</a>
-• LinkedIn: <a href="https://www.linkedin.com/in/akashbora/" target="_blank" class="terminal-highlight">linkedin.com/in/akashbora</a>
+• LinkedIn: <a href="https://www.linkedin.com/in/akash-bora/" target="_blank" class="terminal-highlight">linkedin.com/in/akash-bora</a>
 • GitHub:   <a href="https://github.com/Akashbora02" target="_blank" class="terminal-highlight">github.com/Akashbora02</a>
 • Location: Pune, Maharashtra
 `,

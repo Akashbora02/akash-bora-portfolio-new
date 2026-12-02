@@ -80,7 +80,7 @@ function initParticleNetwork() {
       vx: (Math.random() - 0.5) * 0.4,
       vy: (Math.random() - 0.5) * 0.4,
       radius: Math.random() * 1.8 + 0.8,
-      color: Math.random() > 0.4 ? 'rgba(0, 229, 255, ' : 'rgba(99, 102, 241, '
+      color: Math.random() > 0.45 ? 'rgba(255, 101, 63, ' : 'rgba(55, 48, 170, '
     });
   }
 
@@ -98,7 +98,7 @@ function initParticleNetwork() {
           ctx.beginPath();
           ctx.moveTo(particles[i].x, particles[i].y);
           ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(56, 189, 248, ${0.12 * (1 - dist / 120)})`;
+          ctx.strokeStyle = `rgba(129, 140, 248, ${0.14 * (1 - dist / 120)})`;
           ctx.lineWidth = 0.6;
           ctx.stroke();
         }
@@ -275,42 +275,42 @@ function initPipelineVisualizer() {
   const stepDetails = {
     'step-code': {
       progress: '16%',
-      log: `[00:01] <span style="color:#3B82F6">GIT REPO:</span> Commit triggered by Akash Bora on branch <span style="color:#00E5FF">main</span>
+      log: `[00:01] <span style="color:#C7D2FE">GIT REPO:</span> Commit triggered by Akash Bora on branch <span style="color:#FF653F">main</span>
 [00:03] Webhook dispatched to GitHub Actions / GitLab CI
-[00:04] Syntax checking &amp; YAML linter completed: <span style="color:#10B981">PASSED (0 errors)</span>`
+[00:04] Syntax checking &amp; YAML linter completed: <span style="color:#4ADE80">PASSED (0 errors)</span>`
     },
     'step-sast': {
       progress: '33%',
-      log: `[00:08] <span style="color:#8B5CF6">SONARQUBE SAST:</span> Executing static code analysis...
+      log: `[00:08] <span style="color:#C7D2FE">SONARQUBE SAST:</span> Executing static code analysis...
 [00:14] Code Smells: 0 | Vulnerabilities: 0 | Bugs: 0
-[00:15] <span style="color:#10B981">Quality Gate Status: PASSED</span> (A-grade maintainability &amp; reliability)`
+[00:15] <span style="color:#4ADE80">Quality Gate Status: PASSED</span> (A-grade maintainability &amp; reliability)`
     },
     'step-build': {
       progress: '50%',
-      log: `[00:19] <span style="color:#EC4899">DOCKER MULTI-STAGE BUILD:</span> Building microservice container...
+      log: `[00:19] <span style="color:#FF653F">DOCKER MULTI-STAGE BUILD:</span> Building microservice container...
 [00:27] Stripping development dependencies, base image size reduced to 42MB
-[00:30] <span style="color:#10B981">TRIVY SCAN:</span> 0 Critical, 0 High vulnerabilities found.
-[00:32] Pushing sanitized image to <span style="color:#FF9900">AWS ECR</span> (SHA256: 9e4f21a8...)`
+[00:30] <span style="color:#4ADE80">TRIVY SCAN:</span> 0 Critical, 0 High vulnerabilities found.
+[00:32] Pushing sanitized image to <span style="color:#FF653F">AWS ECR</span> (SHA256: 9e4f21a8...)`
     },
     'step-gitops': {
       progress: '68%',
-      log: `[00:35] <span style="color:#FF9900">ARGO CD GITOPS ENGINE:</span> Detected manifest update in Git repository.
+      log: `[00:35] <span style="color:#FF653F">ARGO CD GITOPS ENGINE:</span> Detected manifest update in Git repository.
 [00:37] Reconciling desired state with live AWS EKS Kubernetes cluster...
 [00:40] Rolling out deployment with zero downtime (HPA target: 2-4 nodes).
-[00:42] <span style="color:#10B981">Application Status: SYNCED &amp; HEALTHY</span> 🚀`
+[00:42] <span style="color:#4ADE80">Application Status: SYNCED &amp; HEALTHY</span>`
     },
     'step-monitor': {
       progress: '84%',
-      log: `[00:45] <span style="color:#00E5FF">OBSERVABILITY:</span> Prometheus scraping metrics from /metrics endpoint.
+      log: `[00:45] <span style="color:#FF653F">OBSERVABILITY:</span> Prometheus scraping metrics from /metrics endpoint.
 [00:46] Grafana Dashboard updated: CPU: 12%, Memory: 24%, 0 Pod restarts.
-[00:47] <span style="color:#10B981">All health checks &amp; synthetic probes responding 200 OK (Latency: 18ms).</span>`
+[00:47] <span style="color:#4ADE80">All health checks &amp; synthetic probes responding 200 OK (Latency: 18ms).</span>`
     },
     'step-ai-sre': {
       progress: '100%',
-      log: `[00:49] <span style="color:#10B981">CANARY PROBE:</span> Automated health check detected elevated 5xx error rate on new canary pod.
-[00:51] <span style="color:#00E5FF">ALERTMANAGER WEBHOOK:</span> Dispatched critical alert to Argo CD automated rollback controller.
-[00:53] <span style="color:#FF9900">ARGO CD RECONCILIATION:</span> Rolling back traffic instantly to previous stable release replica set.
-[00:55] <span style="color:#10B981">AUTO-REMEDIATION COMPLETE:</span> 100% traffic restored to stable baseline. Zero downtime incurred! 🛡️`
+      log: `[00:49] <span style="color:#4ADE80">CANARY PROBE:</span> Automated health check detected elevated 5xx error rate on new canary pod.
+[00:51] <span style="color:#FF653F">ALERTMANAGER WEBHOOK:</span> Dispatched critical alert to Argo CD automated rollback controller.
+[00:53] <span style="color:#FF653F">ARGO CD RECONCILIATION:</span> Rolling back traffic instantly to previous stable release replica set.
+[00:55] <span style="color:#4ADE80">AUTO-REMEDIATION COMPLETE:</span> 100% traffic restored to stable baseline. Zero downtime incurred!`
     }
   };
 

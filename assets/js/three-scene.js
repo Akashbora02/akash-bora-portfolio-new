@@ -21,27 +21,27 @@
 
   const THEMES = {
     neural: {
-      coreColor: 0x00E5FF,
-      innerColor: 0x6366F1,
-      ringColor: 0x8B5CF6,
-      particleColor: 0x00E5FF,
-      speed: 1.0,
-      label: 'AI Neural Core'
+      coreColor: 0xFF653F,
+      innerColor: 0x3730AA,
+      ringColor: 0x4F46E5,
+      particleColor: 0xFF653F,
+      speed: 0.9,
+      label: 'Infra Topology'
     },
     cloud: {
-      coreColor: 0xFF9900,
-      innerColor: 0x00E5FF,
-      ringColor: 0x38BDF8,
-      particleColor: 0xFFB84D,
+      coreColor: 0xFF653F,
+      innerColor: 0x3730AA,
+      ringColor: 0xC7D2FE,
+      particleColor: 0xFF653F,
       speed: 0.8,
-      label: 'Global Multi-Cloud'
+      label: 'Cloud Network Mesh'
     },
     k8s: {
-      coreColor: 0x326CE5,
-      innerColor: 0x10B981,
-      ringColor: 0x00E5FF,
-      particleColor: 0x34D399,
-      speed: 1.2,
+      coreColor: 0x3730AA,
+      innerColor: 0xFF653F,
+      ringColor: 0xFF653F,
+      particleColor: 0xC7D2FE,
+      speed: 1.1,
       label: 'Kubernetes Mesh'
     }
   };
