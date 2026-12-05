@@ -2,6 +2,19 @@
   "version": 2,
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "akash-bora-portfolio-new.vercel.app"
+        }
+      ],
+      "destination": "https://akash-bora-portfolio.vercel.app/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/ab/mydashboard", "destination": "/ab/mydashboard/index.html" },
     { "source": "/ab/mydashboard/", "destination": "/ab/mydashboard/index.html" }
