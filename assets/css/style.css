@@ -1280,12 +1280,12 @@ a:hover {
 
 .timeline-item {
   position: relative;
-  margin-bottom: 32px;
+  margin-bottom: 20px;
 }
 
 .timeline-dot {
   position: absolute;
-  top: 8px;
+  top: 18px;
   left: -35px;
   width: 26px;
   height: 26px;
@@ -1308,8 +1308,8 @@ a:hover {
   position: relative;
   background: #FFFFFF;
   border: 1.5px solid #A6C8E2;
-  border-radius: 16px;
-  padding: 24px 26px;
+  border-radius: 14px;
+  padding: 18px 22px;
   box-shadow: var(--shadow-card);
   transition: all var(--transition-normal);
   overflow: hidden;
@@ -1328,13 +1328,11 @@ a:hover {
 }
 
 .experience-card .badge {
-  white-space: normal !important;
-  display: inline-block;
-  max-width: 100%;
-  word-break: break-word;
-  line-height: 1.4;
+  white-space: nowrap !important;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.25;
   padding: 4px 10px;
-  text-align: left;
 }
 
 .experience-card:hover {
@@ -1343,25 +1341,48 @@ a:hover {
   transform: translateY(-2px);
 }
 
-.exp-header {
+.exp-inline-header {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 12px;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 8px;
+}
+
+@media (min-width: 992px) {
+  .exp-inline-header {
+    flex-wrap: nowrap;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .exp-inline-header::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.exp-sep {
+  color: #A6C8E2;
+  font-weight: 700;
+  font-size: 0.95rem;
+  user-select: none;
+  flex-shrink: 0;
 }
 
 .exp-role {
-  font-size: 1.32rem;
+  font-size: 1.08rem;
   font-weight: 800;
   color: #1D356D;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .exp-company {
   color: #CE4F2F;
-  font-size: 1.04rem;
+  font-size: 0.96rem;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .exp-type-badge {
@@ -1369,6 +1390,8 @@ a:hover {
   color: #1D356D;
   border: 1px solid #A6C8E2;
   font-weight: 700;
+  font-size: 0.74rem;
+  flex-shrink: 0;
 }
 
 .exp-duration-badge {
@@ -1376,19 +1399,23 @@ a:hover {
   border: 1px solid #1D356D;
   color: #EFE8DD;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
-  padding: 4px 12px;
+  font-size: 0.76rem;
+  padding: 4px 11px;
   border-radius: 999px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .exp-location {
   color: #243E78;
   font-size: 0.85rem;
-  display: flex;
+  font-weight: 600;
+  display: inline-flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .exp-tech-tags {
@@ -1517,11 +1544,10 @@ a:hover {
 }
 
 .project-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
   padding-top: 14px;
   border-top: 1px solid #BEDEFF;
 }
@@ -1530,15 +1556,31 @@ a:hover {
   background: #1D356D;
   color: #EFE8DD;
   border: 1px solid #1D356D;
-  font-size: 0.85rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  padding: 6px 14px;
+  padding: 7px 6px;
   border-radius: 8px;
   cursor: pointer;
   transition: all var(--transition-fast);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.project-footer .btn {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 7px 6px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  white-space: nowrap;
 }
 
 .btn-project-modal:hover {
@@ -2331,6 +2373,10 @@ html, body {
 }
 
 @media (max-width: 767.98px) {
+  .exp-sep {
+    display: none;
+  }
+
   .hero-portrait-showcase {
     max-width: 310px;
     padding: 0 10px 10px 0;
@@ -2487,12 +2533,14 @@ html, body {
   }
 
   .project-footer {
-    flex-direction: column;
-    gap: 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
   }
 
   .btn-project-modal, .project-footer .btn {
     width: 100%;
+    font-size: 0.71rem;
+    padding: 7px 4px;
     justify-content: center;
   }
 
