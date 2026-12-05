@@ -5,10 +5,12 @@ Allow: /
 Allow: /projects/
 Allow: /blog/
 Allow: /llms.txt
+Disallow: /ab/
 Disallow: /admin
 Disallow: /admin/
 Disallow: /admin.html
 Disallow: /api/
+Disallow: /lib/
 
 # Search Engine & AI Discovery Crawlers (AIO / AEO / GEO)
 User-agent: Googlebot

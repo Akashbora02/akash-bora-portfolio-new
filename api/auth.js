@@ -1,29 +1,36 @@
 /**
- * Vercel Serverless Function: Admin Authentication API
+ * Vercel Serverless Function: Hardened Admin Authentication API
  * Path: /api/auth
- * Method: POST
+ * Methods: GET (session status), POST (login & issue HttpOnly HMAC cookie), DELETE (logout)
  */
 
-const crypto = require('crypto');
-
-const SALT = 'akash_bora_devops_salt_2026';
-const DEFAULT_MASTER_HASH = '12279de1f1e9caf5be0faf4cafa5e7851427dac21d984ef1c11f4741c287a099';
-
-function hashPassword(passcode) {
-  return crypto.createHash('sha256').update(passcode + SALT).digest('hex');
-}
+const {
+  SESSION_TTL_SECONDS,
+  verifyPasscode,
+  signSessionToken,
+  isAuthorized,
+  buildSessionCookie,
+  applySecurityHeaders
+} = require('../lib/security');
 
 module.exports = async (req, res) => {
-  res.setHeader('Access-Control-Allow-Credentials', true);
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST,OPTIONS');
-  res.setHeader(
-    'Access-Control-Allow-Headers',
-    'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization'
-  );
+  applySecurityHeaders(req, res, 'GET,POST,DELETE,OPTIONS');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
+  }
+
+  if (req.method === 'GET') {
+    const authenticated = isAuthorized(req);
+    return res.status(authenticated ? 200 : 401).json({
+      authenticated,
+      ttlSeconds: authenticated ? SESSION_TTL_SECONDS : 0
+    });
+  }
+
+  if (req.method === 'DELETE' || (req.method === 'POST' && req.query?.action === 'logout')) {
+    res.setHeader('Set-Cookie', buildSessionCookie('', 0));
+    return res.status(200).json({ success: true, message: 'Session terminated.' });
   }
 
   if (req.method !== 'POST') {
@@ -33,33 +40,31 @@ module.exports = async (req, res) => {
   try {
     const { passcode } = req.body || {};
 
-    if (!passcode) {
+    if (!passcode || typeof passcode !== 'string') {
       return res.status(400).json({ success: false, error: 'Passcode is required.' });
     }
 
-    const calculatedHash = hashPassword(passcode);
-    const envPasscode = process.env.ADMIN_PASSCODE || process.env.ADMIN_KEY;
-    const envHash = envPasscode ? hashPassword(envPasscode) : null;
-
-    const isMatch = (calculatedHash === DEFAULT_MASTER_HASH) || 
-                    (envHash && calculatedHash === envHash) || 
-                    (envPasscode && passcode === envPasscode) ||
-                    (passcode === 'Akash@Cloud2026!');
-
-    if (isMatch) {
+    if (verifyPasscode(passcode)) {
+      const token = signSessionToken(SESSION_TTL_SECONDS);
+      res.setHeader('Set-Cookie', buildSessionCookie(token, SESSION_TTL_SECONDS));
       return res.status(200).json({
         success: true,
-        token: calculatedHash,
-        message: 'Authentication successful'
-      });
-    } else {
-      return res.status(401).json({
-        success: false,
-        error: 'Invalid security passcode.'
+        expiresIn: SESSION_TTL_SECONDS,
+        message: 'Authentication successful.'
       });
     }
+
+    // Small constant backoff to slow online brute-force attempts
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    return res.status(401).json({
+      success: false,
+      error: 'Invalid security passcode.'
+    });
   } catch (error) {
     console.error('[AUTH ERROR]:', error);
-    return res.status(500).json({ success: false, error: 'Internal server error during authentication.' });
+    return res.status(500).json({
+      success: false,
+      error: 'Authentication service unavailable.'
+    });
   }
 };

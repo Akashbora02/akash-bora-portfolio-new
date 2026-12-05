@@ -57,9 +57,9 @@ An embedded, interactive AI assistant trained specifically on Akash Bora's engin
    - **Col 4**: Direct reach (Email, Phone, WhatsApp Direct) and social buttons.
    - **Bottom Bar**: Copyright, compliance tagline, subtle admin link, and back-to-top button.
 
-5. **PostgreSQL-Powered Admin Portal (`/admin`)**:
-   - Crypto-authenticated inquiry management dashboard backed by Neon PostgreSQL.
-   - Filter inquiries by status (`new`, `contacted`, `archived`) and export to CSV.
+5. **PostgreSQL-Powered Admin Portal (`/ab/mydashboard`)**:
+   - Server-enforced HMAC `HttpOnly` cookie session dashboard backed by Neon PostgreSQL.
+   - Filter inquiries by status (`unread`, `replied`), search, and safely export to CSV.
 
 ---
 

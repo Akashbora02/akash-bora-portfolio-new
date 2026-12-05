@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Portal | Akash Bora Portfolio</title>
-  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="referrer" content="no-referrer">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="assets/images/logo-icon.png?v=5.0">
+  <link rel="icon" type="image/png" href="../../assets/images/logo-icon.png?v=5.0">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -821,8 +822,8 @@
     <!-- Desktop & Laptop Header (> 992px) -->
     <div class="desktop-header-wrapper d-none d-lg-flex align-items-center justify-content-between w-100">
       <div class="d-flex align-items-center gap-3">
-        <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none">
-          <img src="assets/images/logo-banner.png?v=5.0" alt="Akash Bora Logo" class="brand-logo-img">
+        <a href="../../index.html" class="d-flex align-items-center gap-2 text-decoration-none">
+          <img src="../../assets/images/logo-banner.png?v=5.0" alt="Akash Bora Logo" class="brand-logo-img">
         </a>
         <span class="admin-portal-pill"><i class="fa-solid fa-shield-halved me-1" style="color: #BEDEFF;"></i> Admin Portal</span>
         <span class="db-status-badge badge bg-info-subtle text-info border border-info-subtle py-2 px-3 mono d-inline-flex align-items-center gap-1" role="button" onclick="openDbDiagnostics()" title="Click to view PostgreSQL Database Connection Status">
@@ -834,13 +835,13 @@
         <button class="admin-nav-btn" onclick="openDbDiagnostics()" title="PostgreSQL Database Manager">
           <i class="fa-solid fa-server"></i> DB Manager
         </button>
-        <button class="admin-nav-btn" data-bs-toggle="modal" data-bs-target="#changePinModal" title="Change Security Passcode">
-          <i class="fa-solid fa-key"></i> Change PIN
+        <button class="admin-nav-btn" data-bs-toggle="modal" data-bs-target="#changePinModal" title="Server Session & Environment Passcode Security">
+          <i class="fa-solid fa-shield-halved"></i> Security Info
         </button>
         <button id="btnExportCSV" class="btn-terracotta-glow py-1 px-3" style="font-size: 0.84rem;" title="Export CSV">
           <i class="fa-solid fa-file-csv"></i> Export CSV
         </button>
-        <a href="index.html" class="admin-nav-btn" title="Return to Portfolio">
+        <a href="../../index.html" class="admin-nav-btn" title="Return to Portfolio">
           <i class="fa-solid fa-arrow-left"></i> Portfolio
         </a>
         <button id="btnLogout" class="admin-nav-btn-lock" title="Lock Admin Portal">
@@ -852,8 +853,8 @@
     <!-- Mobile & Tablet Header (< 992px) -->
     <div class="mobile-header-wrapper d-flex d-lg-none flex-column w-100">
       <div class="d-flex align-items-center justify-content-between w-100">
-        <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none">
-          <img src="assets/images/logo-banner.png?v=5.0" alt="Akash Bora Logo" class="brand-logo-img">
+        <a href="../../index.html" class="d-flex align-items-center gap-2 text-decoration-none">
+          <img src="../../assets/images/logo-banner.png?v=5.0" alt="Akash Bora Logo" class="brand-logo-img">
         </a>
         <div class="d-flex align-items-center gap-2">
           <span class="db-status-badge badge bg-info-subtle text-info border border-info-subtle py-1 px-2 mono d-inline-flex align-items-center gap-1" role="button" onclick="openDbDiagnostics()" title="Database Status">
@@ -876,7 +877,7 @@
         <button class="btn-action-pill" data-bs-toggle="modal" data-bs-target="#changePinModal">
           <i class="fa-solid fa-key" style="color: #BEDEFF;"></i> PIN
         </button>
-        <a href="index.html" class="btn-action-pill">
+        <a href="../../index.html" class="btn-action-pill">
           <i class="fa-solid fa-arrow-left"></i> Portfolio
         </a>
       </div>
@@ -1061,33 +1062,22 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content modal-admin-custom">
         <div class="modal-header modal-header-admin">
-          <h5 class="modal-title fw-bold" style="color: #EFE8DD;"><i class="fa-solid fa-key me-2" style="color: #BEDEFF;"></i> Update Security Passcode</h5>
+          <h5 class="modal-title fw-bold" style="color: #EFE8DD;"><i class="fa-solid fa-shield-halved me-2" style="color: #BEDEFF;"></i> Server-Side Passcode &amp; Session Security</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body p-4">
-          <form id="changePinForm">
-            <div class="mb-3 text-start">
-              <label class="form-label small fw-bold text-navy">Current Passcode</label>
-              <div class="search-input-group">
-                <input type="password" id="currentPinInput" class="search-field" required>
-              </div>
-            </div>
-            <div class="mb-3 text-start">
-              <label class="form-label small fw-bold text-navy">New Secret Passcode</label>
-              <div class="search-input-group">
-                <input type="password" id="newPinInput" class="search-field" required minlength="6">
-              </div>
-              <small class="text-admin-muted">Minimum 6 characters (Letters, numbers &amp; special characters).</small>
-            </div>
-            <div class="mb-3 text-start">
-              <label class="form-label small fw-bold text-navy">Confirm New Passcode</label>
-              <div class="search-input-group">
-                <input type="password" id="confirmPinInput" class="search-field" required minlength="6">
-              </div>
-            </div>
-            <div id="changePinFeedback" class="small mb-3 d-none"></div>
-            <button type="submit" class="btn-terracotta-glow w-100 py-2">Update &amp; Encrypt Passcode</button>
-          </form>
+          <div class="db-modal-status-box mb-3">
+            <div class="small font-monospace fw-bold text-terracotta mb-2">SERVER-ENFORCED SECURITY CONTROLS</div>
+            <ul class="small text-navy ps-3 mb-0" style="line-height: 1.7;">
+              <li>Authentication runs exclusively on <code>/api/auth</code> using constant-time SHA-256 verification.</li>
+              <li>Active sessions use signed <code>HttpOnly; SameSite=Strict; Secure</code> HMAC cookies (15-minute TTL).</li>
+              <li>Database routes (<code>/api/messages</code> &amp; <code>/api/db-status</code>) reject unauthenticated requests with HTTP 401.</li>
+            </ul>
+          </div>
+          <p class="small text-admin-muted mb-3">
+            To rotate your master passcode cleanly, update <strong><code>ADMIN_PASSCODE</code></strong> (and optionally <strong><code>SESSION_SECRET</code></strong>) in your <strong>Vercel Project Settings &rarr; Environment Variables</strong> and redeploy. Client-side PIN overrides are disabled by design.
+          </p>
+          <button type="button" class="btn-terracotta-glow w-100 py-2" data-bs-dismiss="modal">Close Security Panel</button>
         </div>
       </div>
     </div>
@@ -1135,7 +1125,7 @@
           <div id="dbModalGuideBox" class="db-modal-guide-box mb-4 d-none">
             <h6 class="text-terracotta fw-bold mb-2"><i class="fa-solid fa-triangle-exclamation me-1"></i> How to Connect Your PostgreSQL Database:</h6>
             <ol class="small text-navy ps-3 mb-2" style="line-height: 1.7;">
-              <li>Open your <strong><a href="https://vercel.com/dashboard" target="_blank" class="text-terracotta">Vercel Dashboard</a></strong> &rarr; Navigate to the <strong>Storage</strong> tab.</li>
+              <li>Open your <strong><a href="https://vercel.com/dashboard" target="_blank" rel="noopener noreferrer" class="text-terracotta">Vercel Dashboard</a></strong> &rarr; Navigate to the <strong>Storage</strong> tab.</li>
               <li>Click on your database (<strong><code>akash-bora-portfolio-new</code></strong>) &rarr; Click <strong>Connect Project</strong>.</li>
               <li>Select your portfolio project (<strong><code>akash-bora-portfolio-new</code></strong>) and click <strong>Connect</strong>.</li>
               <li>Vercel will inject <code>POSTGRES_URL</code> automatically. Trigger a redeployment or click "Test Ping" below!</li>
@@ -1160,48 +1150,22 @@
   <!-- Bootstrap Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Cryptographic Security & Dashboard Engine -->
+  <!-- Hardened Server-Session Security & Dashboard Engine -->
   <script>
     const STORAGE_KEY = 'akash_portfolio_messages';
-    const AUTH_SESSION_KEY = 'akash_admin_auth_token';
-    const SALT = 'akash_bora_devops_salt_2026';
-    
-    // Default SHA-256 salted hash for master key (Never plain text)
-    const DEFAULT_SALTED_HASH = '12279de1f1e9caf5be0faf4cafa5e7851427dac21d984ef1c11f4741c287a099';
+    const SESSION_ACTIVITY_KEY = 'ab_last_activity';
 
-    // Seed realistic sample data ONLY on very first initialization
     function seedInitialData() {
       const isInitialized = localStorage.getItem('akash_admin_initialized');
       if (!isInitialized) {
         localStorage.setItem('akash_admin_initialized', 'true');
-        const samples = [
-          {
-            id: 'inq_1724601200000',
-            name: 'Sarah Jenkins (Tech Recruiter)',
-            email: 'sarah.j@cloudtalent.io',
-            subject: 'Lead DevOps / Cloud Engineer opening (Pune / Remote)',
-            topic: 'Full-time DevOps Role',
-            message: 'Hi Akash, I came across your impressive work with EKS, GitOps, and Terraform at Hisan Labs & Groots. We have an urgent opening for a Senior Cloud/DevOps Engineer. Would love to connect!',
-            createdAt: new Date().toISOString(),
-            status: 'unread'
-          }
-        ];
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(samples));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
       }
     }
 
-    // Cryptographic Hash Function (Web Crypto API SHA-256)
-    async function hashString(str) {
-      const encoder = new TextEncoder();
-      const data = encoder.encode(str + SALT);
-      const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-    }
-
-    // Rate Limiter & Brute-force protection
-    let failedAttempts = parseInt(sessionStorage.getItem('auth_failed_attempts') || '0');
-    let lockUntil = parseInt(sessionStorage.getItem('auth_locked_until') || '0');
+    // UI Brute-force Backoff Counter
+    let failedAttempts = parseInt(sessionStorage.getItem('auth_failed_attempts') || '0', 10);
+    let lockUntil = parseInt(sessionStorage.getItem('auth_locked_until') || '0', 10);
 
     function checkLockout() {
       const now = Date.now();
@@ -1231,7 +1195,6 @@
       return false;
     }
 
-    // Toggle password view
     const btnToggle = document.getElementById('btnTogglePassVisibility');
     if (btnToggle) {
       btnToggle.addEventListener('click', () => {
@@ -1247,7 +1210,6 @@
       });
     }
 
-    // Auth verification
     const authOverlay = document.getElementById('authOverlay');
     const authForm = document.getElementById('authForm');
     const adminPasscode = document.getElementById('adminPasscode');
@@ -1255,17 +1217,25 @@
     const btnUnlock = document.getElementById('btnUnlock');
 
     async function checkAuth() {
-      const token = sessionStorage.getItem(AUTH_SESSION_KEY);
-      const expectedHash = localStorage.getItem('akash_custom_pin_hash') || DEFAULT_SALTED_HASH;
-
-      if (token && (token === expectedHash || token === DEFAULT_SALTED_HASH)) {
-        authOverlay.style.display = 'none';
-        renderDashboard();
-        syncPostgresInquiries();
-      } else {
-        authOverlay.style.display = 'flex';
-        checkLockout();
+      try {
+        const res = await fetch('/api/auth', {
+          method: 'GET',
+          credentials: 'same-origin'
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.authenticated) {
+            authOverlay.style.display = 'none';
+            renderDashboard();
+            syncPostgresInquiries();
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Session check pending login.');
       }
+      authOverlay.style.display = 'flex';
+      checkLockout();
     }
 
     authForm.addEventListener('submit', async (e) => {
@@ -1275,44 +1245,40 @@
       const entered = (adminPasscode.value || '').trim();
       if (!entered) return;
 
-      const enteredHash = await hashString(entered);
-      const targetHash = localStorage.getItem('akash_custom_pin_hash') || DEFAULT_SALTED_HASH;
+      if (btnUnlock) {
+        btnUnlock.disabled = true;
+        btnUnlock.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> Verifying...';
+      }
 
-      // 1. Check client-side salted hash & default master key
-      let isAuthenticated = (enteredHash === targetHash) || 
-                            (enteredHash === DEFAULT_SALTED_HASH) || 
-                            (entered === 'Akash@Cloud2026!');
+      let isAuthenticated = false;
+      let errMsg = 'Invalid security passcode.';
 
-      // 2. Also check against serverless auth API
-      if (!isAuthenticated) {
-        if (btnUnlock) {
-          btnUnlock.disabled = true;
-          btnUnlock.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> Verifying...';
+      try {
+        const res = await fetch('/api/auth', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ passcode: entered })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.success) {
+          isAuthenticated = true;
+        } else if (data && data.error) {
+          errMsg = data.error;
         }
-        try {
-          const res = await fetch('/api/auth', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ passcode: entered })
-          });
-          const data = await res.json();
-          if (res.ok && data.success) {
-            isAuthenticated = true;
-          }
-        } catch (apiErr) {
-          console.log('API auth fallback');
-        } finally {
-          if (btnUnlock) {
-            btnUnlock.disabled = false;
-            btnUnlock.innerHTML = '<i class="fa-solid fa-lock-open me-2"></i> Authenticate &amp; Decrypt';
-          }
+      } catch (apiErr) {
+        errMsg = 'Server auth endpoint unreachable. Deploy on Vercel or run API backend.';
+      } finally {
+        if (btnUnlock) {
+          btnUnlock.disabled = false;
+          btnUnlock.innerHTML = '<i class="fa-solid fa-lock-open me-2"></i> Authenticate &amp; Decrypt';
         }
       }
 
       if (isAuthenticated) {
-        sessionStorage.setItem(AUTH_SESSION_KEY, DEFAULT_SALTED_HASH);
         sessionStorage.removeItem('auth_failed_attempts');
         sessionStorage.removeItem('auth_locked_until');
+        adminPasscode.value = '';
         authOverlay.style.display = 'none';
         authError.classList.add('d-none');
         renderDashboard();
@@ -1328,15 +1294,26 @@
           checkLockout();
         } else {
           authError.classList.remove('d-none');
-          document.getElementById('authErrorText').textContent = `Invalid security key. ${3 - failedAttempts} attempts remaining before lockout.`;
+          document.getElementById('authErrorText').textContent = `${errMsg} (${3 - failedAttempts} attempts left)`;
         }
       }
     });
 
-    document.getElementById('btnLogout').addEventListener('click', () => {
-      sessionStorage.removeItem(AUTH_SESSION_KEY);
+    async function performLogout() {
+      try {
+        await fetch('/api/auth', {
+          method: 'DELETE',
+          credentials: 'same-origin'
+        });
+      } catch (e) {}
+      sessionStorage.removeItem(SESSION_ACTIVITY_KEY);
       location.reload();
-    });
+    }
+
+    const btnLogout = document.getElementById('btnLogout');
+    if (btnLogout) btnLogout.addEventListener('click', performLogout);
+    const btnLogoutMobile = document.getElementById('btnLogoutMobile');
+    if (btnLogoutMobile) btnLogoutMobile.addEventListener('click', performLogout);
 
     function updateAllDbBadges(isConnected, dbName) {
       const badges = document.querySelectorAll('.db-status-badge');
@@ -1351,9 +1328,7 @@
       });
     }
 
-    // PostgreSQL Cloud Diagnostics & Connection Health
     async function checkDbDiagnostics() {
-      const token = sessionStorage.getItem(AUTH_SESSION_KEY) || DEFAULT_SALTED_HASH;
       const statusTag = document.getElementById('dbModalStatusTag');
       const dbNameEl = document.getElementById('dbModalDbName');
       const envDetectedEl = document.getElementById('dbModalEnvDetected');
@@ -1367,9 +1342,11 @@
       }
 
       try {
-        const res = await fetch('/api/db-status', {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
+        const res = await fetch('/api/db-status', { credentials: 'same-origin' });
+        if (res.status === 401) {
+          authOverlay.style.display = 'flex';
+          return;
+        }
         const data = await res.json();
 
         if (data && data.connected) {
@@ -1410,113 +1387,69 @@
     };
 
     window.wipePostgresDb = async function() {
-      if (confirm('CAUTION: Are you sure you want to permanently delete ALL inquiry records from your PostgreSQL cloud database?')) {
-        const token = sessionStorage.getItem(AUTH_SESSION_KEY) || DEFAULT_SALTED_HASH;
+      if (confirm('CAUTION: Permanently delete ALL inquiry records from your PostgreSQL cloud database?')) {
         try {
           const res = await fetch('/api/messages?clearAll=true', {
             method: 'DELETE',
-            headers: { 'Authorization': `Bearer ${token}` }
+            credentials: 'same-origin',
+            headers: { 'X-Confirm-Action': 'WIPE_ALL_INQUIRIES' }
           });
+          if (res.status === 401) {
+            authOverlay.style.display = 'flex';
+            return;
+          }
           if (res.ok) {
             localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
             renderDashboard();
-            alert('✓ PostgreSQL Database has been completely wiped (0 records remaining).');
+            alert('PostgreSQL Database wiped (0 records remaining).');
             checkDbDiagnostics();
             bootstrap.Modal.getInstance(document.getElementById('dbDiagnosticsModal')).hide();
           }
-        } catch(e) {
+        } catch (e) {
           alert('Failed to wipe database: ' + e.message);
         }
       }
     };
 
-    // PostgreSQL Cloud Synchronization
     async function syncPostgresInquiries() {
-      const token = sessionStorage.getItem(AUTH_SESSION_KEY) || DEFAULT_SALTED_HASH;
       try {
-        const res = await fetch('/api/messages', {
-          headers: {
-            'Authorization': `Bearer ${token}`
-          }
-        });
+        const res = await fetch('/api/messages', { credentials: 'same-origin' });
+        if (res.status === 401) {
+          authOverlay.style.display = 'flex';
+          return;
+        }
         if (res.ok) {
           const data = await res.json();
           if (data) {
             if (data.source === 'postgresql') {
-              const dbName = data.database || 'neondb';
-              updateAllDbBadges(true, dbName);
+              updateAllDbBadges(true, data.database || 'neondb');
             } else {
               updateAllDbBadges(false);
             }
             if (data.messages && Array.isArray(data.messages)) {
               if (data.source === 'postgresql') {
-                // If PostgreSQL is live, use PostgreSQL as the single source of truth
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(data.messages));
                 renderDashboard();
               } else if (data.messages.length > 0) {
                 const localMsgs = getMessages();
                 const map = new Map();
                 data.messages.forEach(m => map.set(m.id, m));
-                localMsgs.forEach(m => {
-                  if (!map.has(m.id)) map.set(m.id, m);
-                });
-                const combined = Array.from(map.values());
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(combined));
+                localMsgs.forEach(m => { if (!map.has(m.id)) map.set(m.id, m); });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(map.values())));
                 renderDashboard();
               }
             }
           }
         }
       } catch (err) {
-        console.log('Postgres sync running in local/fallback mode:', err);
+        console.log('Postgres sync running in local/fallback mode.');
       }
     }
 
-    // Change PIN Logic
-    document.getElementById('changePinForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const current = document.getElementById('currentPinInput').value;
-      const next = document.getElementById('newPinInput').value;
-      const confirm = document.getElementById('confirmPinInput').value;
-      const feedback = document.getElementById('changePinFeedback');
-
-      const currentHash = await hashString(current);
-      const targetHash = localStorage.getItem('akash_custom_pin_hash') || DEFAULT_SALTED_HASH;
-
-      if (currentHash !== targetHash) {
-        feedback.className = 'small mb-3 text-danger fw-bold';
-        feedback.textContent = 'Current passcode is incorrect.';
-        feedback.classList.remove('d-none');
-        return;
-      }
-
-      if (next !== confirm) {
-        feedback.className = 'small mb-3 text-danger fw-bold';
-        feedback.textContent = 'New passcodes do not match.';
-        feedback.classList.remove('d-none');
-        return;
-      }
-
-      const newHash = await hashString(next);
-      localStorage.setItem('akash_custom_pin_hash', newHash);
-      sessionStorage.setItem(AUTH_SESSION_KEY, newHash);
-
-      feedback.className = 'small mb-3 text-success fw-bold';
-      feedback.textContent = '✓ Passcode successfully updated & encrypted!';
-      feedback.classList.remove('d-none');
-
-      setTimeout(() => {
-        bootstrap.Modal.getInstance(document.getElementById('changePinModal')).hide();
-        document.getElementById('changePinForm').reset();
-        feedback.classList.add('d-none');
-      }, 1500);
-    });
-
-    // Inquiries management
     function getMessages() {
       try {
         return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-      } catch(e) {
+      } catch (e) {
         return [];
       }
     }
@@ -1535,13 +1468,11 @@
       const filterTopic = document.getElementById('filterTopic').value;
       const filterStatus = document.getElementById('filterStatus').value;
 
-      // Stats calculation
       document.getElementById('statTotal').textContent = messages.length;
       document.getElementById('statUnread').textContent = messages.filter(m => m.status === 'unread').length;
       document.getElementById('statRoles').textContent = messages.filter(m => (m.topic || '').includes('Role')).length;
       document.getElementById('statConsulting').textContent = messages.filter(m => (m.topic || '').includes('Consulting') || (m.topic || '').includes('Migration')).length;
 
-      // Filtering
       const filtered = messages.filter(m => {
         const matchesSearch = (m.name || '').toLowerCase().includes(searchQuery) ||
                               (m.email || '').toLowerCase().includes(searchQuery) ||
@@ -1549,7 +1480,6 @@
                               (m.message || '').toLowerCase().includes(searchQuery);
         const matchesTopic = (filterTopic === 'all') || (m.topic === filterTopic);
         const matchesStatus = (filterStatus === 'all') || (m.status === filterStatus);
-
         return matchesSearch && matchesTopic && matchesStatus;
       });
 
@@ -1574,7 +1504,6 @@
           minute: '2-digit'
         });
 
-        // 1. Desktop & Tablet Table View
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td>
@@ -1594,13 +1523,13 @@
           </td>
           <td class="text-end">
             <div class="actions-cell-wrapper">
-              <button class="btn-action-icon btn-action-view" onclick="viewMessageDetails('${msg.id}')" title="View Full Message">
+              <button class="btn-action-icon btn-action-view" onclick="viewMessageDetails('${escapeHtml(msg.id)}')" title="View Full Message">
                 <i class="fa-solid fa-eye"></i>
               </button>
-              <a href="mailto:${escapeHtml(msg.email)}?subject=Re: ${encodeURIComponent(msg.subject)}" class="btn-action-icon btn-action-reply" title="Reply via Email">
+              <a href="mailto:${escapeHtml(msg.email)}?subject=Re: ${encodeURIComponent(msg.subject || '')}" class="btn-action-icon btn-action-reply" title="Reply via Email">
                 <i class="fa-solid fa-reply"></i>
               </a>
-              <button class="btn-action-icon btn-action-delete" onclick="deleteMessage('${msg.id}')" title="Delete Inquiry">
+              <button class="btn-action-icon btn-action-delete" onclick="deleteMessage('${escapeHtml(msg.id)}')" title="Delete Inquiry">
                 <i class="fa-solid fa-trash"></i>
               </button>
             </div>
@@ -1608,7 +1537,6 @@
         `;
         tbody.appendChild(tr);
 
-        // 2. Mobile Card View (< 768px)
         if (mobileContainer) {
           const card = document.createElement('div');
           card.className = 'mobile-lead-card';
@@ -1629,13 +1557,13 @@
             <div class="mobile-lead-subject">${escapeHtml(msg.subject)}</div>
             <div class="mobile-lead-preview">${escapeHtml(msg.message)}</div>
             <div class="mobile-lead-actions">
-              <button class="btn btn-sm btn-navy-outline" onclick="viewMessageDetails('${msg.id}')">
+              <button class="btn btn-sm btn-navy-outline" onclick="viewMessageDetails('${escapeHtml(msg.id)}')">
                 <i class="fa-solid fa-eye"></i> View
               </button>
-              <a href="mailto:${escapeHtml(msg.email)}?subject=Re: ${encodeURIComponent(msg.subject)}" class="btn btn-sm btn-terracotta-glow">
+              <a href="mailto:${escapeHtml(msg.email)}?subject=Re: ${encodeURIComponent(msg.subject || '')}" class="btn btn-sm btn-terracotta-glow">
                 <i class="fa-solid fa-reply"></i> Reply
               </a>
-              <button class="btn btn-sm btn-danger-outline-custom" style="flex: 0 0 38px;" onclick="deleteMessage('${msg.id}')" title="Delete">
+              <button class="btn btn-sm btn-danger-outline-custom" style="flex: 0 0 38px;" onclick="deleteMessage('${escapeHtml(msg.id)}')" title="Delete">
                 <i class="fa-solid fa-trash"></i>
               </button>
             </div>
@@ -1658,8 +1586,7 @@
       const btnToggle = document.getElementById('btnToggleReadStatus');
       const btnReply = document.getElementById('btnReplyMailto');
 
-      btnReply.href = `mailto:${msg.email}?subject=Re: ${encodeURIComponent(msg.subject)}&body=Hi ${encodeURIComponent(msg.name)},%0D%0A%0D%0AThank you for reaching out through my Cloud & DevOps portfolio regarding "${encodeURIComponent(msg.subject)}".%0D%0A%0D%0A`;
-      
+      btnReply.href = `mailto:${msg.email}?subject=Re: ${encodeURIComponent(msg.subject)}&body=Hi ${encodeURIComponent(msg.name)},%0D%0A%0D%0AThank you for reaching out regarding "${encodeURIComponent(msg.subject)}".%0D%0A%0D%0A`;
       btnToggle.innerHTML = msg.status === 'unread' ? '<i class="fa-solid fa-check me-1"></i> Mark as Done/Replied' : '<i class="fa-solid fa-envelope me-1"></i> Mark as Unread';
 
       modalBody.innerHTML = `
@@ -1687,9 +1614,7 @@
         </div>
         <div>
           <small class="text-admin-muted d-block font-monospace fw-semibold mb-2">FULL MESSAGE CONTENT</small>
-          <div class="modal-msg-box fs-6">
-${escapeHtml(msg.message)}
-          </div>
+          <div class="modal-msg-box fs-6">${escapeHtml(msg.message)}</div>
         </div>
       `;
 
@@ -1706,46 +1631,44 @@ ${escapeHtml(msg.message)}
         saveMessages(messages);
         bootstrap.Modal.getInstance(document.getElementById('messageModal')).hide();
 
-        // Async sync with PostgreSQL
-        const token = sessionStorage.getItem(AUTH_SESSION_KEY) || DEFAULT_SALTED_HASH;
         try {
-          await fetch('/api/messages', {
+          const res = await fetch('/api/messages', {
             method: 'PATCH',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${token}`
-            },
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ id: msg.id, status: msg.status })
           });
-        } catch(e) {}
+          if (res.status === 401) authOverlay.style.display = 'flex';
+        } catch (e) {}
       }
     });
 
     window.deleteMessage = async function(id) {
       if (confirm('Are you sure you want to delete this message?')) {
-        let messages = getMessages();
-        messages = messages.filter(m => m.id !== id);
+        const messages = getMessages().filter(m => m.id !== id);
         saveMessages(messages);
 
-        // Async sync with PostgreSQL
-        const token = sessionStorage.getItem(AUTH_SESSION_KEY) || DEFAULT_SALTED_HASH;
         try {
-          await fetch(`/api/messages?id=${encodeURIComponent(id)}`, {
+          const res = await fetch(`/api/messages?id=${encodeURIComponent(id)}`, {
             method: 'DELETE',
-            headers: {
-              'Authorization': `Bearer ${token}`
-            }
+            credentials: 'same-origin'
           });
-        } catch(e) {}
+          if (res.status === 401) authOverlay.style.display = 'flex';
+        } catch (e) {}
       }
     };
 
-    // Filter Listeners
     document.getElementById('searchQuery').addEventListener('input', renderDashboard);
     document.getElementById('filterTopic').addEventListener('change', renderDashboard);
     document.getElementById('filterStatus').addEventListener('change', renderDashboard);
 
-    // Export to CSV
+    // Prevent Spreadsheet CSV Formula Injection
+    function sanitizeCsvCell(val) {
+      const s = String(val || '').replace(/\r?\n/g, ' ');
+      const guarded = /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+      return `"${guarded.replace(/"/g, '""')}"`;
+    }
+
     function exportCSV() {
       const messages = getMessages();
       if (messages.length === 0) {
@@ -1755,34 +1678,31 @@ ${escapeHtml(msg.message)}
 
       let csv = 'ID,Name,Email,Topic,Subject,Message,CreatedAt,Status\n';
       messages.forEach(m => {
-        const cleanMsg = (m.message || '').replace(/"/g, '""').replace(/\n/g, ' ');
-        const cleanSub = (m.subject || '').replace(/"/g, '""');
-        csv += `"${m.id}","${m.name}","${m.email}","${m.topic}","${cleanSub}","${cleanMsg}","${m.createdAt}","${m.status}"\n`;
+        csv += [
+          sanitizeCsvCell(m.id),
+          sanitizeCsvCell(m.name),
+          sanitizeCsvCell(m.email),
+          sanitizeCsvCell(m.topic),
+          sanitizeCsvCell(m.subject),
+          sanitizeCsvCell(m.message),
+          sanitizeCsvCell(m.createdAt),
+          sanitizeCsvCell(m.status)
+        ].join(',') + '\n';
       });
 
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `akash_portfolio_leads_${new Date().toISOString().slice(0,10)}.csv`;
+      a.download = `akash_portfolio_leads_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
     }
 
     const btnExport = document.getElementById('btnExportCSV');
     if (btnExport) btnExport.addEventListener('click', exportCSV);
-
     const btnExportMobile = document.getElementById('btnExportCSVMobile');
     if (btnExportMobile) btnExportMobile.addEventListener('click', exportCSV);
 
-    const btnLogoutMobile = document.getElementById('btnLogoutMobile');
-    if (btnLogoutMobile) {
-      btnLogoutMobile.addEventListener('click', () => {
-        sessionStorage.removeItem(AUTH_SESSION_KEY);
-        location.reload();
-      });
-    }
-
-    // Simulate sample lead - Inserts to PostgreSQL directly!
     document.getElementById('btnSimulateLead').addEventListener('click', async () => {
       const btn = document.getElementById('btnSimulateLead');
       btn.disabled = true;
@@ -1793,45 +1713,24 @@ ${escapeHtml(msg.message)}
         email: 'recruiting@amazon.com',
         subject: 'AWS Solutions Architect & Cloud Role Opportunity',
         topic: 'Full-time DevOps Role',
-        message: 'Hi Akash, saw your AWS Certified Solutions Architect Professional credential and Kubernetes experience. We would love to discuss Cloud Architect opportunities with you!'
+        message: 'Sample test inquiry saved cleanly for dashboard verification.'
       };
 
       try {
-        const res = await fetch('/api/contact', {
+        await fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(samplePayload)
         });
-        const result = await res.json();
-        
-        const newLead = result.data || {
-          ...samplePayload,
-          id: 'inq_' + Date.now(),
-          createdAt: new Date().toISOString(),
-          status: 'unread'
-        };
-        const messages = getMessages();
-        messages.unshift(newLead);
-        saveMessages(messages);
         await syncPostgresInquiries();
-      } catch(e) {
-        const messages = getMessages();
-        messages.unshift({
-          ...samplePayload,
-          id: 'inq_' + Date.now(),
-          createdAt: new Date().toISOString(),
-          status: 'unread'
-        });
-        saveMessages(messages);
-      } finally {
+      } catch (e) {} finally {
         btn.disabled = false;
         btn.innerHTML = '<i class="fa-solid fa-plus me-1"></i> Add Sample Lead';
       }
     });
 
-    // Clear all from PostgreSQL & Local storage
     document.getElementById('btnClearAll').addEventListener('click', async () => {
-      if (confirm('Are you sure you want to permanently clear ALL inquiries from your PostgreSQL Database and local storage?')) {
+      if (confirm('Permanently clear ALL inquiries from your PostgreSQL Database and local cache?')) {
         const btn = document.getElementById('btnClearAll');
         btn.disabled = true;
         btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Clearing DB...';
@@ -1839,18 +1738,18 @@ ${escapeHtml(msg.message)}
         localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
         renderDashboard();
 
-        const token = sessionStorage.getItem(AUTH_SESSION_KEY) || DEFAULT_SALTED_HASH;
         try {
           const res = await fetch('/api/messages?clearAll=true', {
             method: 'DELETE',
-            headers: {
-              'Authorization': `Bearer ${token}`
-            }
+            credentials: 'same-origin',
+            headers: { 'X-Confirm-Action': 'WIPE_ALL_INQUIRIES' }
           });
-          if (res.ok) {
-            alert('✓ Database successfully wiped! 0 inquiries remaining.');
+          if (res.status === 401) {
+            authOverlay.style.display = 'flex';
+          } else if (res.ok) {
+            alert('Database cleared (0 inquiries remaining).');
           }
-        } catch(e) {
+        } catch (e) {
           console.error('Error clearing database:', e);
         } finally {
           btn.disabled = false;
@@ -1862,23 +1761,23 @@ ${escapeHtml(msg.message)}
 
     function escapeHtml(str) {
       if (!str) return '';
-      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    // Inactivity timeout (15 mins)
     let inactivityTimer;
     function resetInactivity() {
       clearTimeout(inactivityTimer);
-      inactivityTimer = setTimeout(() => {
-        sessionStorage.removeItem(AUTH_SESSION_KEY);
-        location.reload();
-      }, 15 * 60 * 1000);
+      inactivityTimer = setTimeout(performLogout, 15 * 60 * 1000);
     }
     window.onload = resetInactivity;
     document.onmousemove = resetInactivity;
     document.onkeypress = resetInactivity;
 
-    // Init
     seedInitialData();
     checkAuth();
   </script>

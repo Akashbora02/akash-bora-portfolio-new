@@ -1,6 +1,6 @@
 # Vercel & Neon PostgreSQL Deployment Manual
 
-This guide walks you through deploying the portfolio on **Vercel** with a **Neon PostgreSQL** database backend.
+This guide walks you through deploying the portfolio on **Vercel** with a **Neon PostgreSQL** database backend and hardened admin portal.
 
 ---
 
@@ -13,27 +13,23 @@ This guide walks you through deploying the portfolio on **Vercel** with a **Neon
 
 ---
 
-## 2. Connect Neon PostgreSQL Database
+## 2. Configure Security & PostgreSQL Environment Variables
 
-1. Open your [Neon Console](https://console.neon.tech).
-2. Select database: `akash-bora-portfolio-new`.
-3. Copy the connection string:
-   ```text
-   postgresql://[user]:[password]@[endpoint].neon.tech/akash-bora-portfolio-new?sslmode=require
-   ```
-4. In your **Vercel Dashboard**:
-   - Go to **Project Settings** &rarr; **Environment Variables**.
-   - Add **Key**: `POSTGRES_URL` (or `DATABASE_URL`).
-   - Add **Value**: *(Your Neon connection string)*.
-   - Check all 3 environments: **Production**, **Preview**, **Development**.
-   - Click **Save**.
-5. Go to **Deployments** tab in Vercel &rarr; Click `...` &rarr; **Redeploy**.
+In your **Vercel Dashboard &rarr; Project Settings &rarr; Environment Variables**, set the following across **Production**, **Preview**, and **Development**:
+
+1. **`POSTGRES_URL`** (or `DATABASE_URL`): Your Neon PostgreSQL connection string (`postgresql://[user]:[password]@[endpoint].neon.tech/[db]?sslmode=require`).
+2. **`ADMIN_PASSCODE`**: Your private master passcode for the dashboard (overrides default fallback hash cleanly without storing plaintext in code).
+3. **`SESSION_SECRET`**: A random 32+ character cryptographic secret used to sign `HttpOnly` HMAC-SHA256 admin session cookies.
+4. *(Optional)* **`RESEND_API_KEY`** & **`NOTIFICATION_EMAIL`**: Enables instant email alerts on new contact form submissions.
+
+After saving environment variables, trigger a **Redeploy** from the **Deployments** tab.
 
 ---
 
-## 3. Verify Admin Portal
+## 3. Access the Admin Portal
 
-1. Visit `https://your-domain.vercel.app/admin`.
-2. Enter security passcode: `Akash@Cloud2026!`.
-3. Verify the header status shows:
-   `● PostgreSQL: akash-bora-portfolio-new (Connected)`.
+1. Visit **`https://akash-bora-portfolio.vercel.app/ab/mydashboard`**.
+2. Authenticate using your configured **`ADMIN_PASSCODE`** (`POST /api/auth` issues a 15-minute `HttpOnly; SameSite=Strict; Secure` signed session cookie).
+3. Legacy `/admin` and `/admin.html` paths are decommissioned (`404`).
+4. Verify header status shows:
+   `● PostgreSQL: <database> (Connected)`.

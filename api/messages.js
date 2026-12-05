@@ -1,18 +1,19 @@
 /**
- * Vercel Serverless Function: Admin Inquiries Management API
+ * Vercel Serverless Function: Hardened Admin Inquiries Management API
  * Path: /api/messages
  * Methods: GET, PATCH, DELETE
  */
 
 const { Pool } = require('pg');
+const { isAuthorized, applySecurityHeaders } = require('../lib/security');
 
 let pool;
 function getPool() {
   if (!pool) {
-    const connectionString = 
-      process.env.POSTGRES_URL || 
-      process.env.DATABASE_URL || 
-      process.env.POSTGRES_URL_NON_POOLING || 
+    const connectionString =
+      process.env.POSTGRES_URL ||
+      process.env.DATABASE_URL ||
+      process.env.POSTGRES_URL_NON_POOLING ||
       process.env.POSTGRES_PRISMA_URL;
 
     if (connectionString) {
@@ -26,7 +27,7 @@ function getPool() {
         user: process.env.PGUSER,
         password: process.env.PGPASSWORD,
         database: process.env.PGDATABASE || 'akash-bora-portfolio-new',
-        port: process.env.PGPORT ? parseInt(process.env.PGPORT) : 5432,
+        port: process.env.PGPORT ? parseInt(process.env.PGPORT, 10) : 5432,
         ssl: { rejectUnauthorized: false }
       });
     }
@@ -34,36 +35,23 @@ function getPool() {
   return pool;
 }
 
-// Master SHA-256 hash
-const MASTER_HASH = '12279de1f1e9caf5be0faf4cafa5e7851427dac21d984ef1c11f4741c287a099';
-
-function isAuthorized(req) {
-  const authHeader = req.headers['authorization'] || '';
-  const token = authHeader.replace('Bearer ', '').trim();
-  return token === MASTER_HASH || token === process.env.ADMIN_TOKEN || token === 'akash_admin_auth_token';
-}
+const VALID_STATUSES = new Set(['unread', 'replied']);
 
 module.exports = async (req, res) => {
-  res.setHeader('Access-Control-Allow-Credentials', true);
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE');
-  res.setHeader(
-    'Access-Control-Allow-Headers',
-    'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization'
-  );
+  applySecurityHeaders(req, res, 'GET,OPTIONS,PATCH,DELETE');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
   }
 
-  // Verify authentication
   if (!isAuthorized(req)) {
-    return res.status(401).json({ error: 'Unauthorized access. Master passcode verification required.' });
+    return res.status(401).json({
+      error: 'Unauthorized. Valid admin session required.'
+    });
   }
 
   const dbPool = getPool();
 
-  // GET: Fetch all inquiries from PostgreSQL
   if (req.method === 'GET') {
     if (!dbPool) {
       return res.status(200).json({
@@ -78,7 +66,7 @@ module.exports = async (req, res) => {
       const client = await dbPool.connect();
       try {
         const dbInfo = await client.query('SELECT current_database() AS db;');
-        const databaseName = dbInfo.rows[0]?.db || 'akash-bora-portfolio-new';
+        const databaseName = dbInfo.rows[0]?.db || 'neondb';
 
         const result = await client.query(`
           SELECT id, name, email, subject, topic, message, status, created_at AS "createdAt"
@@ -98,15 +86,14 @@ module.exports = async (req, res) => {
       }
     } catch (err) {
       console.error('[POSTGRES FETCH ERROR]:', err);
-      return res.status(500).json({ error: 'Failed to fetch inquiries from PostgreSQL.' });
+      return res.status(500).json({ error: 'Failed to fetch inquiries.' });
     }
   }
 
-  // PATCH: Update inquiry status (mark as read/replied)
   if (req.method === 'PATCH') {
     const { id, status } = req.body || {};
-    if (!id || !status) {
-      return res.status(400).json({ error: 'Missing id or status.' });
+    if (!id || typeof id !== 'string' || id.length > 64 || !VALID_STATUSES.has(status)) {
+      return res.status(400).json({ error: 'Invalid inquiry id or status.' });
     }
 
     if (!dbPool) {
@@ -117,19 +104,27 @@ module.exports = async (req, res) => {
       const client = await dbPool.connect();
       try {
         await client.query('UPDATE inquiries SET status = $1 WHERE id = $2', [status, id]);
-        return res.status(200).json({ success: true, message: 'Status updated in PostgreSQL database.' });
+        return res.status(200).json({ success: true, message: 'Status updated.' });
       } finally {
         client.release();
       }
     } catch (err) {
       console.error('[POSTGRES UPDATE ERROR]:', err);
-      return res.status(500).json({ error: 'Failed to update inquiry in database.' });
+      return res.status(500).json({ error: 'Failed to update inquiry.' });
     }
   }
 
-  // DELETE: Delete an inquiry or Wipe all
   if (req.method === 'DELETE') {
     const { id, clearAll } = req.query || req.body || {};
+    const isClearAll = clearAll === 'true' || clearAll === true;
+
+    if (isClearAll && req.headers['x-confirm-action'] !== 'WIPE_ALL_INQUIRIES') {
+      return res.status(400).json({ error: 'Confirmation header required for bulk deletion.' });
+    }
+
+    if (!isClearAll && !(id && typeof id === 'string' && id.length <= 64)) {
+      return res.status(400).json({ error: 'Invalid or missing inquiry ID.' });
+    }
 
     if (!dbPool) {
       return res.status(200).json({ success: true, source: 'local-fallback' });
@@ -138,22 +133,20 @@ module.exports = async (req, res) => {
     try {
       const client = await dbPool.connect();
       try {
-        if (clearAll === 'true' || clearAll === true) {
+        if (isClearAll) {
           await client.query('DELETE FROM inquiries');
           console.log('[POSTGRES DB WIPED] All inquiries removed.');
-          return res.status(200).json({ success: true, message: 'All inquiries successfully cleared from PostgreSQL!' });
-        } else if (id) {
-          await client.query('DELETE FROM inquiries WHERE id = $1', [id]);
-          return res.status(200).json({ success: true, message: 'Inquiry deleted from PostgreSQL.' });
-        } else {
-          return res.status(400).json({ error: 'Missing inquiry ID.' });
+          return res.status(200).json({ success: true, message: 'All inquiries cleared from PostgreSQL.' });
         }
+
+        await client.query('DELETE FROM inquiries WHERE id = $1', [id]);
+        return res.status(200).json({ success: true, message: 'Inquiry deleted.' });
       } finally {
         client.release();
       }
     } catch (err) {
       console.error('[POSTGRES DELETE ERROR]:', err);
-      return res.status(500).json({ error: 'Failed to delete inquiry from database.' });
+      return res.status(500).json({ error: 'Failed to delete inquiry.' });
     }
   }
 

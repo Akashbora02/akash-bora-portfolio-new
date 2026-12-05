@@ -1,18 +1,19 @@
 /**
- * Vercel Serverless Function: Contact Form Submission & PostgreSQL Storage
+ * Vercel Serverless Function: Hardened Contact Form Submission & PostgreSQL Storage
  * Path: /api/contact
  * Method: POST
  */
 
 const { Pool } = require('pg');
+const { applySecurityHeaders, escapeHtml } = require('../lib/security');
 
 let pool;
 function getPool() {
   if (!pool) {
-    const connectionString = 
-      process.env.POSTGRES_URL || 
-      process.env.DATABASE_URL || 
-      process.env.POSTGRES_URL_NON_POOLING || 
+    const connectionString =
+      process.env.POSTGRES_URL ||
+      process.env.DATABASE_URL ||
+      process.env.POSTGRES_URL_NON_POOLING ||
       process.env.POSTGRES_PRISMA_URL;
 
     if (connectionString) {
@@ -26,7 +27,7 @@ function getPool() {
         user: process.env.PGUSER,
         password: process.env.PGPASSWORD,
         database: process.env.PGDATABASE || 'akash-bora-portfolio-new',
-        port: process.env.PGPORT ? parseInt(process.env.PGPORT) : 5432,
+        port: process.env.PGPORT ? parseInt(process.env.PGPORT, 10) : 5432,
         ssl: { rejectUnauthorized: false }
       });
     }
@@ -34,7 +35,6 @@ function getPool() {
   return pool;
 }
 
-// Auto-initialize table schema if needed
 async function ensureTable(client) {
   await client.query(`
     CREATE TABLE IF NOT EXISTS inquiries (
@@ -51,13 +51,7 @@ async function ensureTable(client) {
 }
 
 module.exports = async (req, res) => {
-  res.setHeader('Access-Control-Allow-Credentials', true);
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,POST');
-  res.setHeader(
-    'Access-Control-Allow-Headers',
-    'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization'
-  );
+  applySecurityHeaders(req, res, 'POST,OPTIONS', true);
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -68,21 +62,43 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const { name, email, subject, topic, message } = req.body || {};
+    const { name, email, subject, topic, message, website } = req.body || {};
 
-    if (!name || !email || !message) {
+    // Honeypot trap for automated spam bots
+    if (website && String(website).trim().length > 0) {
+      return res.status(200).json({ success: true, message: 'Inquiry received.' });
+    }
+
+    if (
+      typeof name !== 'string' ||
+      typeof email !== 'string' ||
+      typeof message !== 'string' ||
+      !name.trim() ||
+      !email.trim() ||
+      !message.trim()
+    ) {
       return res.status(400).json({ error: 'Missing required fields: name, email, and message are required.' });
+    }
+
+    const cleanName = name.trim().slice(0, 120);
+    const cleanEmail = email.trim().slice(0, 180);
+    const cleanSubject = (typeof subject === 'string' && subject.trim() ? subject.trim() : 'Portfolio Contact Inquiry').slice(0, 200);
+    const cleanTopic = (typeof topic === 'string' && topic.trim() ? topic.trim() : 'General Inquiry').slice(0, 100);
+    const cleanMessage = message.trim().slice(0, 4000);
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      return res.status(400).json({ error: 'Please provide a valid email address.' });
     }
 
     const timestamp = new Date().toISOString();
     const id = 'inq_' + Date.now();
     const inquiryRecord = {
       id,
-      name: name.trim(),
-      email: email.trim(),
-      subject: (subject || 'Portfolio Contact Inquiry').trim(),
-      topic: (topic || 'General Inquiry').trim(),
-      message: message.trim(),
+      name: cleanName,
+      email: cleanEmail,
+      subject: cleanSubject,
+      topic: cleanTopic,
+      message: cleanMessage,
       status: 'unread',
       created_at: timestamp
     };
@@ -111,20 +127,22 @@ module.exports = async (req, res) => {
         );
         storedInDb = true;
         const dbInfo = await client.query('SELECT current_database() AS db;');
-        databaseName = dbInfo.rows[0]?.db || 'akash-bora-portfolio-new';
-        console.log('[POSTGRES SUCCESS] Inserted lead into', databaseName, 'ID:', id);
+        databaseName = dbInfo.rows[0]?.db || 'neondb';
       } catch (dbErr) {
         console.error('[POSTGRES ERROR] Failed to insert inquiry:', dbErr);
       } finally {
         client.release();
       }
-    } else {
-      console.log('[FALLBACK MODE] PostgreSQL URL not configured yet. Payload cached.');
     }
 
-    // Forward instant email alert if Resend API Key is set
     if (process.env.RESEND_API_KEY) {
       try {
+        const safeName = escapeHtml(inquiryRecord.name);
+        const safeEmail = escapeHtml(inquiryRecord.email);
+        const safeTopic = escapeHtml(inquiryRecord.topic);
+        const safeSubject = escapeHtml(inquiryRecord.subject);
+        const safeMessage = escapeHtml(inquiryRecord.message).replace(/\n/g, '<br>');
+
         await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: {
@@ -134,17 +152,17 @@ module.exports = async (req, res) => {
           body: JSON.stringify({
             from: 'Portfolio Contact <onboarding@resend.dev>',
             to: process.env.NOTIFICATION_EMAIL || 'akashbora0082@gmail.com',
-            subject: `[New Lead] ${inquiryRecord.subject} from ${inquiryRecord.name}`,
+            subject: `[New Lead] ${cleanSubject} from ${cleanName}`,
             html: `
-              <div style="font-family:sans-serif; max-width:600px; margin:0 auto; padding:20px; border:1px solid #e4e4e7; border-radius:10px;">
-                <h2 style="color:#00E5FF; background:#0B1120; padding:16px; border-radius:8px; margin-top:0;">New Portfolio Inquiry</h2>
-                <p><strong>From:</strong> ${inquiryRecord.name} (&lt;<a href="mailto:${inquiryRecord.email}">${inquiryRecord.email}</a>&gt;)</p>
-                <p><strong>Category:</strong> <span style="background:#e0f2fe; color:#0369a1; padding:4px 8px; border-radius:4px;">${inquiryRecord.topic}</span></p>
-                <p><strong>Subject:</strong> ${inquiryRecord.subject}</p>
-                <div style="background:#f4f4f5; padding:16px; border-left:4px solid #00E5FF; border-radius:4px; margin:16px 0;">
-                  ${inquiryRecord.message.replace(/\n/g, '<br>')}
+              <div style="font-family:sans-serif; max-width:600px; margin:0 auto; padding:20px; border:1px solid #A6C8E2; border-radius:10px;">
+                <h2 style="color:#EFE8DD; background:#1D356D; padding:16px; border-radius:8px; margin-top:0;">New Portfolio Inquiry</h2>
+                <p><strong>From:</strong> ${safeName} (&lt;<a href="mailto:${safeEmail}">${safeEmail}</a>&gt;)</p>
+                <p><strong>Category:</strong> <span style="background:#BEDEFF; color:#1D356D; padding:4px 8px; border-radius:4px;">${safeTopic}</span></p>
+                <p><strong>Subject:</strong> ${safeSubject}</p>
+                <div style="background:#EFE8DD; color:#1D356D; padding:16px; border-left:4px solid #CE4F2F; border-radius:4px; margin:16px 0;">
+                  ${safeMessage}
                 </div>
-                <p style="color:#71717a; font-size:12px;">Stored in PostgreSQL Database (${databaseName}) at ${timestamp}</p>
+                <p style="color:#465E8D; font-size:12px;">Stored in database (${escapeHtml(databaseName)}) at ${escapeHtml(timestamp)}</p>
               </div>
             `
           })
@@ -156,9 +174,8 @@ module.exports = async (req, res) => {
 
     return res.status(200).json({
       success: true,
-      message: 'Inquiry received and permanently stored!',
+      message: 'Inquiry received and stored.',
       storedInDb,
-      database: databaseName,
       data: inquiryRecord
     });
   } catch (error) {

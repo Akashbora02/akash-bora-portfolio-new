@@ -14,7 +14,7 @@ This manual provides complete, step-by-step instructions on how to run, customiz
    - [Method B: Free Hosting on GitHub Pages](#method-b-free-hosting-on-github-pages)
    - [Method C: Production Deployment on AWS (S3 + CloudFront + Route53)](#method-c-production-deployment-on-aws-s3--cloudfront--route53)
    - [Method D: Docker Container Deployment](#method-d-docker-container-deployment)
-5. [Admin Portal & Inquiries Database (`/admin`)](#5-admin-portal--inquiries-database)
+5. [Admin Portal & Inquiries Database (`/ab/mydashboard`)](#5-admin-portal--inquiries-database)
 6. [Mobile & Tablet Responsive Architecture](#6-mobile--tablet-responsive-architecture)
 
 ---
@@ -24,12 +24,14 @@ This manual provides complete, step-by-step instructions on how to run, customiz
 ```
 akash-bora-portfolio/
 ├── index.html                   # Core single-page responsive portfolio
-├── admin/                       # Clean /admin route directory
-│   └── index.html               # Crypto-locked Admin Portal with PostgreSQL Sync
-├── admin.html                   # Fallback root admin portal
+├── ab/                          # Private admin route namespace (noindex / no-store)
+│   └── mydashboard/
+│       └── index.html           # Hardened Admin Portal with PostgreSQL Sync
+├── lib/
+│   └── security.js              # HMAC-SHA256 HttpOnly cookie & origin security helper
 ├── schema.sql                   # PostgreSQL table schema & indexes
 ├── package.json                 # Node dependencies for Vercel serverless (pg)
-├── vercel.json                  # Vercel security headers, cache controls & /admin rewrites
+├── vercel.json                  # Vercel CSP, HSTS, noindex headers & /ab/mydashboard rewrites
 ├── VERCEL_DEPLOYMENT.md         # Detailed Vercel & Neon PostgreSQL deployment guide
 ├── PRM.md                       # Comprehensive Run & Deployment Manual
 ├── README.md                    # Repository documentation
@@ -106,19 +108,19 @@ cd akash-bora-portfolio
 python3 -m http.server 8000
 ```
 - Open portfolio: `http://localhost:8000`
-- Open Admin Portal: `http://localhost:8000/admin`
+- Open Admin Portal: `http://localhost:8000/ab/mydashboard/`
 
 ---
 
-## 4. Admin Portal Security & Operations (`/admin`)
+## 4. Admin Portal Security & Operations (`/ab/mydashboard`)
 
-- **Secret Passcode**: `Akash@Cloud2026!`
+- **Passcode & Session Config**: Configure `ADMIN_PASSCODE` and `SESSION_SECRET` in Vercel Environment Variables (`HttpOnly`, `SameSite=Strict`, `Secure`, 15-minute HMAC-SHA256 session cookie).
 - **Stealth Keybinding**: `Ctrl + Shift + A` (or `Cmd + Shift + A`) from any page.
 - **Operations Supported**:
   - Live inquiry streaming from Neon PostgreSQL.
-  - 1-Click "Clear DB" to wipe records.
+  - Explicit confirmation-gated "Clear DB" to wipe records.
   - 1-Click "Add Sample Lead" to test PostgreSQL writes.
-  - 1-Click "Export CSV".
+  - Sanitized CSV export (formula-injection protected).
 
 ---
 

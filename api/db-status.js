@@ -1,18 +1,19 @@
 /**
- * Vercel Serverless Function: PostgreSQL Database Diagnostic & Connection Health Check
+ * Vercel Serverless Function: Authenticated PostgreSQL Connection Health Check
  * Path: /api/db-status
- * Method: GET, POST
+ * Methods: GET, POST
  */
 
 const { Pool } = require('pg');
+const { isAuthorized, applySecurityHeaders } = require('../lib/security');
 
 let pool;
 function getPool() {
   if (!pool) {
-    const connectionString = 
-      process.env.POSTGRES_URL || 
-      process.env.DATABASE_URL || 
-      process.env.POSTGRES_URL_NON_POOLING || 
+    const connectionString =
+      process.env.POSTGRES_URL ||
+      process.env.DATABASE_URL ||
+      process.env.POSTGRES_URL_NON_POOLING ||
       process.env.POSTGRES_PRISMA_URL;
 
     if (connectionString) {
@@ -26,7 +27,7 @@ function getPool() {
         user: process.env.PGUSER,
         password: process.env.PGPASSWORD,
         database: process.env.PGDATABASE || 'akash-bora-portfolio-new',
-        port: process.env.PGPORT ? parseInt(process.env.PGPORT) : 5432,
+        port: process.env.PGPORT ? parseInt(process.env.PGPORT, 10) : 5432,
         ssl: { rejectUnauthorized: false }
       });
     }
@@ -34,46 +35,38 @@ function getPool() {
   return pool;
 }
 
-// Master SHA-256 hash authorization
-const MASTER_HASH = '12279de1f1e9caf5be0faf4cafa5e7851427dac21d984ef1c11f4741c287a099';
-
-function isAuthorized(req) {
-  const authHeader = req.headers['authorization'] || '';
-  const token = authHeader.replace('Bearer ', '').trim();
-  return token === MASTER_HASH || token === process.env.ADMIN_TOKEN || token === 'akash_admin_auth_token';
-}
-
 module.exports = async (req, res) => {
-  res.setHeader('Access-Control-Allow-Credentials', true);
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
-  res.setHeader(
-    'Access-Control-Allow-Headers',
-    'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization'
-  );
+  applySecurityHeaders(req, res, 'GET,POST,OPTIONS');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
   }
 
+  // Strictly enforce session authentication on DB diagnostics
+  if (!isAuthorized(req)) {
+    return res.status(401).json({
+      connected: false,
+      error: 'Unauthorized. Valid admin session required.'
+    });
+  }
+
   const dbPool = getPool();
-  const envDetected = process.env.POSTGRES_URL ? 'POSTGRES_URL' : 
-                      process.env.DATABASE_URL ? 'DATABASE_URL' : 
-                      process.env.POSTGRES_URL_NON_POOLING ? 'POSTGRES_URL_NON_POOLING' : 
-                      process.env.PGHOST ? 'PGHOST_VARIABLES' : 'NONE';
+  const envDetected = process.env.POSTGRES_URL
+    ? 'POSTGRES_URL'
+    : process.env.DATABASE_URL
+      ? 'DATABASE_URL'
+      : process.env.POSTGRES_URL_NON_POOLING
+        ? 'POSTGRES_URL_NON_POOLING'
+        : process.env.PGHOST
+          ? 'PGHOST_VARIABLES'
+          : 'NONE';
 
   if (!dbPool) {
     return res.status(200).json({
       connected: false,
       status: 'pending_configuration',
       message: 'No PostgreSQL connection string detected in Vercel environment variables.',
-      envDetected: 'NONE',
-      instructions: {
-        step1: 'Go to your Vercel Dashboard -> Storage tab',
-        step2: 'Click Connect Project -> select akash-bora-portfolio-new',
-        step3: 'Or add environment variable POSTGRES_URL in Project Settings -> Environment Variables',
-        step4: 'Trigger a new Deployment to apply environment variables'
-      }
+      envDetected: 'NONE'
     });
   }
 
@@ -82,7 +75,6 @@ module.exports = async (req, res) => {
   try {
     const client = await dbPool.connect();
     try {
-      // Create table if not exists
       await client.query(`
         CREATE TABLE IF NOT EXISTS inquiries (
           id VARCHAR(64) PRIMARY KEY,
@@ -97,18 +89,17 @@ module.exports = async (req, res) => {
       `);
 
       const countRes = await client.query('SELECT COUNT(*) AS total FROM inquiries;');
-      const dbInfoRes = await client.query('SELECT current_database() AS db, current_user AS user, version() AS version;');
+      const dbInfoRes = await client.query('SELECT current_database() AS db, version() AS version;');
       const latencyMs = Date.now() - startTime;
 
       return res.status(200).json({
         connected: true,
         status: 'live',
-        database: dbInfoRes.rows[0]?.db || 'akash-bora-portfolio-new',
-        user: dbInfoRes.rows[0]?.user,
+        database: dbInfoRes.rows[0]?.db || 'neondb',
         totalInquiries: parseInt(countRes.rows[0]?.total || '0', 10),
         latencyMs,
         envDetected,
-        version: dbInfoRes.rows[0]?.version?.split(' ')[0] + ' ' + dbInfoRes.rows[0]?.version?.split(' ')[1]
+        version: dbInfoRes.rows[0]?.version?.split(' ').slice(0, 2).join(' ')
       });
     } finally {
       client.release();
@@ -118,7 +109,7 @@ module.exports = async (req, res) => {
     return res.status(200).json({
       connected: false,
       status: 'connection_error',
-      error: err.message,
+      error: 'PostgreSQL health check failed. Verify Vercel environment variables.',
       envDetected,
       latencyMs: Date.now() - startTime
     });
