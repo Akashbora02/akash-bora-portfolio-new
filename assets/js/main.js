@@ -19,38 +19,60 @@ document.addEventListener('DOMContentLoaded', () => {
    ========================================================================== */
 function initNavbarScroll() {
   const navbar = document.querySelector('.navbar-custom');
-  const navLinks = document.querySelectorAll('.nav-link');
-  const sections = document.querySelectorAll('section[id]');
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const sections = Array.from(document.querySelectorAll('section[id]'));
+  let sectionMetrics = [];
+  let rafScheduled = false;
+
+  function computeMetrics() {
+    sectionMetrics = sections.map((section) => ({
+      id: section.getAttribute('id'),
+      top: section.offsetTop,
+      bottom: section.offsetTop + section.offsetHeight
+    }));
+  }
 
   function updateActiveNav() {
-    if (window.scrollY > 40) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
+    rafScheduled = false;
+    if (navbar) {
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
     }
 
     let current = '';
-    const scrollPosition = window.pageYOffset + 120;
+    const scrollPosition = window.scrollY + 120;
 
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.offsetHeight;
-      if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-        current = section.getAttribute('id');
+    for (let i = 0; i < sectionMetrics.length; i++) {
+      const m = sectionMetrics[i];
+      if (scrollPosition >= m.top && scrollPosition < m.bottom) {
+        current = m.id;
+        break;
       }
-    });
+    }
 
     if (current) {
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-          link.classList.add('active');
-        }
-      });
+      for (let i = 0; i < navLinks.length; i++) {
+        const link = navLinks[i];
+        const isTarget = link.getAttribute('href') === `#${current}`;
+        link.classList.toggle('active', isTarget);
+      }
     }
   }
 
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  function onScroll() {
+    if (!rafScheduled) {
+      rafScheduled = true;
+      requestAnimationFrame(updateActiveNav);
+    }
+  }
+
+  computeMetrics();
+  window.addEventListener('resize', computeMetrics, { passive: true });
+  window.addEventListener('load', computeMetrics, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
   updateActiveNav();
 }
 
@@ -60,69 +82,100 @@ function initNavbarScroll() {
 function initParticleNetwork() {
   const canvas = document.getElementById('particle-canvas');
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    canvas.style.display = 'none';
+    return;
+  }
+
+  const ctx = canvas.getContext('2d', { alpha: true });
+  if (!ctx) return;
 
   let width = canvas.width = window.innerWidth;
   let height = canvas.height = window.innerHeight;
+  let resizeTimer = null;
 
   window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  });
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }, 150);
+  }, { passive: true });
 
   const particles = [];
-  const particleCount = Math.min(Math.floor(window.innerWidth / 30), 45);
+  const isSmallScreen = window.innerWidth < 768;
+  const particleCount = isSmallScreen ? 16 : Math.min(Math.floor(window.innerWidth / 42), 32);
 
   for (let i = 0; i < particleCount; i++) {
     particles.push({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.4,
-      vy: (Math.random() - 0.5) * 0.4,
-      radius: Math.random() * 1.8 + 0.8,
-      color: Math.random() > 0.45 ? 'rgba(206, 79, 47, ' : 'rgba(29, 53, 109, '
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      radius: Math.random() * 1.6 + 0.8,
+      color: Math.random() > 0.45 ? 'rgba(206, 79, 47, 0.48)' : 'rgba(29, 53, 109, 0.48)'
     });
   }
 
-  function animate() {
-    ctx.clearRect(0, 0, width, height);
+  let rafId = null;
+  let lastFrame = 0;
+  const frameInterval = isSmallScreen ? 50 : 33; // ~20fps mobile, ~30fps desktop keeps compositor silky
 
-    // Draw lines between close particles
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
+  function animate(now) {
+    if (document.hidden) {
+      rafId = null;
+      return;
+    }
 
-        if (dist < 120) {
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(29, 53, 109, ${0.14 * (1 - dist / 120)})`;
-          ctx.lineWidth = 0.6;
-          ctx.stroke();
+    if (now - lastFrame >= frameInterval) {
+      lastFrame = now;
+      ctx.clearRect(0, 0, width, height);
+
+      if (!isSmallScreen) {
+        ctx.lineWidth = 0.6;
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const distSq = dx * dx + dy * dy;
+
+            if (distSq < 14400) {
+              const alpha = 0.12 * (1 - Math.sqrt(distSq) / 120);
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(29, 53, 109, ${alpha.toFixed(3)})`;
+              ctx.stroke();
+            }
+          }
         }
+      }
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
       }
     }
 
-    // Move & draw particles
-    particles.forEach(p => {
-      p.x += p.vx;
-      p.y += p.vy;
-
-      if (p.x < 0 || p.x > width) p.vx *= -1;
-      if (p.y < 0 || p.y > height) p.vy *= -1;
-
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fillStyle = p.color + '0.5)';
-      ctx.fill();
-    });
-
-    requestAnimationFrame(animate);
+    rafId = requestAnimationFrame(animate);
   }
 
-  animate();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !rafId) {
+      rafId = requestAnimationFrame(animate);
+    }
+  });
+
+  rafId = requestAnimationFrame(animate);
 }
 
 /* ==========================================================================
@@ -522,6 +575,6 @@ function initSmoothScroll() {
 window.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
     e.preventDefault();
-    window.location.href = 'admin/';
+    window.location.href = '/ab/mydashboard';
   }
 });

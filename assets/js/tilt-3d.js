@@ -25,6 +25,9 @@
     }
 
     cards.forEach((card) => {
+      if (card.dataset.tiltBound === '1') return;
+      card.dataset.tiltBound = '1';
+
       // Create Specular Glare Element if not already added
       let glare = card.querySelector('.card-specular-glare');
       if (!glare) {
@@ -40,6 +43,7 @@
       const liftY = isTerminal ? -2.0 : -6.0;
       const scaleVal = isTerminal ? 1.006 : 1.018;
 
+      let cachedRect = null;
       let state = {
         currentRotX: 0,
         currentRotY: 0,
@@ -91,6 +95,7 @@
       }
 
       card.addEventListener('mouseenter', () => {
+        cachedRect = card.getBoundingClientRect();
         state.isHovered = true;
         state.targetTranslateY = liftY;
         state.targetScale = scaleVal;
@@ -99,10 +104,10 @@
         if (!state.rafId) {
           state.rafId = requestAnimationFrame(updatePhysics);
         }
-      });
+      }, { passive: true });
 
       card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
+        const rect = cachedRect || card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
 
@@ -117,9 +122,10 @@
         if (!state.rafId) {
           state.rafId = requestAnimationFrame(updatePhysics);
         }
-      });
+      }, { passive: true });
 
       card.addEventListener('mouseleave', () => {
+        cachedRect = null;
         state.isHovered = false;
         state.targetRotX = 0;
         state.targetRotY = 0;
@@ -130,13 +136,15 @@
         if (!state.rafId) {
           state.rafId = requestAnimationFrame(updatePhysics);
         }
-      });
+      }, { passive: true });
     });
   }
 
-  // Handle window resize to dynamically enable/disable 3D tilt
+  // Handle window resize cleanly (debounced to prevent mobile URL-bar scroll thrashing)
+  let resizeTimer = null;
   window.addEventListener('resize', () => {
-    init3DTilt();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(init3DTilt, 180);
   }, { passive: true });
 
   if (document.readyState === 'loading') {

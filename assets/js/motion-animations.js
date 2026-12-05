@@ -37,24 +37,7 @@ async function initFramerMotion() {
       );
     }
 
-    // 3. Hero Subtle Portrait Parallax on Scroll
-    const heroSection = document.getElementById('hero');
-    const portraitBackdrop = document.querySelector('.hero-portrait-backdrop');
     const portraitChips = document.querySelectorAll('.hero-portrait-chip');
-    if (heroSection && portraitBackdrop) {
-      scroll(
-        animate(portraitBackdrop, { y: [0, -26], x: [0, 8] }, { ease: 'linear' }),
-        { target: heroSection, offset: ['start start', 'end start'] }
-      );
-    }
-    if (heroSection && portraitChips.length) {
-      portraitChips.forEach((chip, idx) => {
-        scroll(
-          animate(chip, { y: [0, idx === 0 ? -18 : -28] }, { ease: 'linear' }),
-          { target: heroSection, offset: ['start start', 'end start'] }
-        );
-      });
-    }
 
     // 4. Hero Immediate Above-the-Fold Entrance
     const heroLeftItems = document.querySelectorAll(
@@ -112,7 +95,17 @@ async function initFramerMotion() {
         play() {
           if (this.revealed) return;
           this.revealed = true;
-          animate(list, keyframes, transitionOpts);
+          const controls = animate(list, keyframes, transitionOpts);
+          const clearLayer = () => {
+            list.forEach((el) => {
+              el.style.willChange = 'auto';
+            });
+          };
+          if (controls && controls.finished) {
+            controls.finished.then(clearLayer).catch(clearLayer);
+          } else {
+            setTimeout(clearLayer, 750);
+          }
         }
       };
 
@@ -136,16 +129,16 @@ async function initFramerMotion() {
         () => {
           entry.play();
         },
-        { amount: triggerOptions.amount ?? 0.08, margin: '0px 0px -40px 0px' }
+        { amount: triggerOptions.amount ?? 0.04, margin: '120px 0px -10px 0px' }
       );
     }
 
-    // 5. Scroll-Triggered Directional Choreography Across All Sections
+    // 5. Snappy Scroll-Triggered Entrances (Zero blank waiting on fast scroll)
     document.querySelectorAll('.section-header').forEach((header) => {
       registerScrollReveal(
         [header],
-        { opacity: [0, 1], y: [28, 0] },
-        { duration: 0.55, ease: [0.16, 1, 0.3, 1] }
+        { opacity: [0, 1], y: [18, 0] },
+        { duration: 0.36, ease: [0.16, 1, 0.3, 1] }
       );
     });
 
@@ -154,23 +147,23 @@ async function initFramerMotion() {
     if (aboutCard) {
       registerScrollReveal(
         [aboutCard],
-        { opacity: [0, 1], x: [-30, 0], scale: [0.98, 1] },
-        { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+        { opacity: [0, 1], x: [-20, 0], scale: [0.985, 1] },
+        { duration: 0.38, ease: [0.16, 1, 0.3, 1] }
       );
     }
     registerScrollReveal(
       document.querySelectorAll('#about .pillar-card'),
-      { opacity: [0, 1], y: [30, 0], scale: [0.96, 1] },
-      { duration: 0.55, delay: stagger(0.08), ease: [0.16, 1, 0.3, 1] },
+      { opacity: [0, 1], y: [18, 0], scale: [0.98, 1] },
+      { duration: 0.36, delay: stagger(0.05), ease: [0.16, 1, 0.3, 1] },
       { container: document.querySelector('#about .col-lg-7') }
     );
 
-    // Skills Section: Cards pop in staggered grid
+    // Skills Section: Cards pop in fast staggered grid
     registerScrollReveal(
       document.querySelectorAll('#skills .skill-category-card'),
-      { opacity: [0, 1], y: [32, 0], scale: [0.95, 1] },
-      { duration: 0.52, delay: stagger(0.07), ease: [0.16, 1, 0.3, 1] },
-      { container: document.querySelector('#skills .skill-card-grid'), amount: 0.05 }
+      { opacity: [0, 1], y: [18, 0], scale: [0.98, 1] },
+      { duration: 0.34, delay: stagger(0.04), ease: [0.16, 1, 0.3, 1] },
+      { container: document.querySelector('#skills .skill-card-grid'), amount: 0.03 }
     );
 
     // Pipeline & Cloud Shell Section
@@ -178,22 +171,22 @@ async function initFramerMotion() {
     if (pipelineCard) {
       registerScrollReveal(
         [pipelineCard],
-        { opacity: [0, 1], y: [30, 0], scale: [0.98, 1] },
-        { duration: 0.55, ease: [0.16, 1, 0.3, 1] }
+        { opacity: [0, 1], y: [18, 0], scale: [0.985, 1] },
+        { duration: 0.36, ease: [0.16, 1, 0.3, 1] }
       );
     }
     registerScrollReveal(
       document.querySelectorAll('#pipeline .pipeline-step-node'),
-      { opacity: [0, 1], y: [18, 0], scale: [0.94, 1] },
-      { duration: 0.45, delay: stagger(0.07), ease: [0.16, 1, 0.3, 1] },
+      { opacity: [0, 1], y: [12, 0], scale: [0.96, 1] },
+      { duration: 0.3, delay: stagger(0.04), ease: [0.16, 1, 0.3, 1] },
       { container: document.querySelector('#pipeline .pipeline-steps-wrapper') }
     );
     const pipelineShell = document.querySelector('#pipeline .terminal-window');
     if (pipelineShell) {
       registerScrollReveal(
         [pipelineShell],
-        { opacity: [0, 1], y: [28, 0] },
-        { duration: 0.55, ease: [0.16, 1, 0.3, 1] }
+        { opacity: [0, 1], y: [18, 0] },
+        { duration: 0.36, ease: [0.16, 1, 0.3, 1] }
       );
     }
 
@@ -201,17 +194,17 @@ async function initFramerMotion() {
     document.querySelectorAll('#experience .timeline-item').forEach((item, idx) => {
       registerScrollReveal(
         [item],
-        { opacity: [0, 1], x: [-34, 0] },
-        { duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }
+        { opacity: [0, 1], x: [-20, 0] },
+        { duration: 0.36, delay: Math.min(idx * 0.05, 0.15), ease: [0.16, 1, 0.3, 1] }
       );
     });
 
     // Projects Cards stagger up with crisp lift
     registerScrollReveal(
       document.querySelectorAll('#projects .project-card'),
-      { opacity: [0, 1], y: [36, 0], scale: [0.96, 1] },
-      { duration: 0.58, delay: stagger(0.1), ease: [0.16, 1, 0.3, 1] },
-      { container: document.querySelector('#projects .row'), amount: 0.05 }
+      { opacity: [0, 1], y: [20, 0], scale: [0.98, 1] },
+      { duration: 0.38, delay: stagger(0.06), ease: [0.16, 1, 0.3, 1] },
+      { container: document.querySelector('#projects .row'), amount: 0.03 }
     );
 
     // Certifications, Education & FAQ
@@ -219,19 +212,19 @@ async function initFramerMotion() {
     if (certCard) {
       registerScrollReveal(
         [certCard],
-        { opacity: [0, 1], x: [-28, 0] },
-        { duration: 0.55, ease: [0.16, 1, 0.3, 1] }
+        { opacity: [0, 1], x: [-18, 0] },
+        { duration: 0.36, ease: [0.16, 1, 0.3, 1] }
       );
     }
     registerScrollReveal(
       document.querySelectorAll('#certifications .edu-card'),
-      { opacity: [0, 1], x: [28, 0] },
-      { duration: 0.55, delay: stagger(0.1), ease: [0.16, 1, 0.3, 1] }
+      { opacity: [0, 1], x: [18, 0] },
+      { duration: 0.36, delay: stagger(0.05), ease: [0.16, 1, 0.3, 1] }
     );
     registerScrollReveal(
       document.querySelectorAll('#engineeringFaq .accordion-item'),
-      { opacity: [0, 1], y: [18, 0] },
-      { duration: 0.45, delay: stagger(0.08), ease: [0.16, 1, 0.3, 1] },
+      { opacity: [0, 1], y: [12, 0] },
+      { duration: 0.32, delay: stagger(0.05), ease: [0.16, 1, 0.3, 1] },
       { container: document.getElementById('engineeringFaq') }
     );
 
@@ -240,14 +233,14 @@ async function initFramerMotion() {
     if (ctaBanner) {
       registerScrollReveal(
         [ctaBanner],
-        { opacity: [0, 1], y: [30, 0], scale: [0.96, 1] },
-        { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
+        { opacity: [0, 1], y: [18, 0], scale: [0.98, 1] },
+        { duration: 0.38, ease: [0.16, 1, 0.3, 1] }
       );
     }
     registerScrollReveal(
       document.querySelectorAll('#hire-cta .cta-cap-chip'),
-      { opacity: [0, 1], y: [12, 0], scale: [0.92, 1] },
-      { duration: 0.4, delay: stagger(0.06, { startDelay: 0.15 }), ease: [0.16, 1, 0.3, 1] },
+      { opacity: [0, 1], y: [10, 0], scale: [0.95, 1] },
+      { duration: 0.3, delay: stagger(0.04, { startDelay: 0.08 }), ease: [0.16, 1, 0.3, 1] },
       { container: document.querySelector('#hire-cta .cta-capability-strip') }
     );
 
@@ -257,29 +250,39 @@ async function initFramerMotion() {
     if (contactLeft) {
       registerScrollReveal(
         [contactLeft],
-        { opacity: [0, 1], x: [-26, 0] },
-        { duration: 0.55, ease: [0.16, 1, 0.3, 1] }
+        { opacity: [0, 1], x: [-18, 0] },
+        { duration: 0.36, ease: [0.16, 1, 0.3, 1] }
       );
     }
     if (contactRight) {
       registerScrollReveal(
         [contactRight],
-        { opacity: [0, 1], x: [26, 0] },
-        { duration: 0.55, ease: [0.16, 1, 0.3, 1] }
+        { opacity: [0, 1], x: [18, 0] },
+        { duration: 0.36, ease: [0.16, 1, 0.3, 1] }
       );
     }
 
-    // Safety scroll listener: immediately reveal any item that has entered/passed viewport (e.g. fast scroll or anchor jump)
+    // Safety scroll listener (rAF-throttled): reveal any item that entered/passed viewport without layout thrashing
+    let flushRafPending = false;
     const flushVisibleReveals = () => {
+      flushRafPending = false;
       const vh = window.innerHeight || document.documentElement.clientHeight;
-      revealRegistry.forEach((entry) => {
-        if (entry.revealed) return;
-        const hit = entry.elements.some((el) => el.getBoundingClientRect().top < vh * 0.94);
-        if (hit) entry.play();
-      });
+      for (let i = 0; i < revealRegistry.length; i++) {
+        const entry = revealRegistry[i];
+        if (entry.revealed) continue;
+        if (entry.elements.some((el) => el.getBoundingClientRect().top < vh * 0.98)) {
+          entry.play();
+        }
+      }
     };
-    window.addEventListener('scroll', flushVisibleReveals, { passive: true });
-    window.addEventListener('hashchange', () => setTimeout(flushVisibleReveals, 80));
+    const scheduleFlush = () => {
+      if (!flushRafPending) {
+        flushRafPending = true;
+        requestAnimationFrame(flushVisibleReveals);
+      }
+    };
+    window.addEventListener('scroll', scheduleFlush, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(scheduleFlush, 80));
 
     // 6. Tactile Spring Hover & Press Micro-Interactions
     const interactiveTargets = document.querySelectorAll(
