@@ -59,6 +59,7 @@
         "jobTitle": "Cloud & DevOps Engineer | AWS, Kubernetes, DevSecOps & FinOps",
         "description": "Cloud and DevOps Engineer specializing in AWS, Microsoft Azure, Kubernetes (EKS), Docker, Terraform Infrastructure as Code, CI/CD pipelines (Jenkins, GitLab CI/CD, Argo CD), Cloud Security (IAM, GuardDuty, Security Hub, Prowler), Observability (Prometheus, Grafana, Datadog, CloudWatch), and FinOps (FOCUS 1.2, Cost Forecasting, CloudNetra).",
         "url": "https://akash-bora-portfolio.vercel.app/",
+        "image": "https://akash-bora-portfolio.vercel.app/assets/images/akash-bora-portrait.jpg",
         "sameAs": [
           "https://www.linkedin.com/in/akash-bora/",
           "https://github.com/Akashbora02"
@@ -263,7 +264,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
 
   <!-- Custom Stylesheet (Versioned for Instant Mobile Updates) -->
-  <link rel="stylesheet" href="assets/css/style.css?v=8.4">
+  <link rel="stylesheet" href="assets/css/style.css?v=8.5">
 </head>
 <body>
 
@@ -312,17 +313,14 @@
   </nav>
 
   <!-- ==========================================================================
-       HERO SECTION (WITH 3D WEBGL CYBER TOPOLOGY)
+       HERO SECTION (EXECUTIVE PORTRAIT & CLOUD PROFILE)
        ========================================================================== -->
   <section id="hero" class="hero-section">
-    <!-- 3D Interactive WebGL Three.js Canvas -->
-    <canvas id="hero-3d-canvas"></canvas>
-
     <div class="container">
-      <div class="row align-items-center g-5">
+      <div class="row align-items-center g-4 g-lg-5">
         
         <!-- Left: Hero Introduction -->
-        <div class="col-lg-6">
+        <div class="col-lg-7">
           <div class="hero-status-badge mb-3">
             <span class="status-dot"></span>
             <span>Cloud &amp; DevOps Engineer | AWS, Kubernetes (EKS/GKE), Terraform &amp; Linux</span>
@@ -384,39 +382,21 @@
           </div>
         </div>
 
-        <!-- Right: Interactive Cloud Shell Terminal & 3D Topology HUD -->
-        <div class="col-lg-6">
-          <div class="terminal-3d-header d-flex align-items-center justify-content-between gap-2 mb-2">
-            <div class="d-flex align-items-center gap-2 text-cyan font-mono small fw-bold">
-              <i class="fa-solid fa-cube"></i>
-              <span>3D INTERACTIVE TOPOLOGY</span>
+        <!-- Right: Professional HD Executive Portrait Showcase -->
+        <div class="col-lg-5">
+          <div class="hero-portrait-showcase mx-auto">
+            <div class="hero-portrait-backdrop" aria-hidden="true"></div>
+            <div class="hero-portrait-frame">
+              <img src="assets/images/akash-bora-portrait.jpg" alt="Akash Bora — Cloud &amp; DevOps Engineer Executive Portrait" class="hero-portrait-img" width="896" height="1200" fetchpriority="high" decoding="async">
             </div>
-            <span class="badge-topology-live mono"><i class="fa-solid fa-terminal me-1"></i> Interactive Cloud Shell</span>
-          </div>
-
-          <div class="terminal-window">
-            <div class="terminal-header">
-              <div class="terminal-buttons">
-                <span class="terminal-btn close"></span>
-                <span class="terminal-btn minimize"></span>
-                <span class="terminal-btn maximize"></span>
+            <div class="hero-portrait-badges-row">
+              <div class="hero-portrait-chip hero-portrait-chip-navy">
+                <i class="fa-brands fa-aws text-warning"></i>
+                <span>AWS Solutions Architect – Pro</span>
               </div>
-              <div class="terminal-title">
-                <i class="fa-solid fa-terminal" style="color: var(--accent-cyan);"></i> akash@cloud-shell ~ (aws: us-east-1)
-              </div>
-              <div>
-                <span class="badge k8s-version-badge">K8s: v1.28</span>
-              </div>
-            </div>
-            
-            <div class="terminal-body" id="terminal-body">
-              <!-- Terminal content dynamically populated by terminal.js -->
-            </div>
-
-            <div class="p-3 terminal-input-footer">
-              <div class="terminal-input-row">
-                <span class="terminal-prompt">akash@devops-node</span>:<span class="terminal-path">~/infra</span>$&nbsp;
-                <input type="text" id="terminal-input" class="terminal-input" placeholder="type 'help', 'skills', 'experience', 'contact'..." autocomplete="off">
+              <div class="hero-portrait-chip hero-portrait-chip-cream">
+                <i class="fa-solid fa-cloud"></i>
+                <span>Cloud Engineer @ Groots</span>
               </div>
             </div>
           </div>
@@ -786,6 +766,37 @@
         </div>
 
       </div>
+
+      <!-- Interactive DevOps & Cloud Shell Console -->
+      <div class="mt-4">
+        <div class="terminal-window">
+          <div class="terminal-header">
+            <div class="terminal-buttons">
+              <span class="terminal-btn close"></span>
+              <span class="terminal-btn minimize"></span>
+              <span class="terminal-btn maximize"></span>
+            </div>
+            <div class="terminal-title">
+              <i class="fa-solid fa-terminal" style="color: var(--accent-cyan);"></i> akash@cloud-shell ~ Interactive Cloud &amp; Kubernetes Shell
+            </div>
+            <div>
+              <span class="badge k8s-version-badge">K8s: v1.28</span>
+            </div>
+          </div>
+
+          <div class="terminal-body" id="terminal-body">
+            <!-- Terminal content dynamically populated by terminal.js -->
+          </div>
+
+          <div class="p-3 terminal-input-footer">
+            <div class="terminal-input-row">
+              <span class="terminal-prompt">akash@devops-node</span>:<span class="terminal-path">~/infra</span>$&nbsp;
+              <input type="text" id="terminal-input" class="terminal-input" placeholder="type 'help', 'skills', 'experience', 'linux diag', 'kubectl get nodes'..." autocomplete="off">
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -804,6 +815,7 @@
       <div class="row justify-content-center">
         <div class="col-lg-10">
           <div class="timeline-container">
+            <div class="timeline-scroll-progress" id="timeline-scroll-progress" aria-hidden="true"></div>
 
             <!-- Experience 1: Groots Software Technologies -->
             <div class="timeline-item">
@@ -1510,12 +1522,10 @@
   <!-- Bootstrap 5.3 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
 
-  <!-- Three.js & Custom Scripts (Deferred for Core Web Vitals) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script src="assets/js/three-scene.js?v=8.0" defer></script>
+  <!-- Custom Scripts (3D Tilt, Terminal & Framer Motion Scroll Engine) -->
   <script src="assets/js/tilt-3d.js?v=8.0" defer></script>
   <script src="assets/js/main.js?v=8.3" defer></script>
   <script src="assets/js/terminal.js?v=8.1" defer></script>
-  <script type="module" src="assets/js/motion-animations.js?v=1.0"></script>
+  <script type="module" src="assets/js/motion-animations.js?v=2.0"></script>
 </body>
 </html>
