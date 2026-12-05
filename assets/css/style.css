@@ -532,13 +532,14 @@ a:hover {
   font-weight: 700;
 }
 
-@media (max-width: 576px) {
+@media (max-width: 1199.98px) {
   .hero-highlight-point {
     white-space: normal;
   }
   .hero-highlight-point p {
     white-space: normal;
-    font-size: 0.84rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
   }
 }
 
@@ -951,6 +952,8 @@ a:hover {
 
 .pillar-card {
   height: 100%;
+  display: flex;
+  flex-direction: column;
   background: #FFFFFF;
   border: 1.5px solid #A6C8E2;
   border-radius: 14px;
@@ -993,6 +996,7 @@ a:hover {
   font-size: 0.88rem;
   color: #243E78;
   line-height: 1.55;
+  margin-bottom: 0;
 }
 
 /* ==========================================================================
@@ -1032,16 +1036,20 @@ a:hover {
 
 .skill-card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-auto-rows: 1fr;
   gap: 16px;
 }
 
 .skill-category-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   background: #FFFFFF;
   border: 1.5px solid #A6C8E2;
   border-top: 4px solid #1D356D;
   border-radius: 12px;
-  padding: 16px 18px;
+  padding: 18px;
   box-shadow: var(--shadow-sm);
   transition: all var(--transition-normal);
 }
@@ -2299,20 +2307,46 @@ html, body {
 }
 
 @media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar-custom {
+    padding: 0 12px;
+  }
   .navbar-pill-container {
     max-width: 100%;
-    padding: 6px 14px;
+    padding: 6px 12px;
+    gap: 6px;
+  }
+  .brand-logo-img {
+    height: 30px;
   }
   .nav-link {
-    font-size: 0.82rem;
-    padding: 6px 7px !important;
+    font-size: 0.78rem;
+    padding: 6px 6px !important;
   }
   .navbar-nav {
     gap: 0 !important;
   }
+  .navbar-custom .d-lg-flex {
+    gap: 8px !important;
+    flex-shrink: 0;
+  }
+  .btn-nav-resume {
+    padding: 5px 10px;
+    font-size: 0.76rem;
+  }
+  .nav-status-pill {
+    padding: 4px 10px;
+    font-size: 0.72rem;
+  }
+  .nav-status-text {
+    font-size: 0.72rem;
+  }
 }
 
 @media (max-width: 991.98px) {
+  .exp-sep {
+    display: none;
+  }
+
   .navbar-pill-container {
     border-radius: 20px;
     flex-wrap: wrap;
@@ -2571,6 +2605,20 @@ html, body {
   .container {
     padding-left: 14px;
     padding-right: 14px;
+  }
+
+  .section-wrapper {
+    padding: 44px 0;
+  }
+
+  .skill-card-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+
+  .social-icon-btn {
+    width: 42px;
+    height: 42px;
   }
 
   .navbar-pill-container {
