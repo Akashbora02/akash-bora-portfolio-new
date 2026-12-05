@@ -36,17 +36,17 @@
 - **M.Sc. in Computer Science** (2022)
 - **B.Sc. in Computer Science** (2020)
 
-## Dedicated Project Case Studies (`/projects/`)
-- [Projects Showcase Hub](https://akash-bora-portfolio.vercel.app/projects/)
-- [GitOps-Driven Production Kubernetes Platform](https://akash-bora-portfolio.vercel.app/projects/gitops-kubernetes-eks-argocd.html) — GitHub: https://github.com/Akashbora02/argocd-in-one-shot
-- [Automated DevSecOps CI/CD Pipeline](https://akash-bora-portfolio.vercel.app/projects/devsecops-cicd-sonarqube-trivy.html) — GitHub: https://github.com/Akashbora02/node-todo-cicd
-- [Full-Stack Observability & Infrastructure Automation](https://akash-bora-portfolio.vercel.app/projects/observability-prometheus-grafana-automation.html) — GitHub: https://github.com/Akashbora02/DevOps-Projects
-- [CloudNetra Multi-Account AWS Observability, Security & FinOps Platform](https://akash-bora-portfolio.vercel.app/projects/cloudnetra-aws-finops-security.html)
+## Dedicated Project Case Studies (`/projects`)
+- [Projects Showcase Hub](https://akash-bora-portfolio.vercel.app/projects)
+- [GitOps-Driven Production Kubernetes Platform](https://akash-bora-portfolio.vercel.app/projects/gitops-kubernetes-eks-argocd) — GitHub: https://github.com/Akashbora02/argocd-in-one-shot
+- [Automated DevSecOps CI/CD Pipeline](https://akash-bora-portfolio.vercel.app/projects/devsecops-cicd-sonarqube-trivy) — GitHub: https://github.com/Akashbora02/node-todo-cicd
+- [Full-Stack Observability & Infrastructure Automation](https://akash-bora-portfolio.vercel.app/projects/observability-prometheus-grafana-automation) — GitHub: https://github.com/Akashbora02/DevOps-Projects
+- [CloudNetra Multi-Account AWS Observability, Security & FinOps Platform](https://akash-bora-portfolio.vercel.app/projects/cloudnetra-aws-finops-security)
 
-## Technical Engineering Articles (`/blog/`)
-- [Technical Engineering Blog](https://akash-bora-portfolio.vercel.app/blog/)
-- [Deploying Production Workloads on AWS EKS with Terraform and Argo CD](https://akash-bora-portfolio.vercel.app/blog/aws-eks-gitops-argocd-terraform.html)
-- [CloudNetra FinOps (FOCUS 1.2) and Multi-Account AWS Security with GuardDuty](https://akash-bora-portfolio.vercel.app/blog/cloudnetra-aws-finops-focus-guardduty.html)
-- [Kubernetes & Cloud Observability Architecture with Prometheus, Grafana, Datadog & CloudWatch](https://akash-bora-portfolio.vercel.app/blog/prometheus-grafana-kubernetes-observability.html)
-- [Terraform Infrastructure as Code for Multi-AZ AWS VPC & EKS](https://akash-bora-portfolio.vercel.app/blog/terraform-aws-multi-az-vpc-iac.html)
-- [Practical Agentic AI & AIOps Workflows for Kubernetes & Cloud Incident Triage](https://akash-bora-portfolio.vercel.app/blog/agentic-aiops-kubernetes-incident-triage.html)
+## Technical Engineering Articles (`/blog`)
+- [Technical Engineering Blog](https://akash-bora-portfolio.vercel.app/blog)
+- [Deploying Production Workloads on AWS EKS with Terraform and Argo CD](https://akash-bora-portfolio.vercel.app/blog/aws-eks-gitops-argocd-terraform)
+- [CloudNetra FinOps (FOCUS 1.2) and Multi-Account AWS Security with GuardDuty](https://akash-bora-portfolio.vercel.app/blog/cloudnetra-aws-finops-focus-guardduty)
+- [Kubernetes & Cloud Observability Architecture with Prometheus, Grafana, Datadog & CloudWatch](https://akash-bora-portfolio.vercel.app/blog/prometheus-grafana-kubernetes-observability)
+- [Terraform Infrastructure as Code for Multi-AZ AWS VPC & EKS](https://akash-bora-portfolio.vercel.app/blog/terraform-aws-multi-az-vpc-iac)
+- [Practical Agentic AI & AIOps Workflows for Kubernetes & Cloud Incident Triage](https://akash-bora-portfolio.vercel.app/blog/agentic-aiops-kubernetes-incident-triage)

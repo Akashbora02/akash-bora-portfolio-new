@@ -188,6 +188,15 @@ class PortfolioHandler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(json.dumps(res).encode('utf-8'))
             return
 
+        # Resolve clean URLs matching Vercel cleanUrls/trailingSlash:false
+        clean_rel = path.lstrip('/')
+        if path in ('/projects', '/blog'):
+            self.path = f'/{clean_rel}/index.html'
+        elif clean_rel and not clean_rel.endswith('/') and '.' not in os.path.basename(clean_rel):
+            html_candidate = os.path.join(DIRECTORY, clean_rel + '.html')
+            if os.path.isfile(html_candidate):
+                self.path = f'/{clean_rel}.html'
+
         return super().do_GET()
 
     def do_POST(self):

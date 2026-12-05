@@ -2,8 +2,8 @@
 
 User-agent: *
 Allow: /
-Allow: /projects/
-Allow: /blog/
+Allow: /projects
+Allow: /blog
 Allow: /llms.txt
 Disallow: /ab/
 Disallow: /admin
